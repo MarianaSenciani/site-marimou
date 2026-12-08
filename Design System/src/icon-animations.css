@@ -1,0 +1,808 @@
+/* ==========================================================================
+   Mari Mou Design System — Animações personalizadas por ícone (multi-parte)
+   Cada ícone anima seus elementos SVG internos de acordo com sua metáfora.
+   Respeita @media (prefers-reduced-motion: reduce).
+   ========================================================================== */
+
+.mm-icon-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.mm-icon-glyph > svg {
+  display: block;
+  overflow: visible;
+}
+
+.mm-icon-glyph > svg :is(path, rect, circle, line, polyline, polygon, ellipse, g) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Elementos auxiliares invisíveis em repouso — surgem na coreografia */
+.mm-cal-page {
+  opacity: 0;
+  fill: color-mix(in srgb, currentColor 18%, transparent);
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transform-box: view-box;
+  transform-origin: 12px 10.5px;
+}
+.mm-rocket-spark,
+.mm-chev-echo,
+.mm-moon-star,
+.mm-phone-ring,
+.mm-send-trail,
+.mm-search-glint,
+.mm-msg-dot {
+  opacity: 0;
+}
+.mm-vid-rec {
+  opacity: 0.45;
+}
+.mm-chart-build .mm-chart-bar,
+.mm-i-chart .mm-chart-bar {
+  transform-box: view-box;
+  transform-origin: center 28px;
+}
+.mm-i-chart .mm-chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.mm-i-rocket .mm-rocket-flame-main,
+.mm-sp-flame {
+  transform-box: view-box;
+  transform-origin: 8.5px 15.5px;
+}
+.mm-i-bell .mm-bell-dome,
+.mm-i-bell .mm-bell-clapper {
+  transform-box: view-box;
+  transform-origin: 12px 3px;
+}
+.mm-i-battery .mm-bat-cell {
+  transform-box: view-box;
+  transform-origin: center 13.5px;
+}
+.mm-i-signal .mm-sig-bar {
+  transform-box: view-box;
+  transform-origin: center 20px;
+}
+.mm-i-sun .mm-sun-rays {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+.mm-i-plus .mm-plus-group {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+.mm-i-message .mm-msg-bubble {
+  transform-box: view-box;
+  transform-origin: 4px 20px;
+}
+
+/* ==========================================================================
+   KEYFRAMES — Coreografias personalizadas
+   ========================================================================== */
+
+/* Pesquisa / lupa */
+@keyframes mm-k-search-sweep {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-2.2px, 1.4px) rotate(-10deg); }
+  60% { transform: translate(2.4px, -2px) rotate(11deg); }
+  85% { transform: translate(0.6px, -0.5px) rotate(3deg); }
+}
+@keyframes mm-k-glint {
+  0%, 18%, 100% { opacity: 0; stroke-dashoffset: 1; }
+  45% { opacity: 0.95; stroke-dashoffset: 0; }
+  75% { opacity: 0; stroke-dashoffset: -0.6; }
+}
+
+/* Wireframe montando da esquerda para a direita */
+@keyframes mm-k-wire-part {
+  0% { opacity: 0.1; transform: translateX(-2.5px) scale(0.92); }
+  30%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0.9; transform: none; }
+}
+
+/* ProcessChart — EXATAMENTE como no site (experience-polish.css) */
+@keyframes mm-k-site-chart-bar {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes mm-k-site-chart-line {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+/* Loop contínuo do ProcessChart (quando "Animar todos" está ativo) mantendo exatamente a cadência do site */
+@keyframes mm-k-site-chart-bar-loop {
+  0% { transform: scaleY(0); }
+  15%, 100% { transform: scaleY(1); }
+}
+@keyframes mm-k-site-chart-line-loop {
+  0%, 38% { stroke-dashoffset: 1; }
+  64%, 100% { stroke-dashoffset: 0; }
+}
+
+/* Gráfico crescendo de baixo para cima + linha (demais gráficos da biblioteca) */
+@keyframes mm-k-chart-bar {
+  0% { transform: scaleY(0.06); opacity: 0.25; }
+  42%, 92% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0.95); opacity: 1; }
+}
+@keyframes mm-k-chart-bar-h {
+  0% { transform: scaleX(0.06); opacity: 0.25; }
+  44%, 92% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(0.95); opacity: 1; }
+}
+@keyframes mm-k-stroke-draw {
+  0% { stroke-dashoffset: 1; opacity: 0.25; }
+  55%, 94% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes mm-k-stroke-draw-ltr {
+  0% { stroke-dashoffset: -1; opacity: 0.25; }
+  55%, 94% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+/* Calendário: folha destacando e caindo mostrando passagem do tempo */
+@keyframes mm-k-cal-page-fall {
+  0% { opacity: 0; transform: translateY(0) rotate(0deg) scaleY(1); }
+  12% { opacity: 0.95; transform: translateY(0) rotate(0deg) scaleY(1); }
+  38% { opacity: 0.9; transform: translateY(2.2px) rotate(-6deg) scaleY(0.72); }
+  72% { opacity: 0.45; transform: translateY(7.8px) rotate(9deg) scaleY(0.42); }
+  88%, 100% { opacity: 0; transform: translateY(10.5px) rotate(14deg) scaleY(0.28); }
+}
+@keyframes mm-k-cal-ring-tug {
+  0%, 100% { transform: translateY(0); }
+  20% { transform: translateY(-1.2px); }
+  40% { transform: translateY(0.3px); }
+}
+@keyframes mm-k-dot-blink {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  35%, 65% { opacity: 1; transform: scale(1.3); }
+}
+
+/* Foguetinho: nave vibra e sobe enquanto o fogo embaixo queima e solta faíscas */
+@keyframes mm-k-rocket-body {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-0.45px, 0.45px) rotate(-1.5deg); }
+  30% { transform: translate(0.45px, -0.45px) rotate(1.5deg); }
+  55% { transform: translate(2.1px, -2.1px) rotate(0deg); }
+  78% { transform: translate(1.4px, -1.4px) rotate(-1deg); }
+}
+@keyframes mm-k-rocket-flame {
+  0%, 100% { transform: translate(0, 0) scale(0.82, 0.78); opacity: 0.85; }
+  20% { transform: translate(-1px, 1px) scale(1.38, 1.44); opacity: 1; }
+  42% { transform: translate(-0.4px, 0.4px) scale(0.98, 1.12); opacity: 0.9; }
+  62% { transform: translate(-1.3px, 1.3px) scale(1.48, 1.54); opacity: 1; }
+  82% { transform: translate(-0.5px, 0.5px) scale(1.06, 1.16); opacity: 0.92; }
+}
+@keyframes mm-k-rocket-spark {
+  0% { opacity: 0; transform: translate(2px, -2px) scale(0.5); }
+  28% { opacity: 1; transform: translate(-0.5px, 0.5px) scale(1.1); }
+  78%, 100% { opacity: 0; transform: translate(-3.8px, 3.8px) scale(0.4); }
+}
+
+/* Setas direcionais (haste desenha + ponta avança) */
+@keyframes mm-k-head-down { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(3px); } 70% { transform: translateY(-0.6px); } }
+@keyframes mm-k-head-up { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-3px); } 70% { transform: translateY(0.6px); } }
+@keyframes mm-k-head-left { 0%, 100% { transform: translateX(0); } 45% { transform: translateX(-3px); } 70% { transform: translateX(0.6px); } }
+@keyframes mm-k-head-right { 0%, 100% { transform: translateX(0); } 45% { transform: translateX(3px); } 70% { transform: translateX(-0.6px); } }
+@keyframes mm-k-head-ur { 0%, 100% { transform: translate(0, 0); } 45% { transform: translate(2.6px, -2.6px); } 72% { transform: translate(-0.4px, 0.4px); } }
+
+/* Chevrons com eco fantasma */
+@keyframes mm-k-chev-echo-down { 0% { opacity: 0; transform: translateY(-3.5px); } 45% { opacity: 0.5; transform: translateY(0); } 100% { opacity: 0; transform: translateY(4px); } }
+@keyframes mm-k-chev-echo-left { 0% { opacity: 0; transform: translateX(3.5px); } 45% { opacity: 0.5; transform: translateX(0); } 100% { opacity: 0; transform: translateX(-4px); } }
+@keyframes mm-k-chev-echo-right { 0% { opacity: 0; transform: translateX(-3.5px); } 45% { opacity: 0.5; transform: translateX(0); } 100% { opacity: 0; transform: translateX(4px); } }
+
+/* Bateria carregando células */
+@keyframes mm-k-battery-cell {
+  0%, 12% { opacity: 0.12; transform: scaleY(0.2); }
+  42%, 90% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0.9; transform: scaleY(1); }
+}
+
+/* Sino + badalo com atraso físico */
+@keyframes mm-k-bell-dome {
+  0%, 100% { transform: rotate(0deg); }
+  16% { transform: rotate(16deg); }
+  34% { transform: rotate(-14deg); }
+  52% { transform: rotate(10deg); }
+  70% { transform: rotate(-6deg); }
+  85% { transform: rotate(3deg); }
+}
+@keyframes mm-k-bell-clapper {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-2.2px) rotate(10deg); }
+  40% { transform: translateX(2.1px) rotate(-10deg); }
+  58% { transform: translateX(-1.3px) rotate(6deg); }
+  76% { transform: translateX(0.9px) rotate(-4deg); }
+}
+
+/* Download & Upload na bandeja fixa */
+@keyframes mm-k-download-arrow {
+  0% { transform: translateY(-2.5px); opacity: 0.2; }
+  38% { transform: translateY(2.2px); opacity: 1; }
+  58% { transform: translateY(0.6px); opacity: 1; }
+  82% { transform: translateY(2.5px); opacity: 0.15; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes mm-k-upload-arrow {
+  0% { transform: translateY(2.5px); opacity: 0.2; }
+  45% { transform: translateY(-2.8px); opacity: 1; }
+  80% { transform: translateY(-4px); opacity: 0.15; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Maximize & Minimize (cantos opostos) */
+@keyframes mm-k-max-tr { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2.3px, -2.3px); } }
+@keyframes mm-k-max-bl { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-2.3px, 2.3px); } }
+@keyframes mm-k-min-tr { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-2.1px, 2.1px); } }
+@keyframes mm-k-min-bl { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2.1px, -2.1px); } }
+
+/* Menu sanfona */
+@keyframes mm-k-menu-bar {
+  0%, 100% { transform: scaleX(1) translateX(0); }
+  45% { transform: scaleX(0.65) translateX(2.5px); }
+}
+
+/* Balão com 3 pontos digitando */
+@keyframes mm-k-msg-bubble {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.06, 0.96); }
+  60% { transform: scale(0.98, 1.04); }
+}
+@keyframes mm-k-typing-dot {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2.2px); }
+  70% { opacity: 0.45; transform: translateY(0); }
+}
+
+/* Microfone captando voz */
+@keyframes mm-k-mic-capsule {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-1.5px) scale(1.08, 1.06); }
+  65% { transform: translateY(0.5px) scale(0.96, 0.98); }
+}
+
+/* Lua + estrelas cintilando */
+@keyframes mm-k-moon-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg) translateY(-1px); }
+}
+@keyframes mm-k-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  45% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+  75% { opacity: 0.2; transform: scale(0.75) rotate(45deg); }
+}
+
+/* MoveHorizontal */
+@keyframes mm-k-mh-left { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-2.4px); } }
+@keyframes mm-k-mh-right { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(2.4px); } }
+@keyframes mm-k-mh-rail { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.18); } }
+
+/* Pause alternado */
+@keyframes mm-k-pause-l { 0%, 100% { transform: scaleY(1); } 35% { transform: scaleY(0.74); } 70% { transform: scaleY(1.06); } }
+@keyframes mm-k-pause-r { 0%, 100% { transform: scaleY(1); } 35% { transform: scaleY(1.06); } 70% { transform: scaleY(0.74); } }
+
+/* Telefone tocando + ondas */
+@keyframes mm-k-phone-ring {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  8%, 24% { transform: rotate(-12deg); }
+  16%, 32% { transform: rotate(12deg); }
+  42% { transform: rotate(-6deg); }
+}
+@keyframes mm-k-wave-out {
+  0% { opacity: 0.1; transform: scale(0.84); }
+  45% { opacity: 1; transform: scale(1.06); }
+  85%, 100% { opacity: 0.2; transform: scale(1.12); }
+}
+
+/* Play, Plus, Send */
+@keyframes mm-k-play-push {
+  0% { stroke-dashoffset: 1; transform: scale(0.92); }
+  48% { stroke-dashoffset: 0; transform: translateX(1.5px) scale(1.08); }
+  100% { stroke-dashoffset: 0; transform: translateX(0) scale(1); }
+}
+@keyframes mm-k-plus-spin {
+  0% { transform: rotate(0deg) scale(0.95); }
+  55% { transform: rotate(90deg) scale(1.08); }
+  100% { transform: rotate(90deg) scale(1); }
+}
+@keyframes mm-k-send-fly {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  38% { transform: translate(5px, -5px) rotate(-6deg) scale(0.86); opacity: 0; }
+  44% { transform: translate(-4.5px, 4.5px) rotate(4deg) scale(0.86); opacity: 0; }
+  82%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+@keyframes mm-k-send-trail {
+  0%, 100% { opacity: 0; stroke-dashoffset: 1; }
+  25% { opacity: 0.75; stroke-dashoffset: 0; }
+  55% { opacity: 0; stroke-dashoffset: -1; }
+}
+
+/* Signal, Sun, User, Video, Wifi */
+@keyframes mm-k-sun-core { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.16); } }
+@keyframes mm-k-sun-ray { 0%, 100% { opacity: 0.45; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.18); } }
+@keyframes mm-k-sun-orbit { from { transform: rotate(0deg); } to { transform: rotate(45deg); } }
+@keyframes mm-k-user-head { 0%, 100% { transform: translateY(0) rotate(0deg); } 45% { transform: translateY(-1.6px) rotate(-6deg); } 75% { transform: translateY(0.3px) rotate(3deg); } }
+@keyframes mm-k-vid-lens { 0%, 100% { transform: scaleX(1); } 50% { transform: translateX(1.2px) scaleX(1.14); } }
+@keyframes mm-k-rec-blink { 0%, 100% { opacity: 0.2; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.3); } }
+
+/* Coreografias multi-parte dos 1.176 ícones inline do Nutbook */
+@keyframes mm-k-pie-slice {
+  0%, 100% { transform: translate(0, 0); }
+  45% { transform: translate(2.3px, -2.3px) scale(1.05); }
+}
+@keyframes mm-k-clock-hand {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(90deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes mm-k-hourglass {
+  0%, 20% { transform: rotate(0deg); }
+  65%, 100% { transform: rotate(180deg); }
+}
+@keyframes mm-k-lid-lift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  40% { transform: translateY(-2.8px) rotate(-10deg); }
+  70% { transform: translateY(-1.8px) rotate(-6deg); }
+}
+@keyframes mm-k-shackle-unlock {
+  0%, 100% { transform: translateY(0); }
+  40%, 68% { transform: translateY(-3px); }
+}
+@keyframes mm-k-envelope-flap {
+  0%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(-0.65); }
+}
+@keyframes mm-k-eye-blink {
+  0%, 34%, 54%, 100% { transform: scaleY(1); }
+  44% { transform: scaleY(0.08); }
+}
+@keyframes mm-k-pupil-glance {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-2px); }
+  74% { transform: translateX(2px); }
+}
+@keyframes mm-k-heartbeat {
+  0%, 100% { transform: scale(1); }
+  16% { transform: scale(1.2); }
+  30% { transform: scale(0.98); }
+  44% { transform: scale(1.15); }
+  62% { transform: scale(1); }
+}
+@keyframes mm-k-bookmark-drop {
+  0% { transform: scaleY(0.75); }
+  45% { transform: scaleY(1.1); }
+  75% { transform: scaleY(0.97); }
+  100% { transform: scaleY(1); }
+}
+@keyframes mm-k-rain-drop {
+  0% { opacity: 0; transform: translateY(-2.5px); }
+  35% { opacity: 1; transform: translateY(0.5px); }
+  85%, 100% { opacity: 0; transform: translateY(4px); }
+}
+@keyframes mm-k-cloud-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(1.6px); }
+}
+@keyframes mm-k-copy-peel {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(2.4px, -2.4px); }
+}
+@keyframes mm-k-electric {
+  0%, 100% { opacity: 1; transform: scale(1); stroke-dashoffset: 0; }
+  18% { opacity: 0.3; transform: scale(0.94); stroke-dashoffset: 0.65; }
+  36% { opacity: 1; transform: scale(1.14) rotate(-4deg); stroke-dashoffset: 0; }
+  54% { opacity: 0.45; transform: scale(0.98) rotate(3deg); }
+  72% { opacity: 1; transform: scale(1.1); }
+}
+@keyframes mm-k-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes mm-k-anchor-sway {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-12deg); }
+  70% { transform: rotate(12deg); }
+}
+@keyframes mm-k-duo-bloom {
+  0% { opacity: 0.15; transform: translateX(-2.5px) scale(0.86); }
+  48%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   ATIVAÇÃO — Hover, foco no card/botão ou modo "Animar todos"
+   ========================================================================== */
+:is(.mm-icon-trigger:hover, .mm-icon-trigger:focus-visible) .mm-icon-glyph,
+.mm-icon-glyph:is(:hover, [data-playing="true"]) {
+
+  /* 1. Pesquisa */
+  & .mm-i-search .mm-search-group { animation: mm-k-search-sweep 1.45s ease-in-out infinite; }
+  & .mm-i-search .mm-search-glint { stroke-dasharray: 1; animation: mm-k-glint 1.45s ease-in-out infinite; }
+
+  /* 2. Wireframe */
+  & .mm-i-wireframe .mm-wire-part { animation: mm-k-wire-part 1.5s cubic-bezier(.22,1,.36,1) infinite; }
+  & .mm-i-wireframe .mm-wire-1 { animation-delay: .12s; }
+  & .mm-i-wireframe .mm-wire-2 { animation-delay: .24s; }
+  & .mm-i-wireframe .mm-wire-3 { animation-delay: .36s; }
+  & .mm-i-wireframe .mm-wire-4 { animation-delay: .48s; }
+
+  /* 3. ProcessChart — EXATAMENTE como no site no hover/foco (0.35s por barra com 0s/0.18s/0.36s/0.54s + linha 0.6s com 0.9s delay) */
+  & .mm-i-chart .mm-chart-bar { animation: mm-k-site-chart-bar .35s both; }
+  & .mm-i-chart .mm-chart-1 { animation-delay: .18s; }
+  & .mm-i-chart .mm-chart-2 { animation-delay: .36s; }
+  & .mm-i-chart .mm-chart-3 { animation-delay: .54s; }
+  & .mm-i-chart .mm-chart-line { animation: mm-k-site-chart-line .6s .9s both; }
+
+  /* 4. Calendário (folha caindo + passagem do tempo) */
+  & .mm-i-calendar .mm-cal-page,
+  & .mm-inline-svg[data-choreo="calendar-flip"] .mm-cal-page {
+    animation: mm-k-cal-page-fall 1.75s cubic-bezier(.25,.8,.25,1) infinite;
+  }
+  & .mm-i-calendar .mm-cal-ring { animation: mm-k-cal-ring-tug 1.75s ease-in-out infinite; }
+  & .mm-i-calendar .mm-cal-dot { animation: mm-k-dot-blink 1.75s ease-in-out infinite; }
+  & .mm-i-calendar .mm-cal-d1 { animation-delay: .18s; }
+  & .mm-i-calendar .mm-cal-d2 { animation-delay: .36s; }
+  & .mm-i-calendar .mm-cal-d3 { animation-delay: .54s; }
+  & .mm-i-calendar .mm-cal-d4 { animation-delay: .72s; }
+  & .mm-i-calendar .mm-cal-d5 { animation-delay: .9s; }
+
+  /* 5. Foguetinho (chama separada embaixo + nave vibrando e subindo) */
+  & .mm-i-rocket .mm-rocket-body { animation: mm-k-rocket-body 1.35s ease-in-out infinite; }
+  & .mm-i-rocket .mm-rocket-flame-main { animation: mm-k-rocket-flame .42s ease-in-out infinite; }
+  & .mm-i-rocket .mm-rocket-spark-1 { animation: mm-k-rocket-spark .65s ease-out infinite; }
+  & .mm-i-rocket .mm-rocket-spark-2 { animation: mm-k-rocket-spark .65s ease-out .26s infinite; }
+
+  /* 6–10. Setas direcionais */
+  & :is(.mm-i-arrow-down, .mm-i-arrow-up, .mm-i-arrow-left, .mm-i-arrow-right, .mm-i-arrow-ur) .mm-arrow-shaft {
+    stroke-dasharray: 1;
+    animation: mm-k-stroke-draw 1.2s cubic-bezier(.22,1,.36,1) infinite;
+  }
+  & .mm-i-arrow-down .mm-arrow-head { animation: mm-k-head-down 1.2s cubic-bezier(.22,1,.36,1) infinite; }
+  & .mm-i-arrow-up .mm-arrow-head { animation: mm-k-head-up 1.2s cubic-bezier(.22,1,.36,1) infinite; }
+  & .mm-i-arrow-left .mm-arrow-head { animation: mm-k-head-left 1.2s cubic-bezier(.22,1,.36,1) infinite; }
+  & .mm-i-arrow-right .mm-arrow-head { animation: mm-k-head-right 1.2s cubic-bezier(.22,1,.36,1) infinite; }
+  & .mm-i-arrow-ur .mm-arrow-head { animation: mm-k-head-ur 1.2s cubic-bezier(.22,1,.36,1) infinite; }
+
+  /* 11. Bateria */
+  & .mm-i-battery .mm-bat-cell { animation: mm-k-battery-cell 1.5s ease-out infinite; }
+  & .mm-i-battery .mm-bat-c1 { animation-delay: .22s; }
+  & .mm-i-battery .mm-bat-c2 { animation-delay: .44s; }
+
+  /* 12. Sino + badalo */
+  & .mm-i-bell .mm-bell-dome { animation: mm-k-bell-dome 1.2s ease-in-out infinite; }
+  & .mm-i-bell .mm-bell-clapper { animation: mm-k-bell-clapper 1.2s ease-in-out .08s infinite; }
+
+  /* 13–14. Check & CheckCheck */
+  & .mm-i-check .mm-check-stroke { stroke-dasharray: 1; animation: mm-k-stroke-draw 1.25s cubic-bezier(.22,1,.36,1) infinite; }
+  & .mm-i-checkcheck .mm-check-1 { stroke-dasharray: 1; animation: mm-k-stroke-draw 1.45s cubic-bezier(.22,1,.36,1) infinite; }
+  & .mm-i-checkcheck .mm-check-2 { stroke-dasharray: 1; animation: mm-k-stroke-draw 1.45s cubic-bezier(.22,1,.36,1) .28s infinite; }
+
+  /* 15–17. Chevrons com eco */
+  & .mm-i-chev-down .mm-chev-lead { animation: mm-k-head-down 1.15s ease-in-out infinite; }
+  & .mm-i-chev-down .mm-chev-echo { animation: mm-k-chev-echo-down 1.15s ease-out infinite; }
+  & .mm-i-chev-left .mm-chev-lead { animation: mm-k-head-left 1.15s ease-in-out infinite; }
+  & .mm-i-chev-left .mm-chev-echo { animation: mm-k-chev-echo-left 1.15s ease-out infinite; }
+  & .mm-i-chev-right .mm-chev-lead { animation: mm-k-head-right 1.15s ease-in-out infinite; }
+  & .mm-i-chev-right .mm-chev-echo { animation: mm-k-chev-echo-right 1.15s ease-out infinite; }
+
+  /* 18. Download */
+  & .mm-i-download .mm-dl-arrow { animation: mm-k-download-arrow 1.35s cubic-bezier(.22,1,.36,1) infinite; }
+
+  /* 19–20. Maximize / Minimize */
+  & .mm-i-maximize .mm-max-tr { animation: mm-k-max-tr 1.25s ease-in-out infinite; }
+  & .mm-i-maximize .mm-max-bl { animation: mm-k-max-bl 1.25s ease-in-out infinite; }
+  & .mm-i-minimize .mm-min-tr { animation: mm-k-min-tr 1.25s ease-in-out infinite; }
+  & .mm-i-minimize .mm-min-bl { animation: mm-k-min-bl 1.25s ease-in-out infinite; }
+
+  /* 21. Menu */
+  & .mm-i-menu .mm-menu-bar { animation: mm-k-menu-bar 1.2s ease-in-out infinite; }
+  & .mm-i-menu .mm-menu-1 { animation-delay: .12s; }
+  & .mm-i-menu .mm-menu-2 { animation-delay: .24s; }
+
+  /* 22. MessageCircle (digitando) */
+  & .mm-i-message .mm-msg-bubble { animation: mm-k-msg-bubble 1.4s ease-in-out infinite; }
+  & .mm-i-message .mm-msg-dot { animation: mm-k-typing-dot 1.1s ease-in-out infinite; }
+  & .mm-i-message .mm-msg-d1 { animation-delay: .16s; }
+  & .mm-i-message .mm-msg-d2 { animation-delay: .32s; }
+
+  /* 23–25. Mic, Moon, MoveHorizontal */
+  & .mm-i-mic .mm-mic-capsule { animation: mm-k-mic-capsule 1.05s ease-in-out infinite; }
+  & .mm-i-moon .mm-moon-crescent { animation: mm-k-moon-sway 1.7s ease-in-out infinite; }
+  & .mm-i-moon .mm-moon-s1 { animation: mm-k-twinkle 1.4s ease-in-out infinite; }
+  & .mm-i-moon .mm-moon-s2 { animation: mm-k-twinkle 1.4s ease-in-out .45s infinite; }
+  & .mm-i-move-h .mm-mh-left { animation: mm-k-mh-left 1.15s ease-in-out infinite; }
+  & .mm-i-move-h .mm-mh-right { animation: mm-k-mh-right 1.15s ease-in-out infinite; }
+  & .mm-i-move-h .mm-mh-rail { animation: mm-k-mh-rail 1.15s ease-in-out infinite; }
+
+  /* 26–29. Pause, Phone, Play, Plus */
+  & .mm-i-pause .mm-pause-l { animation: mm-k-pause-l 1.15s ease-in-out infinite; }
+  & .mm-i-pause .mm-pause-r { animation: mm-k-pause-r 1.15s ease-in-out infinite; }
+  & .mm-i-phone .mm-phone-body { animation: mm-k-phone-ring 1.35s ease-in-out infinite; }
+  & .mm-i-phone .mm-phone-r1 { animation: mm-k-wave-out 1.35s ease-out infinite; }
+  & .mm-i-phone .mm-phone-r2 { animation: mm-k-wave-out 1.35s ease-out .2s infinite; }
+  & .mm-i-play .mm-play-tri { stroke-dasharray: 1; animation: mm-k-play-push 1.3s cubic-bezier(.22,1,.36,1) infinite; }
+  & .mm-i-plus .mm-plus-group { animation: mm-k-plus-spin 1.3s cubic-bezier(.22,1,.36,1) infinite; }
+  & .mm-i-plus .mm-plus-v,
+  & .mm-i-plus .mm-plus-h { stroke-dasharray: 1; animation: mm-k-stroke-draw 1.3s ease-out infinite; }
+  & .mm-i-plus .mm-plus-h { animation-delay: .14s; }
+
+  /* 30–36. Send, Signal, Sun, UserRound, Video, Wifi */
+  & .mm-i-send .mm-send-plane { animation: mm-k-send-fly 1.5s cubic-bezier(.22,1,.36,1) infinite; }
+  & .mm-i-send .mm-send-trail { stroke-dasharray: 1; animation: mm-k-send-trail 1.5s ease-out infinite; }
+  & .mm-i-signal .mm-sig-bar { animation: mm-k-chart-bar 1.45s cubic-bezier(.22,1,.36,1) infinite; }
+  & .mm-i-signal .mm-sig-1 { animation-delay: .12s; }
+  & .mm-i-signal .mm-sig-2 { animation-delay: .24s; }
+  & .mm-i-signal .mm-sig-3 { animation-delay: .36s; }
+  & .mm-i-signal .mm-sig-4 { animation-delay: .48s; }
+  & .mm-i-sun .mm-sun-core { animation: mm-k-sun-core 1.5s ease-in-out infinite; }
+  & .mm-i-sun .mm-sun-rays { animation: mm-k-sun-orbit 3.6s linear infinite; }
+  & .mm-i-sun .mm-sun-ray { animation: mm-k-sun-ray 1.4s ease-in-out calc(var(--r, 0) * 90ms) infinite; }
+  & .mm-i-user .mm-user-head { animation: mm-k-user-head 1.35s ease-in-out infinite; }
+  & .mm-i-user .mm-user-body { stroke-dasharray: 1; animation: mm-k-stroke-draw 1.35s ease-out infinite; }
+  & .mm-i-video .mm-vid-lens { animation: mm-k-vid-lens 1.3s ease-in-out infinite; }
+  & .mm-i-video .mm-vid-rec { animation: mm-k-rec-blink .95s ease-in-out infinite; }
+  & .mm-i-wifi .mm-wifi-dot { animation: mm-k-dot-blink 1.45s ease-out infinite; }
+  & .mm-i-wifi .mm-wifi-arc { animation: mm-k-wave-out 1.45s ease-out infinite; }
+  & .mm-i-wifi .mm-wifi-1 { animation-delay: .16s; }
+  & .mm-i-wifi .mm-wifi-2 { animation-delay: .32s; }
+  & .mm-i-wifi .mm-wifi-3 { animation-delay: .48s; }
+
+  /* ========================================================================
+     NUTBOOK INLINE SVG — 24 Coreografias multi-parte para todos os 1.176 ícones
+     ======================================================================== */
+
+  /* Gráficos de barras (horizontais ou verticais auto-detectados) */
+  & .mm-inline-svg[data-choreo="chart-bars"] [data-bar="h"] {
+    transform-box: view-box;
+    transform-origin: 6px center;
+    animation: mm-k-chart-bar-h 1.45s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 120ms) infinite;
+  }
+  & .mm-inline-svg[data-choreo="chart-bars"] [data-bar="v"] {
+    transform-box: view-box;
+    transform-origin: center 21px;
+    animation: mm-k-chart-bar 1.45s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 120ms) infinite;
+  }
+  & .mm-inline-svg[data-choreo="chart-bars"] :nth-child(n+2):not([data-bar]) {
+    stroke-dasharray: 1;
+    animation: mm-k-stroke-draw 1.45s ease-out calc(var(--i, 0) * 110ms) infinite;
+  }
+
+  /* Gráficos de linha & atividade EKG */
+  & .mm-inline-svg[data-choreo="chart-line"] :is(path, polyline):not([data-dot="true"]) {
+    stroke-dasharray: 1;
+    animation: mm-k-stroke-draw 1.55s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 160ms) infinite;
+  }
+
+  /* Gráfico de pizza */
+  & .mm-inline-svg[data-choreo="chart-pie"] > :first-child {
+    animation: mm-k-pie-slice 1.4s cubic-bezier(.22,1,.36,1) infinite;
+  }
+
+  /* Calendários Nutbook: página caindo + pontos/símbolos internos */
+  & .mm-inline-svg[data-choreo="calendar-flip"] [data-dot="true"] {
+    animation: mm-k-dot-blink 1.75s ease-in-out calc((var(--i, 4) - 4) * 140ms) infinite;
+  }
+  & .mm-inline-svg[data-choreo="calendar-flip"] > :nth-child(n+5):not([data-dot="true"]):not(.mm-cal-page) {
+    stroke-dasharray: 1;
+    animation: mm-k-stroke-draw 1.75s ease-out .35s infinite;
+  }
+
+  /* Foguetes Nutbook (rocket-01, rocket-02) */
+  & .mm-inline-svg[data-choreo="rocket-thruster"] .mm-sp-flame {
+    animation: mm-k-rocket-flame .42s ease-in-out infinite;
+  }
+  & .mm-inline-svg[data-choreo="rocket-thruster"] .mm-rocket-spark-1 {
+    animation: mm-k-rocket-spark .65s ease-out infinite;
+  }
+  & .mm-inline-svg[data-choreo="rocket-thruster"] .mm-rocket-spark-2 {
+    animation: mm-k-rocket-spark .65s ease-out .25s infinite;
+  }
+  & .mm-inline-svg[data-choreo="rocket-thruster"] > :not(.mm-sp-flame):not(.mm-rocket-spark) {
+    animation: mm-k-rocket-body 1.35s ease-in-out infinite;
+  }
+
+  /* Relógios & ampulheta */
+  & .mm-inline-svg[data-choreo="clock-tick"] > path {
+    transform-box: view-box;
+    transform-origin: 12px 12px;
+    animation: mm-k-clock-hand 2.2s steps(12, end) infinite;
+  }
+  & .mm-inline-svg[data-choreo="hourglass-flip"] {
+    animation: mm-k-hourglass 1.8s cubic-bezier(.22,1,.36,1) infinite;
+  }
+
+  /* Prédios & casas: janelas acendendo em sequência */
+  & .mm-inline-svg[data-choreo="building-lights"] [data-dot="true"] {
+    animation: mm-k-dot-blink 1.6s ease-in-out calc(var(--i, 0) * 110ms) infinite;
+  }
+  & .mm-inline-svg[data-choreo="building-lights"] > :not([data-dot="true"]) {
+    transform-box: view-box;
+    transform-origin: center 22px;
+    animation: mm-k-bookmark-drop 1.6s ease-out infinite;
+  }
+
+  /* Tampas que abrem (archive, trash, inbox, package) */
+  & .mm-inline-svg[data-choreo="lid-open"] > rect:first-child,
+  & .mm-inline-svg[data-choreo="lid-open"] > path:nth-child(2),
+  & .mm-inline-svg[data-choreo="lid-open"] > path:nth-child(3) {
+    transform-box: view-box;
+    transform-origin: 6px 6px;
+    animation: mm-k-lid-lift 1.4s cubic-bezier(.22,1,.36,1) infinite;
+  }
+
+  /* Cadeados & chaves */
+  & .mm-inline-svg[data-choreo="lock-shackle"] > path {
+    animation: mm-k-shackle-unlock 1.35s cubic-bezier(.22,1,.36,1) infinite;
+  }
+
+  /* Envelopes & mensagens */
+  & .mm-inline-svg[data-choreo="envelope-flap"] > path:first-child {
+    transform-box: view-box;
+    transform-origin: 12px 6px;
+    animation: mm-k-envelope-flap 1.45s ease-in-out infinite;
+  }
+
+  /* Sinos Nutbook */
+  & .mm-inline-svg[data-choreo="bell-clapper"] > path:nth-child(2) {
+    transform-box: view-box;
+    transform-origin: 12px 3px;
+    animation: mm-k-bell-dome 1.2s ease-in-out infinite;
+  }
+  & .mm-inline-svg[data-choreo="bell-clapper"] > path:first-child {
+    animation: mm-k-bell-clapper 1.2s ease-in-out .08s infinite;
+  }
+
+  /* Olho piscando + pupila olhando */
+  & .mm-inline-svg[data-choreo="eye-blink"] > path {
+    animation: mm-k-eye-blink 2.1s ease-in-out infinite;
+  }
+  & .mm-inline-svg[data-choreo="eye-blink"] > circle {
+    animation: mm-k-pupil-glance 2.1s ease-in-out infinite;
+  }
+
+  /* Coração batendo */
+  & .mm-inline-svg[data-choreo="heartbeat"] {
+    animation: mm-k-heartbeat 1.25s ease-in-out infinite;
+  }
+
+  /* Vistos & verificados desenhando */
+  & .mm-inline-svg[data-choreo="check-draw"] > path:last-of-type {
+    stroke-dasharray: 1;
+    animation: mm-k-stroke-draw 1.35s cubic-bezier(.22,1,.36,1) infinite;
+  }
+  & .mm-inline-svg[data-choreo="check-draw"] > :not(:last-of-type) {
+    stroke-dasharray: 1;
+    animation: mm-k-stroke-draw 1.35s ease-out infinite;
+  }
+
+  /* Bookmarks, tags & flags */
+  & .mm-inline-svg[data-choreo="bookmark-drop"] > :first-child {
+    transform-box: view-box;
+    transform-origin: 12px 3px;
+    animation: mm-k-bookmark-drop 1.3s cubic-bezier(.22,1,.36,1) infinite;
+  }
+  & .mm-inline-svg[data-choreo="bookmark-drop"] > :nth-child(n+2) {
+    stroke-dasharray: 1;
+    animation: mm-k-stroke-draw 1.3s ease-out .16s infinite;
+  }
+
+  /* Asteriscos, estrelas, sóis & flocos */
+  & .mm-inline-svg[data-choreo="asterisk-bloom"] {
+    animation: mm-k-sun-orbit 3s linear infinite;
+  }
+  & .mm-inline-svg[data-choreo="asterisk-bloom"] > * {
+    stroke-dasharray: 1;
+    animation: mm-k-stroke-draw 1.45s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 90ms) infinite;
+  }
+
+  /* Ondas irradiando */
+  & .mm-inline-svg[data-choreo="wave-radiate"] > * {
+    animation: mm-k-wave-out 1.45s ease-out calc(var(--i, 0) * 140ms) infinite;
+  }
+
+  /* Clima: nuvem flutuando + gotas/flocos caindo */
+  & .mm-inline-svg[data-choreo="rain-fall"] > :first-child {
+    animation: mm-k-cloud-drift 1.8s ease-in-out infinite;
+  }
+  & .mm-inline-svg[data-choreo="rain-fall"] > :nth-child(n+2) {
+    animation: mm-k-rain-drop 1.35s ease-in calc((var(--i, 1) - 1) * 160ms) infinite;
+  }
+
+  /* Download & Upload Nutbook */
+  & .mm-inline-svg[data-choreo="download-drop"] > :first-child,
+  & .mm-inline-svg[data-choreo="download-drop"] > :nth-child(3) {
+    animation: mm-k-download-arrow 1.35s cubic-bezier(.22,1,.36,1) infinite;
+  }
+  & .mm-inline-svg[data-choreo="upload-launch"] > :first-child,
+  & .mm-inline-svg[data-choreo="upload-launch"] > :nth-child(2) {
+    animation: mm-k-upload-arrow 1.35s cubic-bezier(.22,1,.36,1) infinite;
+  }
+
+  /* Cópia / camadas */
+  & .mm-inline-svg[data-choreo="copy-peel"] > :first-child {
+    animation: mm-k-copy-peel 1.35s cubic-bezier(.22,1,.36,1) infinite;
+  }
+
+  /* Raio / energia */
+  & .mm-inline-svg[data-choreo="electric-spark"] > * {
+    stroke-dasharray: 1;
+    animation: mm-k-electric 1.15s ease-in-out infinite;
+  }
+
+  /* Rotação com traço (refresh / sync / repeat) */
+  & .mm-inline-svg[data-choreo="orbit-draw"] {
+    animation: mm-k-orbit 1.75s cubic-bezier(.3,.1,.2,1) infinite;
+  }
+  & .mm-inline-svg[data-choreo="orbit-draw"] > * {
+    stroke-dasharray: 1;
+    animation: mm-k-stroke-draw 1.75s ease-out infinite;
+  }
+
+  /* Setas Nutbook */
+  & .mm-inline-svg[data-choreo="arrow-draw"] > :first-child {
+    stroke-dasharray: 1;
+    animation: mm-k-stroke-draw 1.25s cubic-bezier(.22,1,.36,1) infinite;
+  }
+  & .mm-inline-svg[data-choreo="arrow-draw"] > :nth-child(n+2) {
+    animation: mm-k-head-right 1.25s cubic-bezier(.22,1,.36,1) .08s infinite;
+  }
+
+  /* Layout & grids montando bloco por bloco */
+  & .mm-inline-svg[data-choreo="layout-assemble"] > * {
+    animation: mm-k-wire-part 1.5s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 110ms) infinite;
+  }
+
+  /* Âncora & viagens */
+  & .mm-inline-svg[data-choreo="anchor-sway"] {
+    transform-box: view-box;
+    transform-origin: 12px 4px;
+    animation: mm-k-anchor-sway 1.65s ease-in-out infinite;
+  }
+
+  /* Desenho vetorial sequencial (padrão criativo para todos os demais ícones Single) */
+  & .mm-inline-svg[data-choreo="stroke-draft"][data-variant="single"] > :not([data-dot="true"]) {
+    stroke-dasharray: 1;
+    animation: mm-k-stroke-draw 1.5s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 90ms) infinite;
+  }
+  & .mm-inline-svg[data-choreo="stroke-draft"][data-variant="single"] > [data-dot="true"] {
+    animation: mm-k-dot-blink 1.5s ease-in-out calc(var(--i, 0) * 90ms) infinite;
+  }
+
+  /* Variante Duo (camadas preenchidas surgem em cascata da esquerda para a direita) */
+  & .mm-inline-svg[data-variant="duo"] > * {
+    animation: mm-k-duo-bloom 1.45s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 110ms) infinite;
+  }
+
+  /* Garante que TODOS os traços desenhados cujo path original vai da direita para a esquerda desenhem da esquerda para a direita */
+  & .mm-inline-svg:is([data-choreo="stroke-draft"], [data-choreo="chart-line"], [data-choreo="check-draw"], [data-choreo="bookmark-drop"], [data-choreo="asterisk-bloom"], [data-choreo="arrow-draw"], [data-choreo="orbit-draw"])[data-variant="single"] [data-rtl-path="true"]:is(path, line, polyline) {
+    animation-name: mm-k-stroke-draw-ltr;
+  }
+}
+
+/* Loop contínuo do ProcessChart apenas quando "Animar todos" está ativo, preservando o timing exato do site */
+.mm-icon-glyph[data-playing="true"] .mm-i-chart .mm-chart-bar {
+  animation: mm-k-site-chart-bar-loop 2.4s both infinite;
+}
+.mm-icon-glyph[data-playing="true"] .mm-i-chart .mm-chart-1 { animation-delay: .18s; }
+.mm-icon-glyph[data-playing="true"] .mm-i-chart .mm-chart-2 { animation-delay: .36s; }
+.mm-icon-glyph[data-playing="true"] .mm-i-chart .mm-chart-3 { animation-delay: .54s; }
+.mm-icon-glyph[data-playing="true"] .mm-i-chart .mm-chart-line {
+  animation: mm-k-site-chart-line-loop 2.4s both infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-icon-glyph,
+  .mm-icon-glyph * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

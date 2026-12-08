@@ -16,6 +16,7 @@ import './tokens.css'
 import './shadcn.css'
 import './components.css'
 import './library.css'
+import './icon-animations.css'
 import './site.css'
 import './guide.css'
 
@@ -53,13 +54,14 @@ const notes = {
   Stepper:'Reserve os círculos numerados para etapas ordenadas. Nomeie cada passo para tecnologias assistivas.',
   Badge:'Identifique o conteúdo com uma categoria breve. Para filtrar a coleção, use o filtro em pílula.',
   Card:'Concentre cada card em uma ideia. O rótulo contextualiza o título e o parágrafo registra a decisão.',
-  CaseCard:'Preencha as tags, a frase principal, o highlight e o resumo. Substitua as três áreas cinzas pela imagem de fundo e pelas capturas desktop e mobile.',
+  CaseCard:'Compare a versão completa (Sicredi, com foto de capa, mockups inclinados, vídeo mobile e animação sequencial) com o empty stage em wireframe. Use as diretrizes para preencher novos projetos mantendo a mesma grade e hierarquia.',
   Avatar:'Use a fotografia com nome acessível. Na ausência de imagem, mostre as iniciais.',
   SpecBar:'Abra o case com dados objetivos. Em telas estreitas, os pares de rótulo e valor podem quebrar de linha.',
   StepStack:'Destaque o passo que está sendo explicado. Mantenha a sequência legível de cima para baixo.',
-  SiteHeader:'Use a assinatura como acesso ao início. O menu se recolhe em prévias estreitas.',
+  SiteHeader:'Implementação fiel ao cabeçalho do portfólio (HeaderMenu.tsx): assinatura marimou ✳, links principais, CTA de currículo em pílula lima, seletor de idioma com bandeiras SVG, alternador de tema e controle de animações. Alterne entre Topo e Rolado para ver os dois estados.',
+  SiteHeaderMobile:'Comparativo lado a lado entre o menu mobile atual do site (observado) e uma proposta nova que preserva o modal flutuante, corrige o logotipo marimou ✳, equilibra os tamanhos dos links e compacta o controle de animações em uma única linha.',
   SiteFooter:'O bloco lima encerra a leitura e destaca o próximo contato.',
-  AskMari:'Este diálogo demonstra perguntas e respostas locais. Escape fecha a janela e devolve o foco ao gatilho.',
+  AskMari:'Implementação fiel ao MariChat do portfólio: gatilho circular com memoji em repouso (closed), pílula expandida no hover (“Pergunte à Mari”) e card aberto interativo com abas de assuntos, perguntas sugeridas e respostas com StreamingText. Restrito ao website.',
   Recommendation:'Atribua cada fala à pessoa e mantenha os controles de troca ao alcance do teclado.',
   BrowserFrame:'Use sempre a moldura escura no desktop, inclusive no tema claro.',
   PhoneFrame:'Use capturas verticais. A moldura mantém a proporção e a barra de status do dispositivo.',
@@ -88,6 +90,7 @@ function App() {
   const current=item?.[2] || id
   const group=groups.find(g=>g[0]===current)
   useEffect(()=>{
+    if(import.meta.env.MODE==='vercel')return
     const controller=new AbortController()
     fetch('./nutbook/available.json',{signal:controller.signal})
       .then(response=>response.headers.get('content-type')?.includes('application/json') ? response.json() : null)
@@ -117,11 +120,11 @@ function App() {
   return <><PublicExampleStyles/><a className="skip" href="#main-content" onClick={e=>{e.preventDefault();main.current.focus()}}>Pular para o conteúdo</a>
     <header className="mast"><div className="wide mast-inner"><a className="signature" href="#/" aria-label="Mari Mou, início"><Wordmark/><span>Design System</span></a>{group && id!=='inicio' && <span className="mast-location">{groupName(current)}</span>}<div className="mast-tools"><span className="version">v1.0.0</span><IconButton className="theme-button" onClick={toggleTheme} label={'Ativar tema '+(theme==='dark'?'claro':'escuro')}>{theme==='dark'?<Sun size={16}/>:<Moon size={16}/>}</IconButton></div></div></header>
     {group && id!=='inicio' && !nutbook && <GroupHeading group={current} query={query} setQuery={setQuery}/>}
-    <div className="nav-wrap"><nav ref={categories} className="wide categories" aria-label="Categorias">{groups.map(([key,title,Icon])=><a key={key} href={key==='inicio'?'#/':'#/'+key} aria-current={current===key?'page':undefined} onClick={()=>setQuery('')}><Icon size={18} strokeWidth={1.5}/>{title}</a>)}</nav></div>
+    <div className="nav-wrap"><nav ref={categories} className="wide categories" aria-label="Categorias">{groups.filter(([key])=>key!=='nutbook'||import.meta.env.MODE!=='vercel').map(([key,title,Icon])=><a key={key} href={key==='inicio'?'#/':'#/'+key} aria-current={current===key?'page':undefined} onClick={()=>setQuery('')}><Icon size={18} strokeWidth={1.5}/>{title}</a>)}</nav></div>
     <main id="main-content" ref={main} tabIndex={-1} className={'wide content '+(id==='inicio'?'home':nutbook?'nutbook-page':'inner')}>
       {id==='inicio'?<Home/>:nutbook?(
         nutbookAvailable ? <iframe className="nutbook-catalog" src="./nutbook/index.html?embed" title="Biblioteca Nutbook da Mari Mou"/> :
-        <div className="wide inner"><h1>Nutbook</h1><p role="status">{nutbookAvailable===null?'Carregando biblioteca…':'Gere a biblioteca local com node nutbook/build.mjs para abrir os componentes.'}</p></div>
+        <div className="wide inner"><h1>Nutbook</h1><p role="status">{import.meta.env.MODE==='vercel'?'A biblioteca Nutbook está disponível no ambiente local.':nutbookAvailable===null?'Carregando biblioteca…':'Gere a biblioteca local com node nutbook/build.mjs para abrir os componentes.'}</p></div>
       ):group?<Guide group={current} target={item?.[0]||section} query={query} onNotice={notify} Detail={Detail} clear={()=>setQuery('')}/>:<div className="empty"><h1>Página não encontrada</h1><a href="#/todos">Abrir o catálogo</a></div>}
     </main>{!nutbook&&<footer className="wide colophon"><span>Mari Mou <b>✳︎</b> Design System</span><span>v1.0.0</span></footer>}<div className={'toast '+(notice?'shown':'')} role="status">{notice}</div></>
 }

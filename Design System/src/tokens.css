@@ -40,6 +40,10 @@
   --mm-icon-md: 20px;
   --mm-icon-lg: 24px;
   --mm-icon-xl: 32px;
+  --mm-icon-black: #1b1d15;
+  --mm-icon-white: #ffffff;
+  --mm-icon-lime: #bddb42;
+  --mm-icon-forest: #485a16;
   --mm-button-label-sm: 14px;
   --mm-button-label-md: var(--mm-type-md);
   --mm-button-label-lg: 18px;

@@ -1,4 +1,7 @@
 import { PublicExample } from './PublicExamples'
+import { CaseCardShowcase } from './CaseCardShowcase'
+import { SiteHeaderShowcase, SiteHeaderMobileShowcase } from './SiteHeaderShowcase'
+import { AskMariShowcase } from './AskMariShowcase'
 import React, { useState } from 'react'
 import * as M from './components'
 import { ArrowRight, Heart } from 'lucide-react'
@@ -82,7 +85,7 @@ export function Card() {
 }
 
 export function CaseCard() {
-  return <div className="mm-template"><M.CaseCard project={{id:'sicredi',client:'Projeto exemplo',placeholder:true,tags:['Research','UX'],title:'Lorem ipsum dolor sit amet.',metric:'+000%',caption:'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'}} showMedia/><ol><li><strong>Tags</strong> · disciplinas selecionadas a partir das opções cadastradas no site.</li><li><strong>Frase</strong> · título editorial com o ponto de vista do projeto.</li><li><strong>Highlight</strong> · resultado, número ou palavra em destaque.</li><li><strong>Resumo</strong> · uma frase que explica o projeto ou contextualiza o resultado.</li></ol></div>
+  return <CaseCardShowcase />
 }
 
 export function Avatar() {
@@ -98,7 +101,11 @@ export function StepStack() {
 }
 
 export function SiteHeader() {
-  return <M.SiteHeader/>
+  return <SiteHeaderShowcase />
+}
+
+export function SiteHeaderMobile() {
+  return <SiteHeaderMobileShowcase />
 }
 
 export function SiteFooter() {
@@ -106,7 +113,7 @@ export function SiteFooter() {
 }
 
 export function AskMari() {
-  return <M.AskMari questions={[['Por onde começo?', 'Os cards de projeto apresentam o contexto e o resultado de cada case.'],['Quais são as disciplinas?', 'Pesquisa, design de produto e direção visual.']]}/>
+  return <AskMariShowcase />
 }
 
 export function Recommendation() {

@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Copy, Download, Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { ArrowRight, Download, Copy, Pause, Play } from 'lucide-react'
 import { IconButton, Wordmark } from './components'
 import { foundations } from './catalog'
 import { Inventory } from './Inventory'
-import { IconGallery } from './IconGallery'
+import { ICON_COLORS, Icon, IconColorPicker, IconGallery } from './IconGallery'
+import { BESPOKE_DESCRIPTIONS } from './portfolio-icons'
 import tokenStyles from './tokens.css?raw'
 
 const tokensUrl = 'data:text/css;charset=utf-8,' + encodeURIComponent(tokenStyles)
@@ -12,7 +13,20 @@ export const palette = [['lime','Lima'],['ivory','Marfim'],['sage','Sálvia'],['
 const token = key => '--mm-' + key
 const value = key => getComputedStyle(document.documentElement).getPropertyValue(token(key)).trim()
 const semantics = [['page','Fundo da página'],['surface','Fundo de card'],['raised','Superfície elevada'],['text','Texto principal'],['muted','Texto de apoio'],['accent','Preenchimento de ação'],['on-accent','Texto sobre lima'],['accent-text','Ênfase em texto'],['focus','Anel de foco'],['error','Mensagem de erro'],['success','Confirmação']]
-const iconExamples = [['Buscar',Search],['Avançar',ArrowRight],['Abrir',ArrowUpRight],['Expandir',ChevronDown],['Menu',Menu],['Fechar',X],['Claro',Sun],['Escuro',Moon],['Confirmar',Check]]
+const iconExamples = [
+  ['Gráfico', 'ProcessChart'],
+  ['Calendário', 'Calendar'],
+  ['Foguete', 'Rocket'],
+  ['Wireframe', 'ProcessWireframe'],
+  ['Pesquisa', 'ProcessSearch'],
+  ['Sino', 'Bell'],
+  ['Wi-Fi', 'Wifi'],
+  ['Bateria', 'BatteryFull'],
+  ['Confirmação dupla', 'CheckCheck'],
+  ['Download', 'Download'],
+  ['Mensagem', 'MessageCircle'],
+  ['Sol', 'Sun'],
+]
 export function CopyButton({ text, label = 'Copiar', onNotice }) {
   async function copy() {
     try { await navigator.clipboard.writeText(text); onNotice('Copiado para a área de transferência.') }
@@ -44,12 +58,78 @@ function Shapes({ onNotice }) {
   return <><h2>Forma e elevação</h2><p className="explain">O card de 20 px e a pílula de 100 px vêm dos frames desktop. O raio de campo de 9 px aparece no painel do site. O catálogo propõe esses nomes para reuso.</p><div className="shape-grid">{[['radius-field','Campo'],['radius-card','Card'],['radius-pill','Pílula']].map(([name,label]) => <div key={name}><i style={{borderRadius:value(name)}}/><b>{label}</b><code>{value(name)}</code></div>)}</div><div className="token-table">{[['radius-field','Campo'],['radius-card','Card'],['radius-pill','Ação'],['line','Borda de superfície'],['shadow','Elevação de diálogo']].map(([name,description]) => <TokenRow key={name} {...{name,description,onNotice}}/>)}</div></>
 }
 function Iconography({onNotice}) {
-  return <><h2>Assinatura</h2><div className="brand-sample"><Wordmark/></div><p className="explain">Alexandria em dois pesos, com o sinal de oito pontas ao lado do nome.</p><h2>Ícones de interface</h2><p className="explain">Ícones lineares Lucide acompanham os controles. A ação tem rótulo visível ou nome acessível.</p><div className="icon-grid">{iconExamples.map(([name,Icon])=><div key={name}><Icon size={24} strokeWidth={1.5}/><span>{name}</span></div>)}</div><IconGallery onNotice={onNotice}/></>
+  const [iconColor, setIconColor] = useState('lime')
+  const [playing, setPlaying] = useState(false)
+  const colorMeta = ICON_COLORS.find(c => c.id === iconColor) || ICON_COLORS[2]
+  return <>
+    <h2>Assinatura</h2>
+    <div className="brand-sample"><Wordmark/></div>
+    <p className="explain">Alexandria em dois pesos, com o sinal de oito pontas ao lado do nome.</p>
+    <h2>Cores e animação personalizada dos ícones</h2>
+    <p className="explain">Cada ícone possui coreografia própria baseada em sua metáfora — gráficos crescem da base, folhas do calendário caem marcando o tempo, o foguete acende a chama separada embaixo da nave — nas 4 cores oficiais: <strong>preto</strong> (<code>#1B1D15</code>), <strong>branco</strong> (<code>#FFFFFF</code>), <strong>verde-lima</strong> (<code>#BDDB42</code>) e <strong>verde escuro</strong> (<code>#485A16</code>).</p>
+    <div className="mm-icon-palette-grid">
+      {ICON_COLORS.map(item => (
+        <button
+          key={item.id}
+          type="button"
+          className={'mm-icon-palette-card mm-icon-trigger ' + (iconColor === item.id ? 'is-selected' : '')}
+          aria-pressed={iconColor === item.id}
+          onClick={() => setIconColor(item.id)}
+        >
+          <div className="mm-icon-palette-stage" data-surface={item.surface}>
+            <Icon name="ProcessChart" size="xl" color={item.id} animated playing={playing} />
+            <Icon name="Calendar" size="lg" color={item.id} animated playing={playing} />
+            <Icon name="Rocket" size="lg" color={item.id} animated playing={playing} />
+          </div>
+          <div className="mm-icon-palette-meta">
+            <b><i style={{background:item.hex}} aria-hidden="true"/>{item.label}</b>
+            <code>{item.hex} · var({item.token})</code>
+          </div>
+        </button>
+      ))}
+    </div>
+    <div className="mm-icon-controls-bar">
+      <IconColorPicker value={iconColor} onChange={setIconColor} label="Selecionar cor dos ícones de interface" />
+      <button type="button" className="mm-button secondary sm mm-icon-play-toggle" aria-pressed={playing} onClick={() => setPlaying(!playing)}>
+        {playing ? <Pause size={14}/> : <Play size={14}/>}
+        {playing ? 'Pausar loop' : 'Animar todos'}
+      </button>
+    </div>
+    <h2>Coreografias em destaque</h2>
+    <p className="explain">Passe o ponteiro sobre qualquer card ou ative <strong>Animar todos</strong> para ver a animação personalizada de cada ícone.</p>
+    <div className="icon-grid mm-icon-interface-grid" data-icon-color={iconColor}>
+      {iconExamples.map(([label, name]) => (
+        <button
+          key={name}
+          type="button"
+          className="mm-icon-sample-btn mm-icon-trigger"
+          title={BESPOKE_DESCRIPTIONS[name] + ' · Copiar ' + name}
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText('<Icon name="' + name + '" size="lg" color="' + iconColor + '" animated />')
+              onNotice('Código de ' + name + ' (' + colorMeta.label + ') copiado.')
+            } catch {
+              onNotice('A cópia foi bloqueada pelo navegador.')
+            }
+          }}
+        >
+          <span className="mm-icon-well" data-surface={colorMeta.surface}>
+            <Icon name={name} size="lg" color={iconColor} animated playing={playing} />
+          </span>
+          <strong>{label}</strong>
+          <small>{BESPOKE_DESCRIPTIONS[name]}</small>
+          <code>{name}</code>
+        </button>
+      ))}
+    </div>
+    <IconGallery onNotice={onNotice} color={iconColor} onColorChange={setIconColor} playing={playing} onPlayingChange={setPlaying}/>
+  </>
 }
 function Scales({onNotice}) {
   const families = [['icon','Ícones'],['control','Controles'],['badge','Badges'],['type','Tipografia'],['radius','Raios'],['shadow','Elevação'],['stroke','Contornos'],['lime','Lima'],['sage','Sálvia'],['ink','Tinta'],['grid','Grid'],['layout','Layout'],['motion','Movimento']]
   const names = [...tokenStyles.matchAll(/--mm-([a-z]+-[a-z0-9]+):/g)].map(m=>m[1])
-  return <><h2>Escalas de produto</h2><p className="explain">Escalas da versão 1.0. O passo 500 corresponde à cor de origem. Os demais passos são misturas propostas para interfaces. Copie o alias para usar no CSS.</p>{families.map(([prefix,label])=><section className="mm-scale" key={prefix}><h3>{label}</h3><div className="token-table">{[...new Set(names.filter(n=>n.startsWith(prefix+'-')))].map(name=><TokenRow key={name} name={name} description={label} onNotice={onNotice} sample={['lime','sage','ink'].includes(prefix)?<i style={{background:'var(--mm-'+name+')'}}/>:null}/>)}</div></section>)}</>
+  const colorIconTokens = new Set(['icon-black','icon-white','icon-lime','icon-forest'])
+  return <><h2>Escalas de produto</h2><p className="explain">Escalas da versão 1.0. O passo 500 corresponde à cor de origem. Os demais passos são misturas propostas para interfaces. Copie o alias para usar no CSS.</p>{families.map(([prefix,label])=><section className="mm-scale" key={prefix}><h3>{label}</h3><div className="token-table">{[...new Set(names.filter(n=>n.startsWith(prefix+'-')))].map(name=><TokenRow key={name} name={name} description={label} onNotice={onNotice} sample={['lime','sage','ink'].includes(prefix) || colorIconTokens.has(name)?<i style={{background:'var(--mm-'+name+')'}}/>:null}/>)}</div></section>)}</>
 }
 function Motion({ onNotice }) {
   const [moved,setMoved] = useState(false)

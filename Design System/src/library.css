@@ -39,3 +39,46 @@
 @media(max-width:730px){.mm-spec-tokens .token-row{grid-template-columns:1fr auto}.mm-spec-tokens .token-row>code,.mm-spec-tokens .token-row>span{grid-column:1}}
 
 .mm-photo-stack>div:first-child{touch-action:pan-y;cursor:grab;user-select:none}.mm-photo-stack>div:first-child:active{cursor:grabbing}.mm-photo-stack img{pointer-events:none}
+
+/* Ícones: 4 cores oficiais (preto, branco, verde-lima e verde escuro) + superfícies de contraste. */
+.mm-icon-glyph[data-icon-color="black"]{color:var(--mm-icon-black)}
+.mm-icon-glyph[data-icon-color="white"]{color:var(--mm-icon-white)}
+.mm-icon-glyph[data-icon-color="lime"]{color:var(--mm-icon-lime)}
+.mm-icon-glyph[data-icon-color="dark-green"]{color:var(--mm-icon-forest)}
+
+.mm-icon-palette-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px}
+.mm-icon-palette-card{display:grid;gap:10px;padding:12px;border-radius:14px;background:var(--mm-surface);border:1px solid var(--mm-line);color:var(--mm-text);text-align:left;transition:border-color var(--mm-quick),transform var(--mm-quick)}
+.mm-icon-palette-card:hover,.mm-icon-palette-card.is-selected{border-color:var(--mm-accent-text)}
+.mm-icon-palette-card.is-selected{box-shadow:0 0 0 1px var(--mm-accent-text)}
+.mm-icon-palette-stage{display:flex;align-items:center;justify-content:center;gap:18px;min-height:76px;border-radius:10px;padding:12px;border:1px solid transparent}
+.mm-icon-palette-stage[data-surface="light"]{background:#f2f1e8;border-color:#c9cfb9}
+.mm-icon-palette-stage[data-surface="dark"]{background:#1b1d15;border-color:#3a412e}
+.mm-icon-palette-meta{display:grid;gap:3px}
+.mm-icon-palette-meta b{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600}
+.mm-icon-palette-meta b i{width:11px;height:11px;border-radius:50%;border:1px solid color-mix(in srgb,var(--mm-text) 48%,transparent);flex:none}
+.mm-icon-palette-meta code{font-size:11px;color:var(--mm-muted)}
+
+.mm-icon-controls-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:14px 0 18px}
+.mm-icon-swatches{display:flex;flex-wrap:wrap;gap:8px}
+.mm-icon-swatch-btn{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--mm-surface);border:1px solid var(--mm-line);color:var(--mm-text);font-size:12px;font-weight:500;transition:border-color var(--mm-quick),background var(--mm-quick)}
+.mm-icon-swatch-btn i{width:12px;height:12px;border-radius:50%;border:1px solid color-mix(in srgb,var(--mm-text) 48%,transparent);flex:none}
+.mm-icon-swatch-btn code{font-size:10.5px;color:var(--mm-muted)}
+.mm-icon-swatch-btn:hover{border-color:var(--mm-accent-text)}
+.mm-icon-swatch-btn[aria-checked="true"]{border-color:var(--mm-accent-text);background:var(--mm-raised);font-weight:600}
+.mm-icon-play-toggle[aria-pressed="true"]{background:var(--mm-accent);color:var(--mm-on-accent);border-color:var(--mm-accent)}
+
+.mm-icon-well{display:grid;place-items:center;width:46px;height:46px;border-radius:11px;border:1px solid transparent;transition:border-color .2s}
+.mm-icon-well[data-surface="light"]{background:#f2f1e8;border-color:#c9cfb9}
+.mm-icon-well[data-surface="dark"]{background:#1b1d15;border-color:#3a412e}
+
+.mm-icon-interface-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-bottom:28px}
+.mm-icon-sample-btn{display:grid;justify-items:center;align-content:start;gap:7px;padding:15px 12px;border-radius:13px;background:var(--mm-surface);border:1px solid var(--mm-line);color:var(--mm-text);font-size:12.5px;text-align:center;transition:border-color var(--mm-quick),transform var(--mm-quick)}
+.mm-icon-sample-btn strong{font-size:12.5px;font-weight:600}
+.mm-icon-sample-btn small{font-size:10.5px;line-height:1.38;color:var(--mm-muted)}
+.mm-icon-sample-btn code{font-size:10px;color:var(--mm-accent-text);white-space:nowrap}
+.mm-icon-sample-btn:hover,.mm-icon-library button:hover{border-color:var(--mm-accent-text);transform:translateY(-1px)}
+.mm-icon-library button{padding:12px 8px;gap:9px;min-height:98px}
+.mm-icon-library button:hover .mm-icon-well,.mm-icon-sample-btn:hover .mm-icon-well{border-color:var(--mm-accent-text)}
+
+@media(max-width:960px){.mm-icon-palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mm-icon-palette-grid{grid-template-columns:1fr}}
