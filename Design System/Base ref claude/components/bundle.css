@@ -1,0 +1,651 @@
+/* Mari Mou — bundle.css
+   Estilo dos componentes. Carregado depois de tokens.css, entao usa as
+   variaveis geradas: cores tema-aware (--dark, --ivory, --lime, --surface,
+   --hairline, --on-lime ...) e a camada semantica (--accent, --bg-surface,
+   --text, --focus-ring ...). Classes com prefixo mm- para nao colidir com as
+   classes de estilo de texto (.body, .label) que tokens.css tambem gera.
+
+   Estados: alem de :hover/:focus-visible, cada componente aceita as classes
+   utilitarias .is-hover e .is-focus, que forcam o mesmo visual. Servem para os
+   previews mostrarem os estados parados dentro da biblioteca. */
+
+/* ---- primitivos ---- */
+:root {
+  --mm-ring: 0 0 0 2px var(--dark), 0 0 0 4px var(--lime);
+  --mm-dur: 150ms;
+  --mm-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mm-btn, .mm-iconbtn, .mm-input, .mm-textarea, .mm-select,
+.mm-badge, .mm-filter, .mm-tab, .mm-switch, .mm-check, .mm-radio {
+  font-family: var(--font-body), "Inter", sans-serif;
+  box-sizing: border-box;
+}
+
+/* =====================================================================
+   Button  (grupo Acoes)
+   Consolida os varios tamanhos do site em 3 passos (sm/md/lg) e tres
+   variantes. md ~= capsula base do site (padding ~15x23, texto 12-13).
+   ===================================================================== */
+.mm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--mm-dur) var(--mm-ease),
+              background-color var(--mm-dur) var(--mm-ease),
+              border-color var(--mm-dur) var(--mm-ease),
+              color var(--mm-dur) var(--mm-ease);
+}
+.mm-btn--sm { padding: 7px 14px; font-size: 12px; gap: 6px; }
+.mm-btn--md { padding: 11px 19px; font-size: 13px; }
+.mm-btn--lg { padding: 14px 24px; font-size: 14px; gap: 9px; }
+.mm-btn--full { width: 100%; }
+
+.mm-btn__icon { display: inline-flex; }
+.mm-btn--sm .mm-btn__icon svg { width: 15px; height: 15px; }
+.mm-btn--md .mm-btn__icon svg { width: 16px; height: 16px; }
+.mm-btn--lg .mm-btn__icon svg { width: 18px; height: 18px; }
+
+/* primary: campo lima, texto escuro (padrao dominante do site) */
+.mm-btn--primary { background: var(--lime); color: var(--on-lime); }
+.mm-btn--primary:hover, .mm-btn--primary.is-hover {
+  background: var(--lime-light); transform: translateY(-2px);
+}
+/* secondary: contorno, texto ivory (capsula outline do header) */
+.mm-btn--secondary { background: transparent; color: var(--ivory); border-color: var(--hairline); }
+.mm-btn--secondary:hover, .mm-btn--secondary.is-hover {
+  border-color: var(--lime);
+  background: color-mix(in srgb, var(--lime) 12%, transparent);
+  transform: translateY(-2px);
+}
+/* ghost: so texto */
+.mm-btn--ghost { background: transparent; color: var(--ivory); }
+.mm-btn--ghost:hover, .mm-btn--ghost.is-hover { background: var(--surface); }
+
+.mm-btn:focus-visible, .mm-btn.is-focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--dark), 0 0 0 4px var(--lime);
+}
+.mm-btn:disabled, .mm-btn[aria-disabled="true"] {
+  opacity: 0.45; cursor: not-allowed; transform: none;
+}
+.mm-btn.is-loading { cursor: progress; }
+.mm-btn.is-loading .mm-btn__label { opacity: 0.7; }
+
+/* spinner */
+.mm-spinner {
+  width: 1em; height: 1em; flex: none;
+  border: 2px solid currentColor; border-right-color: transparent;
+  border-radius: 50%;
+  animation: mm-spin 0.6s linear infinite;
+}
+@keyframes mm-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mm-spinner { animation-duration: 1.2s; }
+  .mm-btn { transition: none; }
+}
+
+/* =====================================================================
+   IconButton  (grupo Acoes) — controle circular do site (38px, icone lima)
+   ===================================================================== */
+.mm-iconbtn {
+  display: inline-grid; place-items: center;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--lime);
+  border-radius: var(--radius-circle);
+  cursor: pointer;
+  transition: border-color var(--mm-dur) var(--mm-ease), background var(--mm-dur) var(--mm-ease);
+}
+.mm-iconbtn--sm { width: 32px; height: 32px; }
+.mm-iconbtn--md { width: 38px; height: 38px; }
+.mm-iconbtn--sm svg { width: 15px; height: 15px; }
+.mm-iconbtn--md svg { width: 17px; height: 17px; }
+.mm-iconbtn:hover, .mm-iconbtn.is-hover { border-color: var(--lime); }
+.mm-iconbtn:focus-visible, .mm-iconbtn.is-focus {
+  outline: none; box-shadow: 0 0 0 2px var(--dark), 0 0 0 4px var(--lime);
+}
+.mm-iconbtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* =====================================================================
+   Field wrapper + Input + Textarea + Select  (grupo Formulario)
+   Campo tema-aware: fundo surface, borda hairline, foco lima.
+   ===================================================================== */
+.mm-field { display: flex; flex-direction: column; gap: 6px; }
+.mm-field__label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--ivory);
+}
+.mm-field__hint { font-size: 11px; color: var(--muted); }
+.mm-field__error { font-size: 11px; color: var(--error-text); }
+
+.mm-input, .mm-textarea, .mm-select {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  color: var(--ivory);
+  font-family: var(--font-body), sans-serif;
+  outline: none;
+  transition: border-color var(--mm-dur) var(--mm-ease), box-shadow var(--mm-dur) var(--mm-ease);
+}
+.mm-input::placeholder, .mm-textarea::placeholder { color: var(--muted); }
+.mm-field--sm .mm-input, .mm-field--sm .mm-select { padding: 8px 11px; font-size: 12px; }
+.mm-field--md .mm-input, .mm-field--md .mm-select { padding: 10px 13px; font-size: 13px; }
+.mm-textarea { padding: 10px 13px; font-size: 13px; min-height: 92px; resize: vertical; line-height: 1.6; }
+
+.mm-input:focus, .mm-input.is-focus,
+.mm-textarea:focus, .mm-textarea.is-focus,
+.mm-select:focus, .mm-select.is-focus {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime) 22%, transparent);
+}
+.mm-field.is-invalid .mm-input,
+.mm-field.is-invalid .mm-textarea,
+.mm-field.is-invalid .mm-select { border-color: var(--error-border); }
+.mm-input:disabled, .mm-textarea:disabled, .mm-select:disabled {
+  opacity: 0.5; cursor: not-allowed;
+}
+
+/* select chevron */
+.mm-select-wrap { position: relative; display: block; }
+.mm-select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 34px; cursor: pointer;
+}
+.mm-select-wrap__chev {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  pointer-events: none; color: var(--muted); display: inline-flex;
+}
+
+/* =====================================================================
+   Checkbox + Radio + Switch  (grupo Formulario)
+   ===================================================================== */
+.mm-check, .mm-radio {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--ivory); cursor: pointer;
+}
+.mm-check input, .mm-radio input { position: absolute; opacity: 0; width: 0; height: 0; }
+.mm-check__box {
+  width: 18px; height: 18px; flex: none;
+  border: 1.5px solid var(--muted);
+  border-radius: 5px;
+  display: inline-grid; place-items: center;
+  color: var(--on-lime);
+  transition: background var(--mm-dur) var(--mm-ease), border-color var(--mm-dur) var(--mm-ease);
+}
+.mm-check__box svg { width: 12px; height: 12px; opacity: 0; }
+.mm-check input:checked + .mm-check__box,
+.mm-check.is-checked .mm-check__box {
+  background: var(--lime); border-color: var(--lime);
+}
+.mm-check input:checked + .mm-check__box svg,
+.mm-check.is-checked .mm-check__box svg { opacity: 1; }
+
+.mm-radio__dot {
+  width: 18px; height: 18px; flex: none;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  display: inline-grid; place-items: center;
+  transition: border-color var(--mm-dur) var(--mm-ease);
+}
+.mm-radio__dot::after {
+  content: ""; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--lime); transform: scale(0);
+  transition: transform var(--mm-dur) var(--mm-ease);
+}
+.mm-radio input:checked + .mm-radio__dot,
+.mm-radio.is-checked .mm-radio__dot { border-color: var(--lime); }
+.mm-radio input:checked + .mm-radio__dot::after,
+.mm-radio.is-checked .mm-radio__dot::after { transform: scale(1); }
+
+.mm-check input:focus-visible + .mm-check__box,
+.mm-radio input:focus-visible + .mm-radio__dot,
+.mm-check.is-focus .mm-check__box,
+.mm-radio.is-focus .mm-radio__dot {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime) 30%, transparent);
+}
+.mm-check.is-disabled, .mm-radio.is-disabled { opacity: 0.45; cursor: not-allowed; }
+
+.mm-switch {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--ivory); cursor: pointer;
+  background: none; border: 0; padding: 0;
+}
+.mm-switch__track {
+  width: 40px; height: 22px; flex: none;
+  background: var(--surface-raised);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  position: relative;
+  transition: background var(--mm-dur) var(--mm-ease), border-color var(--mm-dur) var(--mm-ease);
+}
+.mm-switch__knob {
+  position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--ivory);
+  transition: transform var(--mm-dur) var(--mm-ease);
+}
+.mm-switch[aria-checked="true"] .mm-switch__track { background: var(--lime); border-color: var(--lime); }
+.mm-switch[aria-checked="true"] .mm-switch__knob { transform: translateX(18px); background: var(--on-lime); }
+.mm-switch:focus-visible .mm-switch__track, .mm-switch.is-focus .mm-switch__track {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime) 30%, transparent);
+}
+.mm-switch:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* =====================================================================
+   Badge  (grupo Exibicao)
+   ===================================================================== */
+.mm-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 600; line-height: 1.4;
+  border: 1px solid transparent;
+}
+.mm-badge--solid { background: var(--lime); color: var(--on-lime); }
+.mm-badge--outline { background: transparent; color: var(--ivory); border-color: var(--hairline); }
+.mm-badge--muted { background: var(--surface); color: var(--muted); }
+
+/* =====================================================================
+   FilterPill  (grupo Navegacao) — a "badge seletora" aprovada no Sicredi:
+   repouso contorno lima ~58%, texto muted; ativo preenchido lima, texto
+   escuro, peso 700, anel interno.
+   ===================================================================== */
+.mm-filter {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 12px; font-weight: 500; line-height: 1;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--lime) 58%, transparent);
+  cursor: pointer;
+  transition: color var(--mm-dur) var(--mm-ease), border-color var(--mm-dur) var(--mm-ease),
+              background var(--mm-dur) var(--mm-ease);
+}
+.mm-filter--sm { padding: 8px 11px; font-size: 10px; }
+.mm-filter:hover, .mm-filter.is-hover { color: var(--lime); border-color: var(--lime); }
+.mm-filter[aria-pressed="true"], .mm-filter.is-selected {
+  background: var(--lime); color: var(--on-lime);
+  border-color: var(--lime); font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--lime);
+}
+.mm-filter:focus-visible, .mm-filter.is-focus {
+  outline: none; box-shadow: 0 0 0 2px var(--dark), 0 0 0 4px var(--lime);
+}
+
+/* =====================================================================
+   Tabs  (grupo Navegacao)
+   ===================================================================== */
+.mm-tabs { display: inline-flex; gap: 6px; padding: 4px; background: var(--surface); border-radius: var(--radius-pill); }
+.mm-tab {
+  padding: 8px 16px; border: 0; background: transparent;
+  color: var(--muted); font-size: 12px; font-weight: 500;
+  border-radius: var(--radius-pill); cursor: pointer;
+  transition: color var(--mm-dur) var(--mm-ease), background var(--mm-dur) var(--mm-ease);
+}
+.mm-tab:hover, .mm-tab.is-hover { color: var(--lime); }
+.mm-tab[aria-selected="true"], .mm-tab.is-selected {
+  background: var(--lime); color: var(--on-lime); font-weight: 700;
+}
+.mm-tab:focus-visible, .mm-tab.is-focus {
+  outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--lime);
+}
+
+/* =====================================================================
+   Card  (grupo Exibicao)
+   ===================================================================== */
+.mm-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg, 24px);
+  color: var(--ivory);
+  overflow: hidden;
+  position: relative;
+}
+.mm-card--strip::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--lime);
+}
+.mm-card__eyebrow {
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--lime); margin: 0 0 12px;
+}
+.mm-card__title {
+  font-family: var(--font-display), sans-serif;
+  font-size: 20px; font-weight: 500; letter-spacing: -0.03em;
+  margin: 0 0 8px; color: var(--ivory);
+}
+.mm-card__title--accent { color: var(--lime); }
+.mm-card__body { font-size: 13px; line-height: 1.7; color: var(--muted); margin: 0; }
+.mm-card__foot { margin-top: 18px; display: flex; gap: 10px; }
+
+/* =====================================================================
+   SpecBar  (grupo Exibição) — a barra de meta do topo do case.
+   ===================================================================== */
+.mm-specbar {
+  display: flex; flex-wrap: wrap; gap: 26px 56px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: 22px 28px;
+}
+.mm-specbar__item { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mm-specbar__label {
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+}
+.mm-specbar__value { font-size: 14px; color: var(--ivory); font-weight: 500; }
+
+/* =====================================================================
+   StepStack  (grupo Exibição) — cartão de fluxo com blocos empilhados.
+   ===================================================================== */
+.mm-steps {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: 26px 24px;
+  display: flex; flex-direction: column;
+}
+.mm-steps__title {
+  font-family: var(--font-display), sans-serif;
+  font-size: 19px; font-weight: 500; letter-spacing: -0.03em;
+  margin: 0 0 20px; color: var(--ivory);
+}
+.mm-steps__title--accent { color: var(--lime); }
+.mm-steps__list { display: flex; flex-direction: column; }
+.mm-steps__item {
+  background: var(--surface-raised);
+  border-radius: var(--radius-md);
+  padding: 14px 16px; text-align: center;
+  font-size: 13px; color: var(--ivory);
+}
+.mm-steps__item--active {
+  background: var(--lime); color: var(--on-lime); font-weight: 700;
+}
+.mm-steps__arrow {
+  align-self: center; color: var(--muted);
+  padding: 7px 0; display: flex;
+}
+.mm-steps__arrow svg { width: 16px; height: 16px; }
+
+/* =====================================================================
+   Avatar  (grupo Exibicao)
+   ===================================================================== */
+.mm-avatar {
+  display: inline-grid; place-items: center;
+  border-radius: 50%; overflow: hidden;
+  background: var(--surface-raised); color: var(--muted);
+  font-family: var(--font-display), sans-serif; font-weight: 600;
+  border: 1px solid var(--hairline);
+}
+.mm-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mm-avatar--sm { width: 32px; height: 32px; font-size: 12px; }
+.mm-avatar--md { width: 40px; height: 40px; font-size: 14px; }
+.mm-avatar--lg { width: 56px; height: 56px; font-size: 18px; }
+
+/* =====================================================================
+   Wordmark  (usado por header e footer)
+   ===================================================================== */
+.mm-wordmark {
+  font-family: var(--font-display), sans-serif; font-size: 27px; font-weight: 700;
+  letter-spacing: -0.05em; color: var(--ivory); text-decoration: none;
+  display: inline-flex; align-items: baseline; width: fit-content;
+}
+.mm-wordmark span { font-weight: 300; }
+.mm-wordmark i { color: var(--lime); font-style: normal; font-size: 28px; margin-left: 2px; }
+
+/* =====================================================================
+   SiteHeader  (grupo Estrutura)
+   Flutuante no topo (transparente) vs fixado (.is-pinned: cápsula destacada,
+   surface + blur + sombra). compact = mobile. Fonte: HeaderMenu.tsx / experience.css.
+   ===================================================================== */
+.mm-header {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 25px;
+  height: 66px; padding: 0 28px; background: transparent; border-radius: 0;
+  transition: background .25s, box-shadow .25s, padding .25s;
+}
+.mm-header__nav { justify-self: center; display: flex; gap: 28px; font-size: 13px; }
+.mm-header__nav a { color: var(--ivory); text-decoration: none; padding: 10px 0; }
+.mm-header__nav a:hover, .mm-header__nav a[aria-current="page"] { color: var(--lime); }
+.mm-header__actions { justify-self: end; display: flex; align-items: center; gap: 12px; }
+.mm-header.is-pinned {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px; box-shadow: 0 8px 28px #0002; padding: 0 22px;
+}
+/* mobile */
+.mm-header--compact { grid-template-columns: 1fr auto; gap: 14px; position: relative; }
+.mm-header__burger {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border: 0; background: transparent; color: var(--ivory); cursor: pointer; justify-self: end;
+}
+.mm-header__burger svg { width: 21px; height: 21px; }
+.mm-header__panel {
+  position: absolute; right: 28px; top: calc(100% + 8px);
+  background: var(--surface); border-radius: 16px; padding: 20px 25px; min-width: 220px;
+  box-shadow: 0 15px 30px #0003; display: flex; flex-direction: column; gap: 14px; z-index: 10;
+}
+.mm-header__panel-nav { display: flex; flex-direction: column; gap: 8px; }
+.mm-header__panel-link {
+  display: flex; align-items: center; justify-content: space-between;
+  color: var(--ivory); text-decoration: none; font-size: 15px; padding: 6px 0;
+}
+.mm-header__panel-link svg { width: 18px; height: 18px; color: var(--muted); }
+.mm-header__panel-link:hover { color: var(--lime); }
+.mm-header__panel-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid var(--hairline); }
+
+/* =====================================================================
+   SiteFooter  (grupo Estrutura) — Fonte: SiteChrome.tsx (SiteFooter).
+   ===================================================================== */
+.mm-footer {
+  display: grid; grid-template-columns: minmax(0, 1.7fr) 0.6fr 0.8fr; gap: 45px;
+  padding: 54px 40px 28px; background: var(--lime); color: var(--on-lime); border-radius: var(--radius-2xl);
+}
+.mm-footer .mm-wordmark, .mm-footer .mm-wordmark span, .mm-footer .mm-wordmark i { color: var(--on-lime); }
+.mm-footer__brand { display: flex; flex-direction: column; }
+.mm-footer__brand h2 {
+  font-family: var(--font-display), sans-serif; font-size: clamp(28px, 3.3vw, 45px); font-weight: 500;
+  line-height: 1.15; letter-spacing: -0.04em; margin: 25px 0 20px; max-width: 510px;
+}
+.mm-footer__col { display: flex; flex-direction: column; align-items: start; gap: 18px; padding-top: 8px; }
+.mm-footer__col strong {
+  font-size: 10px; letter-spacing: 0.13em; text-transform: uppercase;
+  color: #4a591f; font-weight: 600; margin-bottom: 8px;
+}
+.mm-footer__col a { display: flex; align-items: center; gap: 14px; color: var(--on-lime); text-decoration: none; font-size: 13px; }
+.mm-footer__col a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.mm-footer__col a svg { width: 14px; height: 14px; }
+.mm-footer__bottom {
+  grid-column: 1 / -1; margin-top: 10px; padding-top: 25px;
+  border-top: 1px solid #1b1d1540; font-size: 9px; color: #45521e;
+  display: flex; justify-content: flex-end;
+}
+@media (max-width: 700px) {
+  .mm-footer { grid-template-columns: 1fr 1fr; gap: 30px; padding: 40px 26px 24px; }
+  .mm-footer__brand { grid-column: 1 / -1; }
+}
+
+/* =====================================================================
+   CaseCard  (grupo Exibição) — card de projeto da home.
+   Arte com mockups atrás, eyebrow + índice, título, métrica, CTA.
+   Fonte: HomeSections.tsx (CaseCard) + curated-case CSS.
+   ===================================================================== */
+.mm-case { display: flex; flex-direction: column; text-decoration: none; color: var(--ivory); }
+.mm-case__art {
+  position: relative; aspect-ratio: 4 / 4.5; border-radius: var(--radius-xl); overflow: hidden;
+  background: var(--surface-raised); color: var(--ivory);
+  display: flex; align-items: center; justify-content: center; isolation: isolate;
+}
+.mm-case__art > * { position: relative; z-index: 1; }
+.mm-case__star {
+  position: absolute; font-family: var(--font-display), sans-serif; font-size: 330px; line-height: 1;
+  color: currentColor; opacity: 0.12; top: 12%; left: -10%; transform: rotate(-15deg); z-index: 0;
+  transition: transform 0.8s;
+}
+.mm-case:hover .mm-case__star { transform: rotate(20deg) scale(1.12); }
+.mm-case__copy { padding: 22px 2px 0; display: flex; flex-direction: column; flex: 1; }
+.mm-case__meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.mm-case__focus { font-size: 9px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.mm-case__meta > span { font-size: 11px; color: var(--muted); }
+.mm-case__title {
+  font-family: var(--font-display), sans-serif; font-size: 24px; font-weight: 500;
+  line-height: 1.3; letter-spacing: -0.045em; margin: 0;
+}
+.mm-case__outcome { margin-top: auto; padding-top: 22px; }
+.mm-case__outcome strong {
+  font-family: var(--font-display), sans-serif; font-weight: 400; font-size: 33px;
+  letter-spacing: -0.055em; display: block; color: var(--ivory);
+}
+.mm-case__outcome > span { font-size: 10px; color: var(--muted); }
+.mm-case__cta {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 18px;
+  font-size: 12px; font-weight: 600; color: var(--lime);
+}
+.mm-case__cta svg { width: 16px; height: 16px; transition: transform 0.3s; }
+.mm-case:hover .mm-case__cta svg { transform: translate(2px, -2px); }
+
+/* =====================================================================
+   PhoneMockup  (grupo Mockups) — shell Android único, raio do token.
+   Fonte: android-device.css + AndroidStatus.tsx.
+   ===================================================================== */
+.mm-phone {
+  width: 176px; aspect-ratio: 9 / 19.5; box-sizing: border-box;
+  border: 3px solid #20241a; border-radius: var(--radius-lg); padding: 1px;
+  background: #10130e; box-shadow: 0 0 0 1px #ffffff24, 0 16px 32px #0005;
+  overflow: hidden; display: flex; flex-direction: column; position: relative;
+}
+.mm-phone__status {
+  box-sizing: border-box; position: relative; display: flex; align-items: center; justify-content: space-between;
+  flex: none; width: 100%; height: 22px; padding: 0 8px; background: var(--dark); color: var(--ivory);
+  border-radius: 10px 10px 0 0; font: 600 9px/1 var(--font-body), Inter, sans-serif; z-index: 3;
+}
+.mm-phone__status > span { display: flex; align-items: center; gap: 3px; }
+.mm-phone__status svg { width: 10px; height: 10px; }
+.mm-phone__status > i {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 6px; height: 6px; border-radius: 50%; background: #090b08; box-shadow: 0 0 0 1px #58604a;
+}
+.mm-phone__screen { flex: 1; min-height: 0; width: 100%; background: #fff; overflow: hidden; border-radius: 0 0 10px 10px; }
+.mm-phone__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.mm-phone__home { display: none; }
+
+/* =====================================================================
+   BrowserMockup  (grupo Mockups) — janela Mac/Safari escura, 16:9.
+   Fonte: SicrediCase.tsx (BrowserFrame) + sicredi-case.css.
+   ===================================================================== */
+.mm-browser {
+  background: #14160f; border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: 0 25px 55px #0006; border: 1px solid #ffffff1f;
+}
+.mm-browser__bar {
+  height: 34px; display: grid; grid-template-columns: auto auto minmax(110px, 1fr) auto;
+  align-items: center; gap: 11px; padding-inline: 12px;
+  background: linear-gradient(#2d3024, #23261c); color: #b9bcae;
+  border-bottom: 1px solid #ffffff17; font: 9px var(--font-body), Inter, sans-serif;
+}
+.mm-browser__lights { display: flex; gap: 6px; }
+.mm-browser__lights i { width: 9px; height: 9px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px #0002; }
+.mm-browser__lights i:nth-child(1) { background: #ff5f57; }
+.mm-browser__lights i:nth-child(2) { background: #febc2e; }
+.mm-browser__lights i:nth-child(3) { background: #28c840; }
+.mm-browser__nav, .mm-browser__actions { white-space: nowrap; font-size: 14px; color: #9a9e8e; }
+.mm-browser__address {
+  min-width: 0; padding: 5px 15px; overflow: hidden; border-radius: 7px; background: #14160f;
+  box-shadow: inset 0 0 0 1px #ffffff1f; text-align: center; text-overflow: ellipsis;
+  white-space: nowrap; font-size: 9px; color: #c9ccbd;
+}
+.mm-browser__screen { width: 100%; aspect-ratio: 16 / 9; background: #f9f9f3; overflow: hidden; }
+.mm-browser__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+/* =====================================================================
+   Stepper  (grupo Exibição) — linha do tempo do case (Roadmap).
+   Fonte: SicrediCase.tsx (Roadmap) + sicredi-case.css.
+   ===================================================================== */
+.mm-stepper { position: relative; }
+.mm-stepper__line { position: absolute; top: 11px; left: 0; right: 0; height: 1px; background: var(--hairline); }
+.mm-stepper__line > div { background: var(--lime); width: 100%; height: 2px; transform-origin: left; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.mm-stepper__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.mm-stepper__step { position: relative; transition: opacity 0.4s; }
+.mm-stepper__step > button {
+  display: flex; align-items: center; gap: 15px; border: 0; padding: 0 12px 0 0;
+  background: var(--dark); font-size: 12px; line-height: 23px; color: var(--muted); cursor: pointer; position: relative;
+}
+.mm-stepper__dot {
+  flex: none; width: 23px; height: 23px; border-radius: 50%; border: 1px solid var(--lime);
+  background: var(--dark); transition: background-color 0.3s, box-shadow 0.3s;
+}
+.mm-stepper__step.is-active .mm-stepper__dot, .mm-stepper__step.is-complete .mm-stepper__dot {
+  background: var(--lime); box-shadow: 0 0 24px color-mix(in srgb, var(--lime) 20%, transparent);
+}
+.mm-stepper__step h3 { font-family: var(--font-display), sans-serif; margin: 26px 0 0; font-size: 25px; font-weight: 500; letter-spacing: -0.03em; color: var(--ivory); }
+.mm-stepper__step p { font-size: 13px; margin: 20px 0 0; color: var(--muted); min-height: 46px; }
+.mm-stepper__step ol { padding: 0; list-style: none; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 12px 7px; }
+.mm-stepper__step li { display: flex; align-items: center; gap: 11px; font-size: 13px; color: var(--ivory); }
+.mm-stepper__step li > span { padding: 7px 10px; border: 1px solid var(--hairline); border-radius: 14px; font-size: 11px; }
+.mm-stepper__step li svg { color: var(--lime); }
+.mm-stepper__step:not(.is-active):not(.is-complete) { opacity: 0.4; }
+@media (max-width: 700px) {
+  .mm-stepper__row { grid-template-columns: 1fr; gap: 34px; }
+  .mm-stepper__line { display: none; }
+  .mm-stepper__step:not(.is-active):not(.is-complete) { opacity: 1; }
+}
+
+/* =====================================================================
+   AskMariModal  (grupo Sobreposição) — "Pergunte à Mari" reescrito com
+   tokens do DS: tópicos = FilterPill, campo = Input (radius-sm), enviar = lima.
+   Fonte: MariChat.tsx (tokens originais eram ad-hoc; aqui normalizados).
+   ===================================================================== */
+.mm-ask { position: relative; display: inline-flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+.mm-ask__launch {
+  display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill); background: var(--surface); padding: 6px 18px 6px 8px;
+  box-shadow: 0 8px 25px #0003; font-size: 12px; font-weight: 600; color: var(--ivory); cursor: pointer;
+}
+.mm-ask__launch-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--lime); color: var(--on-lime); font-size: 18px; }
+.mm-ask__launch img { width: 43px; height: 43px; border-radius: 50%; object-fit: cover; }
+.mm-ask__panel {
+  width: 400px; max-width: 100%; background: var(--surface); border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg); box-shadow: 0 20px 90px #0006; overflow: hidden;
+  display: flex; flex-direction: column; color: var(--ivory);
+}
+.mm-ask__panel.is-wide { width: 640px; }
+.mm-ask__head { display: flex; align-items: center; gap: 12px; padding: 20px 20px 15px; }
+.mm-ask__head strong { flex: 1; font-size: 15px; font-weight: 500; }
+.mm-ask__head-actions { display: flex; gap: 4px; }
+.mm-ask__icon { background: transparent; border: 0; padding: 5px; color: var(--muted); cursor: pointer; }
+.mm-ask__icon:hover { color: var(--lime); }
+.mm-ask__topics { display: flex; gap: 6px; padding: 0 16px; flex-wrap: wrap; }
+.mm-ask__questions { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; }
+.mm-ask__q {
+  flex: none; padding: 9px 14px; border: 1px solid var(--hairline); border-radius: var(--radius-pill);
+  background: transparent; color: var(--ivory); font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+.mm-ask__q:hover { border-color: var(--lime); color: var(--lime); }
+.mm-ask__history { padding: 16px 18px; min-height: 150px; flex: 1; overflow-y: auto; }
+.mm-ask__welcome { text-align: center; color: var(--muted); padding: 24px 10px; }
+.mm-ask__welcome span { color: var(--lime); font-size: 26px; }
+.mm-ask__welcome h3 { font-family: var(--font-display), sans-serif; color: var(--ivory); font-size: 18px; font-weight: 500; margin: 10px 0 6px; }
+.mm-ask__welcome p { font-size: 13px; margin: 0; }
+.mm-ask__form { display: flex; align-items: center; gap: 12px; padding: 16px 18px 18px; border-top: 1px solid var(--hairline); }
+.mm-ask__form .mm-input { height: 44px; padding: 0 16px; }
+.mm-ask__send {
+  flex: none; width: 44px; height: 44px; border-radius: var(--radius-sm); border: 0;
+  background: var(--lime); color: var(--on-lime); display: grid; place-items: center; cursor: pointer;
+  transition: background var(--mm-dur) var(--mm-ease);
+}
+.mm-ask__send svg { width: 18px; height: 18px; }
+.mm-ask__send:hover:not(:disabled) { background: var(--lime-light); }
+.mm-ask__send:disabled { opacity: 0.45; cursor: not-allowed; }
+.mm-ask__launch img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: block; }

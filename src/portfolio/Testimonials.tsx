@@ -14,7 +14,7 @@ interface RecommendationEntry {
   avatarStyle?: CSSProperties;
 }
 
-export function Recommendations() {
+export function Recommendations({ avatars }: { avatars?: readonly string[] } = {}) {
   const { t } = useExperience(), paused = useMotionPaused();
   const [index, setIndex] = useState(0), [interacting, setInteracting] = useState(false);
   const entries: RecommendationEntry[] = [
@@ -75,6 +75,7 @@ export function Recommendations() {
     },
   ];
   const current = entries[index];
+  const avatar = avatars?.[index] ?? current.avatarSrc;
   const fullLength = current.paragraphs.join(' ').length;
   const isExtraLongQuote = current.paragraphs.length >= 3 || fullLength > 650;
   const isLongQuote = !isExtraLongQuote && (current.paragraphs.length > 1 || fullLength > 180);
@@ -98,7 +99,7 @@ export function Recommendations() {
           </blockquote>
           <div className="testimonial-attribution">
             <span className="testimonial-avatar" aria-hidden="true">
-              {current.avatarSrc ? <img src={current.avatarSrc} alt="" style={current.avatarStyle} loading="lazy" draggable={false} /> : <UserRound size={24} />}
+              {avatar ? <img src={avatar} alt="" style={current.avatarStyle} loading="lazy" draggable={false} /> : <UserRound size={24} />}
             </span>
             <div>
               <strong>{current.author}</strong>

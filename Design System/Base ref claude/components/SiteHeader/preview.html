@@ -1,0 +1,48 @@
+<!-- @dsCard group="Estrutura" height=600 -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{padding:26px;background:var(--dark);color:var(--ivory);font-family:var(--font-body),"Inter",sans-serif}
+.wrap{display:flex;flex-direction:column;gap:20px}
+.lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.scroller::-webkit-scrollbar{width:8px}
+.scroller::-webkit-scrollbar-thumb{background:var(--hairline);border-radius:8px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+var h=React.createElement, M=window.MariMou, I=M.icons;
+var useState=React.useState, useEffect=React.useEffect;
+function App(){
+  var p=useState(false),pinned=p[0],setPinned=p[1];
+  var m=useState(false),open=m[0],setOpen=m[1];
+  useEffect(function(){
+    var el=document.getElementById('scroller'); if(!el)return;
+    function on(){ setPinned(el.scrollTop>24); }
+    el.addEventListener('scroll',on); return function(){ el.removeEventListener('scroll',on); };
+  },[]);
+  var items=[{label:'Projetos',href:'#',current:true},{label:'Sobre mim',href:'#'},{label:'Contato',href:'#'}];
+  return h('div',{className:'wrap'},
+    h('section',null,
+      h('div',{className:'lbl'},'Role dentro da caixa — o header passa de flutuante a fixado'),
+      h('div',{id:'scroller',className:'scroller',style:{height:'300px',overflow:'auto',border:'1px solid var(--hairline)',borderRadius:'16px'}},
+        h('div',{style:{position:'sticky',top:'8px',zIndex:5,paddingInline:'6px'}}, h(M.SiteHeader,{pinned:pinned,items:items})),
+        h('div',{style:{padding:'24px 20px',color:'var(--muted)',fontSize:'13px',lineHeight:1.8}},
+          h('p',null,'Conteúdo de exemplo. Continue rolando.'),
+          h('div',{style:{height:'620px'}})))),
+    h('section',null,
+      h('div',{className:'lbl'},'Mobile — toque no menu para abrir o painel'),
+      h('div',{style:{maxWidth:'380px'}}, h(M.SiteHeader,{compact:true,open:open,onToggle:function(){ setOpen(!open); }})))
+  );
+}
+var root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(h(App));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+{
+  "manifestVersion": 3,
+  "name": "Mari Mou",
+  "namespace": "MariMou",
+  "files": [
+    "assets/Badge/README.md",
+    "assets/Logos/README.md",
+    "assets/Memoji/README.md",
+    "componentes-e-estados.md",
+    "components/AskMariModal/README.md",
+    "components/Avatar/README.md",
+    "components/Badge/README.md",
+    "components/BrowserMockup/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/CaseCard/README.md",
+    "components/Checkbox/README.md",
+    "components/FilterPill/README.md",
+    "components/IconButton/README.md",
+    "components/Input/README.md",
+    "components/PhoneMockup/README.md",
+    "components/Radio/README.md",
+    "components/Select/README.md",
+    "components/SiteFooter/README.md",
+    "components/SiteHeader/README.md",
+    "components/SpecBar/README.md",
+    "components/StepStack/README.md",
+    "components/Stepper/README.md",
+    "components/Switch/README.md",
+    "components/Tabs/README.md",
+    "components/Textarea/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "components/lib/react-dom.production.min.js",
+    "components/lib/react.production.min.js",
+    "fundamentos-visuais.md",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18.3.1",
+      "global": "React",
+      "file": "components/lib/react.production.min.js"
+    },
+    {
+      "name": "react-dom",
+      "version": "18.3.1",
+      "global": "ReactDOM",
+      "file": "components/lib/react-dom.production.min.js"
+    }
+  ],
+  "components": [
+    {
+      "name": "AskMariModal",
+      "group": "Sobreposição",
+      "summary": "O \"Pergunte à Mari\" inteiro — launcher e painel — reescrito com os tokens corretos do design system."
+    },
+    {
+      "name": "Avatar",
+      "group": "Exibição",
+      "summary": "Avatar circular com imagem ou iniciais, em três tamanhos."
+    },
+    {
+      "name": "Badge",
+      "group": "Exibição",
+      "summary": "Etiqueta curta de status ou categoria, em três variantes."
+    },
+    {
+      "name": "BrowserMockup",
+      "group": "Mockups",
+      "summary": "Mockup de navegador Mac/Safari escuro, com a tela sempre em 16:9, para não divergir."
+    },
+    {
+      "name": "Button",
+      "group": "Ações",
+      "summary": "Botão de ação que consolida os vários tamanhos do site em sm/md/lg com três variantes e estados completos."
+    },
+    {
+      "name": "Card",
+      "group": "Exibição",
+      "summary": "Cartão de conteúdo sobre superfície, com eyebrow lima opcional, como nos callouts do case."
+    },
+    {
+      "name": "CaseCard",
+      "group": "Exibição",
+      "summary": "Card de projeto da home: arte com os mockups atrás, descrição breve em cima, título, métrica em destaque e \"Conhecer o projeto\"."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Formulário",
+      "summary": "Caixa de seleção com marca em lima quando ativa."
+    },
+    {
+      "name": "FilterPill",
+      "group": "Navegação",
+      "summary": "Cápsula seletora no padrão aprovado no case Sicredi: repouso em contorno, ativo preenchido em lima."
+    },
+    {
+      "name": "IconButton",
+      "group": "Ações",
+      "summary": "Botão circular só com ícone, no padrão do controle de menu e de movimento do site."
+    },
+    {
+      "name": "Input",
+      "group": "Formulário",
+      "summary": "Campo de texto de uma linha, tema-aware, com rótulo, apoio, erro e foco em lima."
+    },
+    {
+      "name": "PhoneMockup",
+      "group": "Mockups",
+      "summary": "Mockup de celular Android único, o mesmo em todo o site, para não divergir."
+    },
+    {
+      "name": "Radio",
+      "group": "Formulário",
+      "summary": "Botão de rádio circular, para escolha única num grupo."
+    },
+    {
+      "name": "Select",
+      "group": "Formulário",
+      "summary": "Seletor estilizado sobre o select nativo, com chevron em muted."
+    },
+    {
+      "name": "SiteFooter",
+      "group": "Estrutura",
+      "summary": "Footer do site: marca com a chamada, colunas de links e a linha de copyright."
+    },
+    {
+      "name": "SiteHeader",
+      "group": "Estrutura",
+      "summary": "Header do site com dois estados de comportamento e uma versão mobile."
+    },
+    {
+      "name": "SpecBar",
+      "group": "Exibição",
+      "summary": "Barra de meta: pares rótulo e valor numa linha, como o cabeçalho do case (papel, período, plataforma, escopo)."
+    },
+    {
+      "name": "StepStack",
+      "group": "Exibição",
+      "summary": "Cartão de fluxo: título e blocos empilhados, com um bloco podendo ficar ativo em lima."
+    },
+    {
+      "name": "Stepper",
+      "group": "Exibição",
+      "summary": "Linha do tempo horizontal do case (Mês 01, 02, 03), com ponto, título, descrição e chips de etapa."
+    },
+    {
+      "name": "Switch",
+      "group": "Formulário",
+      "summary": "Interruptor ligado/desligado com trilho em lima quando ativo."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navegação",
+      "summary": "Abas em cápsula para alternar entre seções."
+    },
+    {
+      "name": "Textarea",
+      "group": "Formulário",
+      "summary": "Campo de texto multilinha com o mesmo visual do Input."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "marimou-favicon-m.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/marimou-favicon-m.svg",
+          "id": "5b267488ca1c8de9aaca90a258bacfa7"
+        }
+      ]
+    },
+    {
+      "name": "Badge",
+      "order": [
+        "badge-back.svg",
+        "badge-clip.svg",
+        "badge-cord.svg",
+        "badge-cord-lime.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Badge/badge-back.svg",
+          "id": "626b790f514affb9034664054b5802c7"
+        },
+        {
+          "path": "assets/Badge/badge-clip.svg",
+          "id": "b1412c5e3ab0d02399fb472ce82903b2"
+        },
+        {
+          "path": "assets/Badge/badge-cord.svg",
+          "id": "6c123618179cb07d3712f2315632689f"
+        },
+        {
+          "path": "assets/Badge/badge-cord-lime.svg",
+          "id": "77a0f4114a3eb79384b5d4c75bb3e129"
+        }
+      ]
+    },
+    {
+      "name": "Memoji",
+      "tile": "l",
+      "order": [
+        "memoji.png",
+        "memoji-neutral.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Memoji/memoji.png",
+          "id": "fdf8a1164150eafbb1ed56d507d697de"
+        },
+        {
+          "path": "assets/Memoji/memoji-neutral.png",
+          "id": "312b23ba4d21447d490afd747431eb09"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Badge/badge-back.svg": {
+        "store": "blob",
+        "id": "626b790f514affb9034664054b5802c7",
+        "bytes": 21727,
+        "type": "image/svg+xml"
+      },
+      "assets/Badge/badge-clip.svg": {
+        "store": "blob",
+        "id": "b1412c5e3ab0d02399fb472ce82903b2",
+        "bytes": 1283,
+        "type": "image/svg+xml"
+      },
+      "assets/Badge/badge-cord-lime.svg": {
+        "store": "blob",
+        "id": "77a0f4114a3eb79384b5d4c75bb3e129",
+        "bytes": 576,
+        "type": "image/svg+xml"
+      },
+      "assets/Badge/badge-cord.svg": {
+        "store": "blob",
+        "id": "6c123618179cb07d3712f2315632689f",
+        "bytes": 8995,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/marimou-favicon-m.svg": {
+        "store": "blob",
+        "id": "5b267488ca1c8de9aaca90a258bacfa7",
+        "bytes": 245,
+        "type": "image/svg+xml"
+      },
+      "assets/Memoji/memoji-neutral.png": {
+        "store": "blob",
+        "id": "312b23ba4d21447d490afd747431eb09",
+        "bytes": 1374271,
+        "type": "image/png"
+      },
+      "assets/Memoji/memoji.png": {
+        "store": "blob",
+        "id": "fdf8a1164150eafbb1ed56d507d697de",
+        "bytes": 465369,
+        "type": "image/png"
+      }
+    },
+    "blobBytesUsed": 1872466
+  }
+}

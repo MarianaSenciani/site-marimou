@@ -7,7 +7,14 @@ import { useMotionPaused } from '@/components/ui/motion-context';
 import { useExperience } from './experience-context';
 import './about-hero-variants.css';
 
-export function PhotoStory() {
+export function StoryPolaroid({ src, name, index, ...props }: { src: string; name: string; index: number } & React.ComponentProps<typeof motion.figure>) {
+  return <motion.figure className="story-polaroid" {...props}>
+    <img src={src} alt={`${name} — Mariana Senciani`} draggable={false} loading={index === 0 ? 'eager' : 'lazy'} />
+    <figcaption><span className="story-polaroid-num">0{index + 1}</span> · {name}</figcaption>
+  </motion.figure>;
+}
+
+export function PhotoStory({ images, single = false }: { images?: readonly string[]; single?: boolean } = {}) {
   const { t } = useExperience(), paused = useMotionPaused();
   const [index, setIndex] = useState(0);
   const stories = [
@@ -18,11 +25,12 @@ export function PhotoStory() {
     { name: t('Hoje e o que vem depois', 'Today and what comes next', 'Hoy y lo que viene'), text: t('Hoje sou Product Owner e Builder na Smartleader, da descoberta à entrega com Engenharia. Uso IA todos os dias para ganhar tempo em discovery, documentação e protótipos.', 'Today I am a Product Owner and Builder at Smartleader, from discovery to delivery alongside Engineering. I use AI every day to speed up discovery, documentation, and prototyping.', 'Hoy soy Product Owner y Builder en Smartleader, desde el discovery hasta la entrega junto con Ingeniería. Uso IA todos los días para ganar tiempo en discovery, documentación y prototipos.') },
   ];
   const move = (direction: number) => setIndex(value => (value + direction + stories.length) % stories.length);
+  const photo = (i: number) => images?.[i] ?? `/assets/about/${i + 1}.jpeg`;
+  if (single) return <div className="photo-story-stack"><StoryPolaroid src={photo(0)} name={stories[0].name} index={0} style={{ rotate: -4 }} /></div>;
   return <section className="photo-story experience-section wrap"><div className="photo-story-copy"><WordPullUp as="h2" words={t('Como cheguei até aqui.', 'How I got here.', 'Cómo llegué hasta aquí.')} paused={paused} /><motion.p key={index} aria-live="polite" initial={paused ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35 }}>{stories[index].text}</motion.p><span className="story-index">0{index + 1} / 05 · {stories[index].name}</span></div><div className="photo-story-stack" tabIndex={0} role="group" aria-label={t('Arraste para a direita para avançar. Use as setas no teclado.', 'Drag right to advance. Use arrow keys on a keyboard.', 'Arrastra a la derecha para avanzar. Usa las flechas del teclado.')} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); } }}>
-    {stories.map((story, i) => { const depth = (i - index + stories.length) % stories.length; return <motion.figure className="story-polaroid" key={i} style={{ zIndex: 5 - depth, touchAction: 'pan-y' }}
+    {stories.map((story, i) => { const depth = (i - index + stories.length) % stories.length; return <StoryPolaroid src={photo(i)} name={story.name} index={i} key={i} style={{ zIndex: 5 - depth, touchAction: 'pan-y' }}
       animate={{ rotate: depth === 0 ? -4 : depth % 2 ? 7 : -8, y: depth * 7, scale: 1 - depth * .025 }} transition={{ duration: paused ? 0 : .35 }}
-      drag={depth === 0 ? 'x' : false} dragConstraints={{ left: 0, right: 0 }} dragElastic={.65} dragMomentum={false} dragSnapToOrigin onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 55) move(info.offset.x > 0 ? 1 : -1); }}>
-      <img src={`/assets/about/${i + 1}.jpeg`} alt={`${story.name} — Mariana Senciani`} draggable={false} loading={i === 0 ? 'eager' : 'lazy'} /><figcaption><span className="story-polaroid-num">0{i + 1}</span> · {story.name}</figcaption></motion.figure>; })}<span className="story-drag-hint"><MoveHorizontal size={17} />{t('Arraste para a direita para conhecer minha história', 'Drag right to explore my story', 'Arrastra a la derecha para conocer mi historia')}</span></div></section>;
+      drag={depth === 0 ? 'x' : false} dragConstraints={{ left: 0, right: 0 }} dragElastic={.65} dragMomentum={false} dragSnapToOrigin onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 55) move(info.offset.x > 0 ? 1 : -1); }} />; })}<span className="story-drag-hint"><MoveHorizontal size={17} />{t('Arraste para a direita para conhecer minha história', 'Drag right to explore my story', 'Arrastra a la derecha para conocer mi historia')}</span></div></section>;
 }
 
 export function AboutExperience() {

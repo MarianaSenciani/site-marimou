@@ -1,0 +1,37 @@
+<!-- @dsCard group="Exibição" height=620 -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{padding:26px;background:var(--dark);color:var(--ivory);font-family:var(--font-body),"Inter",sans-serif}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+var h=React.createElement, M=window.MariMou, I=M.icons;
+var root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+h('div',{style:{maxWidth:'360px'}},
+  h(M.CaseCard,{
+    href:'#',
+    focus:'Pesquisa & experiência web',
+    index:'01',
+    title:'Informação financeira que começa pela escuta.',
+    metric:'+260 mil',
+    metricLabel:'sessões nas três URLs · jun–dez/2025',
+    artBg:'#dce7bd', artInk:'#344e31',
+    media: h('div',{style:{position:'relative',width:'88%',display:'flex',justifyContent:'center'}},
+      h(M.BrowserMockup,{label:'Sicredi · landing page'},
+        h('div',{style:{width:'100%',height:'100%',background:'linear-gradient(135deg,#2f8f4a,#1f6b3a)'}})),
+      h('div',{style:{position:'absolute',right:'-6%',bottom:'-16%',width:'30%'}},
+        h(M.PhoneMockup,null, h('div',{style:{width:'100%',height:'100%',background:'#0f5a2a'}}))))
+  }))
+);
+})();
+</script>
+</body>
+</html>
