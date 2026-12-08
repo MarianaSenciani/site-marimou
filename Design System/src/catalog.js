@@ -1,4 +1,4 @@
-import { House, LayoutGrid, SwatchBook, MousePointer2, TextCursorInput, Compass, PanelsTopLeft, Layers3, MonitorSmartphone, Sparkles, Blocks } from 'lucide-react'
+import { House, LayoutGrid, SwatchBook, MousePointer2, TextCursorInput, Compass, PanelsTopLeft, Layers3, MonitorSmartphone, Sparkles, Box } from 'lucide-react'
 
 import { entries } from './extra-catalog'
 
@@ -6,7 +6,7 @@ export const groups = [
   ['inicio','Início',House], ['todos','Todos',LayoutGrid], ['fundamentos','Fundamentos',SwatchBook],
   ['acoes','Ações',MousePointer2], ['formularios','Formulários',TextCursorInput], ['navegacao','Navegação',Compass],
   ['cards','Cards',PanelsTopLeft], ['estrutura','Estrutura',Layers3], ['mockups','Mockups',MonitorSmartphone], ['motions','Motions',Sparkles],
-  ['shadcn','shadcn',Blocks],
+  ['nutbook','Nutbook',Box],
 ]
 export const foundations = [
   ['Escalas de produto','escalas','Tamanhos, tipografia, elevação e escalas de cor.'],

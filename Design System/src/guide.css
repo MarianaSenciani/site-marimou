@@ -59,3 +59,20 @@ nav.categories a{flex-shrink:0}@media(max-width:1120px){nav.categories{justify-c
 
 .guide-rail .guide-mobile-index{display:none}
 @media(max-width:730px){.guide-rail .guide-mobile-index{display:grid;flex:1;min-width:0}}
+
+:root{--catalog-gutter:clamp(18px,2.5vw,48px);--catalog-rail-width:clamp(208px,16vw,264px)}
+.wide{width:calc(100% - 2 * var(--catalog-gutter))}
+.wide.home{max-width:1500px}
+nav.categories{width:100%;margin:0;padding:0 var(--catalog-gutter);gap:4px;justify-content:flex-start;align-items:stretch;block-size:75px;scroll-padding-inline:var(--catalog-gutter);scrollbar-width:none}
+nav.categories a{flex:1 0 80px;min-width:max-content;padding:8px 10px;min-height:0}
+.guide-layout{grid-template-columns:var(--catalog-rail-width) minmax(0,1fr);column-gap:clamp(20px,2.5vw,48px)}
+.guide-rail{background:var(--mm-page);min-width:0}
+.guide-rail nav{min-height:0}
+@media(max-width:900px){:root{--catalog-rail-width:168px}}
+@media(max-width:730px){
+  nav.categories{block-size:69px}
+  nav.categories a{flex-basis:66px;padding-inline:9px}
+}
+
+.nutbook-page.wide{width:100%;min-height:0}.nutbook-catalog{display:block;width:100%;height:calc(100dvh - var(--guide-nav));border:0;background:var(--mm-page)}
+@media(max-width:730px){.nutbook-catalog{height:calc(100dvh - var(--guide-nav) - 58px)}}

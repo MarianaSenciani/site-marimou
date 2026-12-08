@@ -11,7 +11,7 @@ const descriptions={todos:'Explore os fundamentos e os componentes do portfólio
 
 export function GroupHeading({group,query,setQuery}){
   return <section className="guide-heading"><div className="wide"><h1>{group==='todos'?'Todos os componentes':groupName(group)}</h1><p>{descriptions[group]}</p>
-    <div className="guide-search"><Input className="guide-query" leading={<Search size={18}/>} type="search" value={query} aria-label="Buscar no grupo" placeholder="Buscar componente ou fundamento" onChange={e=>setQuery(e.target.value)}/><Select className="guide-group" aria-label="Grupo do catálogo" value={group} onValueChange={value=>{setQuery('');location.hash='/'+value}} options={groups.slice(1).filter(([id])=>id!=='shadcn').map(([value,label])=>({value,label}))}/></div></div></section>
+    <div className="guide-search"><Input className="guide-query" leading={<Search size={18}/>} type="search" value={query} aria-label="Buscar no grupo" placeholder="Buscar componente ou fundamento" onChange={e=>setQuery(e.target.value)}/><Select className="guide-group" aria-label="Grupo do catálogo" value={group} onValueChange={value=>{setQuery('');location.hash='/'+value}} options={groups.slice(1).filter(([id])=>id!=='nutbook').map(([value,label])=>({value,label}))}/></div></div></section>
 }
 export function Guide({group,target,query,onNotice,Detail,clear}){
   const visible=useMemo(()=>items.filter(([id,title,g,desc])=>(group==='todos'||group===g)&&normalize([id,title,desc,g].join(' ')).includes(normalize(query.trim()))),[group,query])

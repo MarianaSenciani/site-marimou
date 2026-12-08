@@ -45,8 +45,13 @@ As fichas de Motions importam WordPullUp, Reveal e BubbleText diretamente do có
 
 ## Base shadcn/ui
 
-Os componentes do catálogo adaptam os módulos locais de `src/components/ui/`. A folha `src/shadcn.css` liga os tokens semânticos do shadcn aos tokens em `src/tokens.css` para superfícies, bordas, cores de ação, foco, raios e famílias tipográficas. O card de projeto compõe slots de Card e Badge com os mockups e o arranjo editorial da Mari Mou. A rota `#/shadcn` mostra componentes de referência e `#/todos` mostra as fichas do design system.
+Os componentes do catálogo adaptam os módulos locais de `src/components/ui/`. A folha `src/shadcn.css` liga os tokens semânticos do shadcn aos tokens em `src/tokens.css` para superfícies, bordas, cores de ação, foco, raios e famílias tipográficas. O card de projeto compõe slots de Card e Badge com os mockups e o arranjo editorial da Mari Mou. A rota `#/todos` mostra as fichas do design system.
 
 Execute `npm ci` nesta pasta para instalar as dependências do catálogo. O código compartilhado de movimento e as prévias do portfólio são resolvidos a partir da raiz do repositório.
 
-A aba shadcn cobre as 66 entradas da seção Components da documentação oficial consultada em 08/12/2026. Date Picker, Data Table e Typography são composições de referência. A demonstração de Toast usa Sonner. Code Block, Trace e Questionnaire vieram do registro Radix Vega e usam os tokens locais. O gráfico é uma demonstração da biblioteca de referência.
+
+## Biblioteca local do Nutbook
+
+Com a cópia fornecida em `Base nutbook/sml-ui/` e o histórico Git disponível, execute `node nutbook/build.mjs` a partir desta pasta. O script recupera os pacotes e o manifesto do commit local em uma área temporária, instala as dependências públicas com o lockfile e gera o catálogo em `public/nutbook/`. Use `node nutbook/build.mjs --reuse` ao ajustar somente a interface ou os tokens após o primeiro build.
+
+O catálogo usa os componentes e as variantes do manifesto local. As fontes e as cores são mapeadas em `nutbook/mari-theme.css`. O código fornecido e a saída gerada ficam fora do controle de versão. A aba Nutbook abre a biblioteca em `#/nutbook` e acompanha o tema do Design System. Os links antigos para `#/shadcn` redirecionam para esse endereço.

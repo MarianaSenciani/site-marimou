@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowLeft, ArrowUpRight, Code2, Eye, Moon, Search, Sun } from 'lucide-react'
 import { Button, IconButton, Select, Wordmark } from './components'
@@ -19,9 +19,14 @@ import './library.css'
 import './site.css'
 import './guide.css'
 
-const ShadcnShowcase = React.lazy(() => import('./ShadcnShowcase'))
-
-function readRoute() { return location.hash.replace(/^#\/?/,'').split('/').filter(Boolean) }
+function readRoute() {
+  const route=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean)
+  if(route[0]==='shadcn'){
+    history.replaceState(history.state,'','#/nutbook')
+    return ['nutbook']
+  }
+  return route
+}
 function lookup(item) { return components.find(c => c[0] === item) }
 function exampleCode(id) {
   const file = extra[id] ? extension : source
@@ -74,12 +79,32 @@ function App() {
   const [theme,setTheme] = useState(document.documentElement.dataset.theme)
   const [query,setQuery] = useState('')
   const [notice,setNotice] = useState('')
+  const [nutbookAvailable,setNutbookAvailable] = useState(null)
   const noticeTimer = useRef(null)
   const main = useRef(null)
+  const categories = useRef(null)
   const [id='inicio',section] = route
   const item=lookup(id)
   const current=item?.[2] || id
   const group=groups.find(g=>g[0]===current)
+  useEffect(()=>{
+    const controller=new AbortController()
+    fetch('./nutbook/available.json',{signal:controller.signal})
+      .then(response=>response.headers.get('content-type')?.includes('application/json') ? response.json() : null)
+      .then(value=>setNutbookAvailable(value?.catalog==='nutbook'))
+      .catch(error=>{if(error.name!=='AbortError')setNutbookAvailable(false)})
+    return ()=>controller.abort()
+  },[])
+  useEffect(()=>{
+    const nav=categories.current
+    const active=nav?.querySelector('[aria-current="page"]')
+    if(!active || nav.scrollWidth<=nav.clientWidth)return
+    const start=nav.getBoundingClientRect().left
+    const item=active.getBoundingClientRect()
+    if(item.left<start || item.right>start+nav.clientWidth) {
+      nav.scrollLeft+=item.left-start-(nav.clientWidth-item.width)/2
+    }
+  },[current])
   useEffect(()=>{
     function changed() {const next=readRoute();if(next[0]!==id || lookup(next[0]) || (next[1] && !document.getElementById('guide-'+next[1])))setQuery('');setRoute(next);if(!next[1] && !lookup(next[0])){window.scrollTo(0,0);main.current?.focus({preventScroll:true})}}
     window.addEventListener('hashchange',changed)
@@ -88,13 +113,16 @@ function App() {
   useEffect(()=>{document.title=(item?.[1] || group?.[1] || 'Página')+' · Design System Mari Mou'},[id,item,group])
   function notify(message) {setNotice(message);clearTimeout(noticeTimer.current);noticeTimer.current=setTimeout(()=>setNotice(''),2800)}
   function toggleTheme() {const next=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;setTheme(next);try{localStorage.setItem('mm-catalog-theme',next)}catch{}}
-  const showcase=id==='shadcn'
+  const nutbook=id==='nutbook'
   return <><PublicExampleStyles/><a className="skip" href="#main-content" onClick={e=>{e.preventDefault();main.current.focus()}}>Pular para o conteúdo</a>
     <header className="mast"><div className="wide mast-inner"><a className="signature" href="#/" aria-label="Mari Mou, início"><Wordmark/><span>Design System</span></a>{group && id!=='inicio' && <span className="mast-location">{groupName(current)}</span>}<div className="mast-tools"><span className="version">v1.0.0</span><IconButton className="theme-button" onClick={toggleTheme} label={'Ativar tema '+(theme==='dark'?'claro':'escuro')}>{theme==='dark'?<Sun size={16}/>:<Moon size={16}/>}</IconButton></div></div></header>
-    {group && id!=='inicio' && !showcase && <GroupHeading group={current} query={query} setQuery={setQuery}/>}
-    <div className="nav-wrap"><nav className="wide categories" aria-label="Categorias">{groups.map(([key,title,Icon])=><a key={key} href={key==='inicio'?'#/':'#/'+key} aria-current={current===key?'page':undefined} onClick={()=>setQuery('')}><Icon size={18} strokeWidth={1.5}/>{title}</a>)}</nav></div>
-    <main id="main-content" ref={main} tabIndex={-1} className={'wide content '+(id==='inicio'?'home':'inner')}>
-      {id==='inicio'?<Home/>:showcase?<React.Suspense fallback={<p role="status">Carregando componentes…</p>}><ShadcnShowcase/></React.Suspense>:group?<Guide group={current} target={item?.[0]||section} query={query} onNotice={notify} Detail={Detail} clear={()=>setQuery('')}/>:<div className="empty"><h1>Página não encontrada</h1><a href="#/todos">Abrir o catálogo</a></div>}
-    </main><footer className="wide colophon"><span>Mari Mou <b>✳︎</b> Design System</span><span>v1.0.0</span></footer><div className={'toast '+(notice?'shown':'')} role="status">{notice}</div></>
+    {group && id!=='inicio' && !nutbook && <GroupHeading group={current} query={query} setQuery={setQuery}/>}
+    <div className="nav-wrap"><nav ref={categories} className="wide categories" aria-label="Categorias">{groups.map(([key,title,Icon])=><a key={key} href={key==='inicio'?'#/':'#/'+key} aria-current={current===key?'page':undefined} onClick={()=>setQuery('')}><Icon size={18} strokeWidth={1.5}/>{title}</a>)}</nav></div>
+    <main id="main-content" ref={main} tabIndex={-1} className={'wide content '+(id==='inicio'?'home':nutbook?'nutbook-page':'inner')}>
+      {id==='inicio'?<Home/>:nutbook?(
+        nutbookAvailable ? <iframe className="nutbook-catalog" src="./nutbook/index.html?embed" title="Biblioteca Nutbook da Mari Mou"/> :
+        <div className="wide inner"><h1>Nutbook</h1><p role="status">{nutbookAvailable===null?'Carregando biblioteca…':'Gere a biblioteca local com node nutbook/build.mjs para abrir os componentes.'}</p></div>
+      ):group?<Guide group={current} target={item?.[0]||section} query={query} onNotice={notify} Detail={Detail} clear={()=>setQuery('')}/>:<div className="empty"><h1>Página não encontrada</h1><a href="#/todos">Abrir o catálogo</a></div>}
+    </main>{!nutbook&&<footer className="wide colophon"><span>Mari Mou <b>✳︎</b> Design System</span><span>v1.0.0</span></footer>}<div className={'toast '+(notice?'shown':'')} role="status">{notice}</div></>
 }
 createRoot(document.getElementById('root')).render(<App/>)
