@@ -1,0 +1,131 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { ArrowLeft, ArrowUpRight, Code2, Eye, Moon, Search, Sun } from 'lucide-react'
+import { Button, IconButton, Select, Wordmark } from './components'
+import { components, foundations, groupName, groups, normalize } from './catalog'
+import { Guide, GroupHeading } from './Guide'
+import { CopyButton } from './Foundations'
+import { componentTokens } from './component-tokens'
+import { PublicExampleStyles } from './PublicExamples'
+import { Home } from './Home'
+import * as examples from './examples'
+import source from './examples.jsx?raw'
+import extension from './new-examples.jsx?raw'
+import * as extra from './new-examples'
+import './tokens.css'
+import './shadcn.css'
+import './components.css'
+import './library.css'
+import './icon-animations.css'
+import './site.css'
+import './guide.css'
+
+function readRoute() {
+  const route=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean)
+  if(route[0]==='shadcn'){
+    history.replaceState(history.state,'','#/nutbook')
+    return ['nutbook']
+  }
+  return route
+}
+function lookup(item) { return components.find(c => c[0] === item) }
+function exampleCode(id) {
+  const file = extra[id] ? extension : source
+  const block = file.split('export function ').slice(1).find(s => s.startsWith(id+'(')).trim()
+  const imports = file.split('export function ')[0].trim().split('\n').filter(line => {
+    if (line.includes('React,')) return true
+    if (line.startsWith('import *')) return true
+    const names = line.match(/import (.*?) from/)[1].replace(/[{}]/g,'').split(',').map(n => n.trim())
+    return names.some(name => new RegExp('\\b'+name+'\\b').test(block))
+  })
+  return imports.join('\n')+'\n\nexport function '+block
+}
+const notes = {
+  Button:'Use uma ação primária por grupo. O estado de carregamento bloqueia cliques repetidos.',
+  IconButton:'Use quando o ícone tem significado conhecido. O nome acessível acompanha a ação disponível.',
+  Input:'Mantenha o rótulo visível enquanto a pessoa digita. A mensagem identifica o erro em texto e fica associada ao campo.',
+  Textarea:'Mostre o limite junto ao campo e preserve as quebras de linha.',
+  Select:'Prefira o seletor nativo quando a pessoa precisa escolher uma entre várias opções.',
+  Checkbox:'Cada caixa representa uma escolha independente. Agrupe opções relacionadas sob uma legenda.',
+  Radio:'Um único nome de grupo garante a exclusividade e a navegação pelas setas.',
+  Switch:'O rótulo descreve a preferência. A mudança tem efeito imediato.',
+  FilterPill:'O preenchimento em lima indica a seleção. Use filtros quando os resultados compartilham a mesma estrutura.',
+  Tabs:'O seletor de capítulos segue o padrão aprovado para o case Sicredi. Use as setas, Home e End para navegar pelo teclado.',
+  Stepper:'Reserve os círculos numerados para etapas ordenadas. Nomeie cada passo para tecnologias assistivas.',
+  Badge:'Identifique o conteúdo com uma categoria breve. Para filtrar a coleção, use o filtro em pílula.',
+  Card:'Concentre cada card em uma ideia. O rótulo contextualiza o título e o parágrafo registra a decisão.',
+  CaseCard:'Compare a versão completa (Sicredi, com foto de capa, mockups inclinados, vídeo mobile e animação sequencial) com o empty stage em wireframe. Use as diretrizes para preencher novos projetos mantendo a mesma grade e hierarquia.',
+  Avatar:'Use a fotografia com nome acessível. Na ausência de imagem, mostre as iniciais.',
+  SpecBar:'Abra o case com dados objetivos. Em telas estreitas, os pares de rótulo e valor podem quebrar de linha.',
+  StepStack:'Destaque o passo que está sendo explicado. Mantenha a sequência legível de cima para baixo.',
+  SiteHeader:'Implementação fiel ao cabeçalho do portfólio (HeaderMenu.tsx): assinatura marimou ✳, links principais, CTA de currículo em pílula lima, seletor de idioma com bandeiras SVG, alternador de tema e controle de animações. Alterne entre Topo e Rolado para ver os dois estados.',
+  SiteHeaderMobile:'Comparativo lado a lado entre o menu mobile atual do site (observado) e uma proposta nova que preserva o modal flutuante, corrige o logotipo marimou ✳, equilibra os tamanhos dos links e compacta o controle de animações em uma única linha.',
+  SiteFooter:'O bloco lima encerra a leitura e destaca o próximo contato.',
+  AskMari:'Implementação fiel ao MariChat do portfólio: gatilho circular com memoji em repouso (closed), pílula expandida no hover (“Pergunte à Mari”) e card aberto interativo com abas de assuntos, perguntas sugeridas e respostas com StreamingText. Restrito ao website.',
+  Recommendation:'Atribua cada fala à pessoa e mantenha os controles de troca ao alcance do teclado.',
+  BrowserFrame:'Use sempre a moldura escura no desktop, inclusive no tema claro.',
+  PhoneFrame:'Use capturas verticais. A moldura mantém a proporção e a barra de status do dispositivo.',
+}
+function Detail({ item, onNotice }) {
+  const [id,title,,description] = item
+  const [code,setCode] = useState(false)
+  const [compact,setCompact] = useState(false)
+  const Demo = extra[id] || examples[id]
+  return <><header className="entry-heading"><small>{id}</small><h2>{title}</h2><p>{description}</p></header>
+    <section className="specimen"><header><div className="segmented"><Button variant="ghost" size="sm" aria-pressed={!code} onClick={()=>setCode(false)}><Eye size={15}/>Prévia</Button><Button variant="ghost" size="sm" aria-pressed={code} onClick={()=>setCode(true)}><Code2 size={15}/>Código</Button></div>{code ? <CopyButton text={exampleCode(id)} label="Copiar exemplo JSX" onNotice={onNotice}/> : <Select className="size-select specimen-size" label="Largura" aria-label="Largura da prévia" value={compact?'compact':'auto'} onValueChange={value=>setCompact(value==='compact')} options={[{value:'auto',label:'Flexível'},{value:'compact',label:'Mobile'}]}/>}</header>
+    {code ? <pre tabIndex={0}><code>{exampleCode(id)}</code></pre> : <div className="demo-ground"><div className={'demo '+(compact?'compact':'')}><Demo/></div></div>}</section>
+    <h3 className="guide-usage">Como usar</h3><p className="explain">{notes[id] || description}</p>{item[4] && <p className="source-note">Origem · {item[4]}</p>}<details className="mm-disclosure mm-spec-tokens"><summary>Tokens de referência</summary><div className="token-table">{componentTokens(id).map(name=><div className="token-row" key={name}><code>--mm-{name}</code><span>{getComputedStyle(document.documentElement).getPropertyValue('--mm-'+name).trim()}</span><CopyButton text={'var(--mm-'+name+')'} label={'Copiar '+name} onNotice={onNotice}/></div>)}</div><a href="#/fundamentos/escalas">Consultar todas as escalas</a></details></>
+}
+function App() {
+  const [route,setRoute] = useState(readRoute)
+  const [theme,setTheme] = useState(document.documentElement.dataset.theme)
+  const [query,setQuery] = useState('')
+  const [notice,setNotice] = useState('')
+  const [nutbookAvailable,setNutbookAvailable] = useState(null)
+  const noticeTimer = useRef(null)
+  const main = useRef(null)
+  const categories = useRef(null)
+  const [id='inicio',section] = route
+  const item=lookup(id)
+  const current=item?.[2] || id
+  const group=groups.find(g=>g[0]===current)
+  useEffect(()=>{
+    if(import.meta.env.MODE==='vercel')return
+    const controller=new AbortController()
+    fetch('./nutbook/available.json',{signal:controller.signal})
+      .then(response=>response.headers.get('content-type')?.includes('application/json') ? response.json() : null)
+      .then(value=>setNutbookAvailable(value?.catalog==='nutbook'))
+      .catch(error=>{if(error.name!=='AbortError')setNutbookAvailable(false)})
+    return ()=>controller.abort()
+  },[])
+  useEffect(()=>{
+    const nav=categories.current
+    const active=nav?.querySelector('[aria-current="page"]')
+    if(!active || nav.scrollWidth<=nav.clientWidth)return
+    const start=nav.getBoundingClientRect().left
+    const item=active.getBoundingClientRect()
+    if(item.left<start || item.right>start+nav.clientWidth) {
+      nav.scrollLeft+=item.left-start-(nav.clientWidth-item.width)/2
+    }
+  },[current])
+  useEffect(()=>{
+    function changed() {const next=readRoute();if(next[0]!==id || lookup(next[0]) || (next[1] && !document.getElementById('guide-'+next[1])))setQuery('');setRoute(next);if(!next[1] && !lookup(next[0])){window.scrollTo(0,0);main.current?.focus({preventScroll:true})}}
+    window.addEventListener('hashchange',changed)
+    return ()=>window.removeEventListener('hashchange',changed)
+  },[id])
+  useEffect(()=>{document.title=(item?.[1] || group?.[1] || 'Página')+' · Design System Mari Mou'},[id,item,group])
+  function notify(message) {setNotice(message);clearTimeout(noticeTimer.current);noticeTimer.current=setTimeout(()=>setNotice(''),2800)}
+  function toggleTheme() {const next=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;setTheme(next);try{localStorage.setItem('mm-catalog-theme',next)}catch{}}
+  const nutbook=id==='nutbook'
+  return <><PublicExampleStyles/><a className="skip" href="#main-content" onClick={e=>{e.preventDefault();main.current.focus()}}>Pular para o conteúdo</a>
+    <header className="mast"><div className="wide mast-inner"><a className="signature" href="#/" aria-label="Mari Mou, início"><Wordmark/><span>Design System</span></a>{group && id!=='inicio' && <span className="mast-location">{groupName(current)}</span>}<div className="mast-tools"><span className="version">v1.0.0</span><IconButton className="theme-button" onClick={toggleTheme} label={'Ativar tema '+(theme==='dark'?'claro':'escuro')}>{theme==='dark'?<Sun size={16}/>:<Moon size={16}/>}</IconButton></div></div></header>
+    {group && id!=='inicio' && !nutbook && <GroupHeading group={current} query={query} setQuery={setQuery}/>}
+    <div className="nav-wrap"><nav ref={categories} className="wide categories" aria-label="Categorias">{groups.filter(([key])=>key!=='nutbook'||import.meta.env.MODE!=='vercel').map(([key,title,Icon])=><a key={key} href={key==='inicio'?'#/':'#/'+key} aria-current={current===key?'page':undefined} onClick={()=>setQuery('')}><Icon size={18} strokeWidth={1.5}/>{title}</a>)}</nav></div>
+    <main id="main-content" ref={main} tabIndex={-1} className={'wide content '+(id==='inicio'?'home':nutbook?'nutbook-page':'inner')}>
+      {id==='inicio'?<Home/>:nutbook?(
+        nutbookAvailable ? <iframe className="nutbook-catalog" src="./nutbook/index.html?embed" title="Biblioteca Nutbook da Mari Mou"/> :
+        <div className="wide inner"><h1>Nutbook</h1><p role="status">{import.meta.env.MODE==='vercel'?'A biblioteca Nutbook está disponível no ambiente local.':nutbookAvailable===null?'Carregando biblioteca…':'Gere a biblioteca local com node nutbook/build.mjs para abrir os componentes.'}</p></div>
+      ):group?<Guide group={current} target={item?.[0]||section} query={query} onNotice={notify} Detail={Detail} clear={()=>setQuery('')}/>:<div className="empty"><h1>Página não encontrada</h1><a href="#/todos">Abrir o catálogo</a></div>}
+    </main>{!nutbook&&<footer className="wide colophon"><span>Mari Mou <b>✳︎</b> Design System</span><span>v1.0.0</span></footer>}<div className={'toast '+(notice?'shown':'')} role="status">{notice}</div></>
+}
+createRoot(document.getElementById('root')).render(<App/>)

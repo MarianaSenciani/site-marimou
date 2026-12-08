@@ -1,0 +1,52 @@
+<!-- @dsCard group="Sobreposição" height=600 -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{padding:26px;background:var(--dark);color:var(--ivory);font-family:var(--font-body),"Inter",sans-serif}
+.wrap{display:flex;flex-direction:column;gap:20px}
+.lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.scroller::-webkit-scrollbar{width:8px}
+.scroller::-webkit-scrollbar-thumb{background:var(--hairline);border-radius:8px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+var h=React.createElement, M=window.MariMou, I=M.icons;
+var useState=React.useState, useEffect=React.useEffect;
+function App(){
+  var o=useState(false),open=o[0],setOpen=o[1];
+  var w=useState(false),wide=w[0],setWide=w[1];
+  var t=useState(0),topic=t[0],setTopic=t[1];
+  var v=useState(''),val=v[0],setVal=v[1];
+  var hh=useState([]),hist=hh[0],setHist=hh[1];
+  var Q=[
+    ['Como entrar em contato?','Você atende freelance?','Tenho uma ideia. Por onde começo?'],
+    ['Qual case ver primeiro?','Resultados do Sicredi?','O que mudou nas páginas?'],
+    ['Onde está seu currículo?','Qual é seu LinkedIn?'],
+    ['WhatsApp?','E-mail?']
+  ];
+  function ask(q){ if(!q||!q.trim())return; setHist(hist.concat([{q:q.trim(),a:'Resposta de exemplo para: '+q.trim()}])); }
+  var history = hist.length ? h('div',null, hist.map(function(m,i){
+    return h('div',{key:i,style:{marginBottom:'16px'}},
+      h('p',{style:{textAlign:'right',margin:'0 0 8px',fontSize:'13px',background:'var(--surface-raised)',display:'inline-block',padding:'8px 12px',borderRadius:'12px',float:'right',clear:'both'}}, m.q),
+      h('p',{style:{clear:'both',margin:'0',fontSize:'13px',color:'var(--muted)',lineHeight:1.7}}, m.a));
+  })) : undefined;
+  return h('div',{className:'wrap'},
+    h('div',{className:'lbl'},'Abra, troque de assunto, clique numa pergunta ou digite e envie'),
+    h(M.AskMariModal,{open:open,visible:true,wide:wide,topic:topic,questions:Q[topic],value:val,
+      onOpen:function(){ setOpen(true); }, onClose:function(){ setOpen(false); },
+      onToggleWide:function(){ setWide(!wide); }, onTopic:function(i){ setTopic(i); },
+      onAsk:function(q){ ask(q); }, onChange:function(e){ setVal(e.target.value); },
+      onSend:function(){ ask(val); setVal(''); }}, history));
+}
+var root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(h(App));
+})();
+</script>
+</body>
+</html>

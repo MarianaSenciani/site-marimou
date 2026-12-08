@@ -8,6 +8,8 @@
 - Framework: Vite.
 - Build: `npm run build:web`.
 - Diretório de saída: `dist`.
+- O mesmo build inclui o Design System em `dist/design/`. A rota pública é `/design`, com os links internos do catálogo abaixo desse endereço.
+- A cópia local do Nutbook não entra no build público. Para consultá-la, use o servidor local do Design System.
 - `vercel.json` preserva o acesso direto às rotas, incluindo `/sobre`, `/projetos` e `/projetos/sicredi`.
 - Portfólio público estático; painel, servidor Express e APIs de edição permanecem locais, conforme os controles de produção existentes.
 - Nenhuma chave de API é necessária para o portfólio público atual.

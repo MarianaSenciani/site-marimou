@@ -1,0 +1,104 @@
+﻿/* shadcn/ui temado com os tokens --mm-* da Mari Mou. Sem preflight. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --radius: var(--mm-radius-field);
+  --background: var(--mm-page);
+  --foreground: var(--mm-text);
+  --card: var(--mm-surface);
+  --card-foreground: var(--mm-text);
+  --popover: var(--mm-raised);
+  --popover-foreground: var(--mm-text);
+  --primary: var(--mm-accent);
+  --primary-foreground: var(--mm-on-accent);
+  --secondary: var(--mm-raised);
+  --secondary-foreground: var(--mm-text);
+  --muted: var(--mm-raised);
+  --muted-foreground: var(--mm-muted);
+  --accent: var(--mm-raised);
+  --accent-foreground: var(--mm-text);
+  --destructive: var(--mm-error);
+  --destructive-foreground: var(--mm-ink);
+  --border: var(--mm-line);
+  --input: var(--mm-control-border);
+  --ring: var(--mm-focus);
+  --chart-1: var(--mm-lime-500);
+  --chart-2: var(--mm-sage-500);
+  --chart-3: var(--mm-lime-200);
+  --chart-4: var(--mm-sage-200);
+  --chart-5: var(--mm-lime-700);
+  --sidebar: var(--mm-surface);
+  --sidebar-foreground: var(--mm-text);
+  --sidebar-primary: var(--mm-accent);
+  --sidebar-primary-foreground: var(--mm-on-accent);
+  --sidebar-accent: var(--mm-raised);
+  --sidebar-accent-foreground: var(--mm-text);
+  --sidebar-border: var(--mm-line);
+  --sidebar-ring: var(--mm-focus);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--mm-radius-card);
+  --font-sans: var(--mm-body);
+  --font-display: var(--mm-display);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+}
+
+/* Slots da biblioteca de referência compartilham a tipografia e os raios da marca. */
+[data-showcase] [data-slot=card-title]{font-family:var(--mm-display);letter-spacing:-.035em}
+[data-showcase] [data-slot=button]{border-radius:var(--mm-radius-pill)}
+[data-showcase] [data-slot=code-block]{background:var(--background);color:var(--foreground);border:1px solid var(--border)}
+[data-showcase] [data-slot=message-scroller-viewport]{scrollbar-color:var(--input) var(--background)}
+[data-showcase] code{overflow-wrap:anywhere}
+
+.shadcn-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--mm-space-md);min-width:0}
+.shadcn-grid>[data-showcase]{min-width:0}
+@media(min-width:640px){.shadcn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shadcn-grid>[data-wide=true]{grid-column:1/-1}}
+@media(min-width:1024px){.shadcn-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.showcase-context-grid{background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:12px 12px}
+[data-showcase] [data-slot=pagination-link][aria-disabled=true]{opacity:.5;cursor:default}
+[data-showcase] [data-slot=carousel]{max-width:calc(100% - 3rem)}

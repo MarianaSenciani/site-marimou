@@ -1,0 +1,60 @@
+<!-- @dsCard height=288 -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: var(--dark); }
+  svg { display: block; }
+  .ground { fill: var(--dark); }
+  .accent { fill: var(--lime); rx: var(--radius-xl); }
+  .relief { fill: var(--ivory); rx: var(--radius-lg); }
+  .support { fill: var(--muted); rx: var(--radius-lg); }
+  .spark { fill: var(--on-lime); fill-opacity: .14; font-family: var(--font-display); font-size: 310px; }
+  .name {
+    fill: var(--ivory);
+    font-family: var(--font-display);
+    font-size: 88px;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+  }
+  .tagline {
+    fill: var(--muted);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 400;
+  }
+</style>
+</head>
+<body>
+<!-- Derivação
+     blocos: lousa lima 216x240 (page-padding x3 por space-lg x10) com rx radius-xl; marfim 96x96 (space-3xl ao quadrado) com rx radius-lg; muted 216x120 (page-padding x3 por space-lg x5) com rx radius-lg, sangrando 32px pela borda direita. Só três blocos porque o núcleo da marca é dark, ivory, lime e muted, e o dark é o chão.
+     arranjo: lousa alta do acento com dois satélites empilhados à direita, o de baixo sangrando pela borda. Vãos todos em space-lg. Assimetria editorial, que é como a marca compõe.
+     padrão: um único glifo ✳ superdimensionado em Alexandria, recortado pela lousa lima e girado -12 graus, porque a hero do site usa exatamente esse recurso (content:'✳', font-size 310px, opacity .1, rotate(-12deg)) e o asterisco de oito pontas é o sinal gráfico mais característico da Mari Mou.
+     escalas: space-lg 24, space-3xl 96, page-padding 72, radius-xl 22, radius-lg 16; glifo em 310px como na fonte.
+-->
+<svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mari Mou">
+  <defs>
+    <clipPath id="slab">
+      <rect x="536" y="24" width="216" height="240" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <rect class="ground" x="0" y="0" width="960" height="288"/>
+
+  <rect class="accent" x="536" y="24" width="216" height="240"/>
+  <g clip-path="url(#slab)">
+    <text class="spark" x="644" y="268" text-anchor="middle" transform="rotate(-12 644 268)">&#10035;</text>
+  </g>
+
+  <rect class="relief" x="776" y="24" width="96" height="96"/>
+  <rect class="support" x="776" y="144" width="216" height="120"/>
+
+  <text class="name" x="40" y="206">Mari Mou</text>
+  <text class="tagline" x="40" y="240">Design com inten&#231;&#227;o. E personalidade.</text>
+</svg>
+</body>
+</html>

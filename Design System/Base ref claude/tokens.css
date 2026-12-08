@@ -1,0 +1,195 @@
+/* Mari Mou — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --dark: #1b1d15; /* Fundo principal da pagina e texto escuro sobre campo lima. Variavel --dark de .experience-site; o tema claro inverte para #f5f6ee. */
+  --ivory: #f2f1e8; /* Texto principal. Claro quente que evita a dureza do branco puro. 15.02:1 sobre dark, 12.81:1 no tema claro. */
+  --lime: #bddb42; /* Acento unico da marca: titulos de impacto, o sinal grafico, estados ativos e anel de foco. 10.85:1 sobre dark. No tema claro fica em 1.44:1 contra o fundo, entao ali nao serve para texto nem para icone. */
+  --lime-light: #d0ec63; /* Clareamento do lima no hover da capsula preenchida. */
+  --muted: #aeb39d; /* Texto de apoio, legendas e rotulos. Valor da camada .experience-site; portfolio.css declara #a3a699 para o mesmo nome, registrado aqui como sage. */
+  --sage: #a3a699; /* Cinza oliva listado como apoio do nucleo da marca e declarado em portfolio.css :root como --muted. 6.87:1 sobre dark; 2.28:1 contra o fundo claro, onde nao serve para texto. */
+  --surface: #23271c; /* Superficie elevada sobre o fundo: cartoes, bloco de contato, chips e paineis do header. */
+  --surface-raised: #303625; /* Segundo nivel de elevacao, usado sobre surface. */
+  --dark-raised: #252b1b; /* Verde escuro elevado observado em superficies internas do portfolio, proximo de surface mas declarado separado. */
+  --pale-sage: #d0d7bd; /* Verde claro acinzentado: clareza suave com temperatura vegetal, listado nos tons de apoio. */
+  --hairline: #a6bb6133; /* Linha divisoria translucida, sempre em oliva. portfolio.css declara rgba(190, 211, 131, .17) para o mesmo papel. */
+  --on-lime: #1b1d15; /* Texto e icone sobre campo lima. A capsula primaria aplica #202718 e o botao de envio do chat #27331b no mesmo papel. */
+  --ink-footer: #4a591f; /* Tom escuro alternativo sobre lima, na chamada do rodape. 4.88:1 sobre lime. */
+  --field-bg: #151a13; /* Fundo dos campos de formulario no painel local. */
+  --field-border: #8a9d6570; /* Borda oliva translucida dos campos do painel; passa a lime no foco. */
+  --admin-line: rgba(189, 219, 66, 0.18); /* Linha de separacao do painel local. */
+  --admin-muted: #a3a699; /* Texto secundario do painel local. */
+  --error-bg: #7a32242b; /* Fundo da mensagem de erro no painel. Cor semantica local: o sistema ainda nao tem paleta semantica geral. */
+  --error-border: #ce766777; /* Borda da mensagem de erro no painel. */
+  --error-text: #ffc7bc; /* Texto da mensagem de erro no painel. 10.97:1 sobre o fundo terroso da propria mensagem. */
+  --text: var(--ivory); /* Semantico (proposto): cor de texto primaria. Aponta para ivory, tema-aware. */
+  --text-muted: var(--muted); /* Semantico (proposto): texto de apoio, legendas, placeholder. Aponta para muted. */
+  --text-on-accent: var(--on-lime); /* Semantico (proposto): texto e icone sobre preenchimento de acento. Aponta para on-lime. */
+  --bg-base: var(--dark); /* Semantico (proposto): fundo base da pagina. Aponta para dark, tema-aware. */
+  --bg-surface: var(--surface); /* Semantico (proposto): superficie de cartao, campo e painel. Aponta para surface. */
+  --bg-raised: var(--surface-raised); /* Semantico (proposto): segundo nivel de superficie. Aponta para surface-raised. */
+  --accent: var(--lime); /* Semantico (proposto): cor de acao e enfase. Aponta para lime. No tema claro nao serve para texto sobre o fundo (1.44:1): use como preenchimento. */
+  --accent-hover: var(--lime-light); /* Semantico (proposto): acento em hover de preenchimento. Aponta para lime-light. */
+  --border-subtle: var(--hairline); /* Semantico (proposto): borda e divisoria discreta. Aponta para hairline. */
+  --focus-ring: var(--lime); /* Semantico (proposto): anel de foco. Aponta para lime, 2px de largura com afastamento no CSS dos componentes. */
+  --shadow-sm: 0 8px 28px #0002; /* Header quando ganha fundo ao rolar. */
+  --shadow-card: 0 15px 35px #0003; /* Polaroid da secao de fotos. */
+  --shadow-md: 0 15px 35px #0004; /* Paineis suspensos do header. */
+  --shadow-lg: 0 20px 90px #0006; /* Janela do chat. */
+}
+[data-theme="light"] {
+  --dark: #f5f6ee;
+  --ivory: #292e21;
+  --muted: #535b47;
+  --surface: #e9eddf;
+  --surface-raised: #dce3cf;
+  --hairline: #5a722633;
+  --text: var(--ivory);
+  --text-muted: var(--muted);
+  --text-on-accent: var(--on-lime);
+  --bg-base: var(--dark);
+  --bg-surface: var(--surface);
+  --bg-raised: var(--surface-raised);
+  --accent: var(--lime);
+  --accent-hover: var(--lime-light);
+  --border-subtle: var(--hairline);
+  --focus-ring: var(--lime);
+}
+:root {
+  --space-xs: 4px; /* Escala global fixa de index.css: micro vaos e respiro de icone. */
+  --space-sm: 8px; /* Escala global fixa: preenchimento interno e componentes pequenos. */
+  --space-md: 16px; /* Escala global fixa: vao padrao entre elementos. */
+  --space-lg: 24px; /* Escala global fixa: preenchimento de cartao e vaos internos de secao. */
+  --space-xl: 40px; /* Escala global fixa: entre componentes. */
+  --space-2xl: 64px; /* Escala global fixa: espacamento de secao. */
+  --space-3xl: 96px; /* Escala global fixa: separadores de secao maiores. */
+  --space-sm-fluid: 16px; /* Topo de clamp(10px, 1.05vw, 16px): --space-sm redefinida dentro de .portfolio-site. Convive com space-sm fixo, e a guia registra essa duplicidade como pendencia. */
+  --space-md-fluid: 36px; /* Topo de clamp(18px, 2.5vw, 36px): --space-md dentro de .portfolio-site. */
+  --space-lg-fluid: 46px; /* Topo de clamp(28px, 3.18vw, 46px): --space-lg dentro de .portfolio-site. */
+  --page-padding: 72px; /* Respiro lateral da pagina: clamp(20px, 4.51vw, 72px). No mobile a pagina redefine para clamp(20px, 4.51vw, 34px). */
+  --page-padding-experience: 80px; /* Respiro lateral da camada .experience-site: clamp(22px, 5vw, 80px). */
+  --content-max: 1280px; /* Largura de leitura principal: min(1280px, 100% menos 2 vezes o page-padding). */
+  --grid-step: 54px; /* Passo da grade de fundo. A regra fluida posterior ajusta para clamp(40px, 4.35vw, 60px). */
+  --radius-sm: 9px; /* Campos do painel e cartao de projeto no mobile. */
+  --radius-md: 13px; /* Cartao de projeto no desktop. */
+  --radius-lg: 16px; /* Painel amplo e header quando ganha fundo ao rolar. */
+  --radius-xl: 22px; /* Arte de case e cartoes grandes. */
+  --radius-2xl: 36px; /* Bloco de contato. */
+  --radius-project: 20px; /* Cards de projeto da home, medidos no Figma Site Mari Mou 2. */
+  --radius-pill: 100px; /* Capsula: botoes, filtros e chips. Padrao dominante das acoes. */
+  --radius-pill-999: 999px; /* Variante de capsula observada no CSS, visualmente equivalente a radius-pill. */
+  --radius-admin-pill: 40px; /* Capsula das acoes do painel local. */
+  --radius-circle: 50%; /* Controles circulares, setas e sinais iconograficos. */
+  --font-display: "Alexandria", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --text-hero-xl: 800 174px/1.02 var(--font-display); /* Grande chamada da hero, em caixa alta. No CSS e clamp(44px, 12.2vw, 174px): o valor aqui e o topo da escala em desktop. */
+  --text-footer-cta: 500 92px/1.13 var(--font-display); /* Chamada de contato no rodape, antes dos ajustes moveis. clamp(42px, 6.4vw, 92px). */
+  --text-page-title: 500 77px/1.2 var(--font-display); /* Titulo de pagina interna em desktop. clamp(42px, 5.3vw, 77px). */
+  --text-section-title: 500 42px/49.56px var(--font-display); /* Titulo de secao, medido no Figma Site Mari Mou 2. A camada experience usa clamp(32px, 3.5vw, 49px) no CSS. */
+  --text-card-title: 500 24px/1.3 var(--font-display); /* Titulo de cartao de case. Cai para 20px abaixo de 1100px. */
+  --text-hero-lead: 600 22px/1.4 var(--font-display); /* Chamada de introducao da hero. clamp(17px, 1.61vw, 22px). A fonte nao declara entrelinha para este estilo. */
+  --text-wordmark: 700 30px/1.4 var(--font-display); /* Assinatura marimou: mari em 700 e mou em 300, sem espaco entre as duas partes. clamp(24px, 2.174vw, 30px). */
+  --text-body: 400 16px/1.65 var(--font-body); /* Paragrafo base. A entrelinha padrao dos paragrafos do portfolio e 1.65; capitulos de case abrem para 1.9. */
+  --text-body-sm: 400 13px/1.9 var(--font-body); /* Texto de apoio em cartoes, roadmap e cabecalhos de secao. */
+  --text-hero-body: 400 13px/1.65 var(--font-body); /* Corpo da hero. Variavel local --body-size: clamp(11px, .966vw, 13px). */
+  --text-nav: 400 13px/1.5 var(--font-body); /* Itens da navegacao principal. Hover e pagina atual recebem lime. */
+  --text-button: 600 12px/1.4 var(--font-body); /* Rotulo das capsulas de acao. No painel local a base e 11px no mesmo peso. */
+  --text-label: 500 10px/1.5 var(--font-body); /* Rotulo editorial em caixa alta, usado como credito e identificacao de secao. */
+  --text-admin-field: 400 11px/1.4 var(--font-body); /* Campos, acoes e informacoes do painel local. */
+}
+.hero-xl {
+  font-family: var(--font-display);
+  font-size: 174px;
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.065em;
+}
+.footer-cta {
+  font-family: var(--font-display);
+  font-size: 92px;
+  line-height: 1.13;
+  font-weight: 500;
+  letter-spacing: -0.07em;
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: 77px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 42px;
+  line-height: 49.56px;
+  font-weight: 500;
+  letter-spacing: -2.31px;
+}
+.card-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+.hero-lead {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -1.6px;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.9;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.hero-body {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.65;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.nav {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.button {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+}
+.admin-field {
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}

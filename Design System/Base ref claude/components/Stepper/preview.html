@@ -1,0 +1,37 @@
+<!-- @dsCard group="Exibição" height=420 -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{padding:26px;background:var(--dark);color:var(--ivory);font-family:var(--font-body),"Inter",sans-serif}
+.wrap{display:flex;flex-direction:column;gap:20px}
+.lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.scroller::-webkit-scrollbar{width:8px}
+.scroller::-webkit-scrollbar-thumb{background:var(--hairline);border-radius:8px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+var h=React.createElement, M=window.MariMou, I=M.icons;
+var useState=React.useState, useEffect=React.useEffect;
+function App(){
+  var s=useState(0),active=s[0],setActive=s[1];
+  var steps=[
+    {title:'Pesquisa e síntese',description:'Coleta, leitura dos padrões e definição do caminho.',items:['Planejamento','Roteiro','Entrevistas','Síntese','Personas + jornada']},
+    {title:'Estrutura e design',description:'Definição do canal, arquitetura e construção das experiências.',items:['Decisão de canal','Arquitetura','UI Design','Quatro landing pages','Handoff']},
+    {title:'Acompanhamento',description:'Leitura do comportamento e ajustes contínuos.',items:['Publicação','Monitoramento','Leitura','Ajustes']}
+  ];
+  return h('div',{className:'wrap'},
+    h('div',{className:'lbl'},'Clique num mês — a linha preenche e os anteriores ficam completos'),
+    h(M.Stepper,{active:active,onSelect:setActive,steps:steps}));
+}
+var root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(h(App));
+})();
+</script>
+</body>
+</html>

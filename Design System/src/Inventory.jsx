@@ -1,0 +1,12 @@
+import React from 'react'
+import { portfolio } from './portfolio-data'
+const areas=[
+  ['Home','/','HeroExperience, AmbientGrid, HeroBrands, HomeSections, BadgeExperience, ContactPhone, Testimonials e SiteChrome.','Apresentação com personagem e ferramentas, faixa de marcas, cards em destaque, processo, trajetória, depoimentos e contato.',['AmbientGrid','PointerGlow','WorkProcess','CaseCard','Recommendation','ContactCTA']],
+  ['Projetos','/projetos','PublicProjects, ProjectHover e project-covers.css.','Filtro de disciplinas, coleção de capas e camadas de mídia. A listagem compartilha a estrutura editorial da home.',['FilterPill','CaseCard','PrototypeGallery','EmptyState']],
+  ['Sobre mim','/sobre','AboutExperience, PhotoStory e about-hero-variants.css.','Trajetória, marcadores de carreira e pilha de fotos com legendas.',['Polaroid','PhotoStack','Stepper','SectionHeading']],
+  ['Sicredi','/projetos/sicredi','SicrediCase, CaseLayout, AndroidStatus e useChapterScroll.','Abertura, ficha técnica, capítulos, escuta de campo, decisão de canal, números, arquitetura e galeria de campanhas.',['CaseOpening','CasePrinciple','AnimatedMetric','ChapterNav','BrowserFrame','PrototypeGallery','StepStack']],
+  ['LWSA','/projetos/lwsa','StandardProjectCase, CaseSections, LwsaHeroPhoto, LwsaMedia e LwsaEcosystem.','Fotos institucionais, aplicações digitais, marcas do grupo e reflexão final.',['CaseCard','Polaroid','PhotoStack','MediaDialog','CaseClosing']],
+  ['LIVO','/projetos/livo','LivoCase, LivoProblem e case-layout.css.','Fluxo de compra, comparação de telas, evidências e cenas editoriais de uma viewport.',['CasePrinciple','ScreenPair','PhoneFrame','AnimatedMetric','CaseClosing']],
+]
+export function Inventory(){return <><h2>Inventário do portfólio</h2><p className="explain">Seis rotas públicas, suas implementações e as fichas correspondentes. Os protótipos tridimensionais, a personagem e os diagramas de marcas têm composições próprias de cada página.</p><div className="inventory">{areas.map(([name,route,src,desc,links])=><article key={route}><h3><a href={portfolio+route}>{name} ↗</a></h3><p>{desc}</p><small>{src}</small><div className="mm-row">{links.map(id=><a key={id} href={'#/'+id}>{id}</a>)}</div></article>)}</div><h2>Padrões vindos do Nutbook</h2><p className="explain">A curadoria cobre ações, campos e seleções, navegação, feedback, sobreposições e a galeria de ícones. As demonstrações de formulário usam dados locais. O painel administrativo serviu de referência para campos de texto, preferências e upload.</p></>}
+
