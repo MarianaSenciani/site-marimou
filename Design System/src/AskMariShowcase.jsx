@@ -53,10 +53,127 @@ function resolveAnswer(question) {
     : 'Ainda não tenho essa informação na base do portfólio. Para uma resposta específica, fale comigo pelo WhatsApp (https://w.app/marimou) ou por e-mail: marianasenciani@gmail.com.'
 }
 
-export function AskMariShowcase() {
+function AskMariDialog({
+  theme,
+  reduced,
+  wide,
+  setWide,
+  topic,
+  setTopic,
+  input,
+  setInput,
+  messages,
+  onAsk,
+  onClose,
+  historyRef,
+  inputRef,
+  inputId,
+}) {
+  return (
+    <aside
+      className={'mari-chat mm-ds-chat ' + (wide ? 'is-wide' : '')}
+      role="region"
+      aria-label="Pergunte à Mari — prévia interativa"
+    >
+      <header>
+        <div>
+          <strong>Pergunte à Mari</strong>
+        </div>
+        <button
+          type="button"
+          aria-label={wide ? 'Diminuir chat' : 'Ampliar chat'}
+          onClick={() => setWide(!wide)}
+        >
+          {wide ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+        </button>
+        <button
+          type="button"
+          aria-label="Fechar conversa"
+          onClick={onClose}
+        >
+          <X size={19} />
+        </button>
+      </header>
+
+      <div className="chat-topics" role="group" aria-label="Assuntos">
+        {['Geral', 'Cases', 'Currículo', 'Redes'].map((label, i) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={topic === i}
+            onClick={() => setTopic(i)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="chat-questions" aria-label="Perguntas sugeridas. Deslize para ver mais.">
+        {QUESTIONS[topic].map((question, i) => (
+          <button
+            key={question}
+            type="button"
+            onClick={() => onAsk(question, ANSWERS[MAPPING[topic][i]])}
+          >
+            {question}
+          </button>
+        ))}
+      </div>
+
+      <div className="chat-history" ref={historyRef}>
+        {!messages.length && (
+          <div className="chat-welcome">
+            <span aria-hidden="true">✳</span>
+            <h3>Por onde começamos?</h3>
+            <p>Conheça meu trabalho, explore os cases ou me conte sobre seu projeto.</p>
+          </div>
+        )}
+        {messages.map((message, i) => (
+          <div className="chat-exchange" key={message.id}>
+            <p className="chat-question">{message.question}</p>
+            <StreamingText
+              answer={[message.answer]}
+              sources={[]}
+              followUps={[]}
+              autoplay={false}
+              streamOnMount={i === messages.length - 1}
+              paused={!!reduced}
+              speed={22}
+              locale="pt"
+              colorScheme={theme}
+            />
+          </div>
+        ))}
+      </div>
+
+      <form
+        onSubmit={event => {
+          event.preventDefault()
+          onAsk(input)
+        }}
+      >
+        <label className="sr-only" htmlFor={inputId}>Sua pergunta</label>
+        <input
+          id={inputId}
+          ref={inputRef}
+          maxLength={500}
+          value={input}
+          onChange={event => setInput(event.target.value)}
+          placeholder="O que você quer saber?"
+        />
+        <button type="submit" disabled={!input.trim()} aria-label="Enviar pergunta">
+          <Send size={18} />
+        </button>
+      </form>
+    </aside>
+  )
+}
+
+export function AskMariShowcase({ mode = 'preview' }) {
   const theme = useCatalogTheme()
   const reduced = useReducedMotion()
-  const [open, setOpen] = useState(true)
+  const [liveOpen, setLiveOpen] = useState(false)
+  const [statesOpen, setStatesOpen] = useState(true)
   const [wide, setWide] = useState(false)
   const [topic, setTopic] = useState(0)
   const [input, setInput] = useState('')
@@ -75,6 +192,68 @@ export function AskMariShowcase() {
     if (historyRef.current) historyRef.current.scrollTop = historyRef.current.scrollHeight
   }, [messages])
 
+  if (mode === 'preview') {
+    return (
+      <div className="mm-askmari-showcase">
+        <PortfolioPreviewSurface theme={theme} className="mm-askmari-preview-surface mm-askmari-live-surface">
+          <div className={'mm-askmari-live-stage ' + (liveOpen ? 'is-open' : '')}>
+            <div className="mm-askmari-live-hint">
+              <span>
+                {liveOpen
+                  ? 'Card aberto · selecione um assunto, envie uma pergunta ou feche no ×.'
+                  : 'Passe o mouse sobre o memoji para expandir a pílula e clique para abrir o assistente.'}
+              </span>
+              {messages.length > 0 && (
+                <button type="button" className="mm-ds-mini-btn" onClick={() => setMessages([])}>
+                  <RotateCcw size={13} />
+                  Limpar conversa
+                </button>
+              )}
+            </div>
+
+            {liveOpen && (
+              <div className="mm-askmari-live-dialog-wrap">
+                <AskMariDialog
+                  theme={theme}
+                  reduced={reduced}
+                  wide={wide}
+                  setWide={setWide}
+                  topic={topic}
+                  setTopic={setTopic}
+                  input={input}
+                  setInput={setInput}
+                  messages={messages}
+                  onAsk={ask}
+                  onClose={() => setLiveOpen(false)}
+                  historyRef={historyRef}
+                  inputRef={inputRef}
+                  inputId="ds-mari-live-question"
+                />
+              </div>
+            )}
+
+            <div className="mm-askmari-live-launcher-row">
+              <button
+                type="button"
+                className="mari-chat-launch is-visible mm-ds-launch"
+                aria-expanded={liveOpen}
+                aria-label={liveOpen ? 'Fechar Pergunte à Mari' : 'Abrir Pergunte à Mari'}
+                onClick={() => {
+                  const next = !liveOpen
+                  setLiveOpen(next)
+                  if (next) requestAnimationFrame(() => inputRef.current?.focus())
+                }}
+              >
+                <img src={memojiNeutral} alt="" width="56" height="60" />
+                <span>Pergunte à Mari</span>
+              </button>
+            </div>
+          </div>
+        </PortfolioPreviewSurface>
+      </div>
+    )
+  }
+
   return (
     <div className="mm-askmari-showcase">
       <PortfolioPreviewSurface theme={theme} className="mm-askmari-preview-surface">
@@ -92,7 +271,7 @@ export function AskMariShowcase() {
                   aria-expanded={false}
                   aria-label="Pergunte à Mari (estado fechado)"
                   onClick={() => {
-                    setOpen(true)
+                    setStatesOpen(true)
                     requestAnimationFrame(() => inputRef.current?.focus())
                   }}
                 >
@@ -114,7 +293,7 @@ export function AskMariShowcase() {
                   aria-expanded={false}
                   aria-label="Pergunte à Mari (estado hover)"
                   onClick={() => {
-                    setOpen(true)
+                    setStatesOpen(true)
                     requestAnimationFrame(() => inputRef.current?.focus())
                   }}
                 >
@@ -138,8 +317,8 @@ export function AskMariShowcase() {
                     Limpar conversa
                   </button>
                 )}
-                {!open && (
-                  <button type="button" className="mm-ds-mini-btn is-accent" onClick={() => setOpen(true)}>
+                {!statesOpen && (
+                  <button type="button" className="mm-ds-mini-btn is-accent" onClick={() => setStatesOpen(true)}>
                     Reabrir card
                   </button>
                 )}
@@ -147,103 +326,23 @@ export function AskMariShowcase() {
             </figcaption>
 
             <div className="mm-askmari-open-canvas">
-              {open ? (
-                <aside
-                  className={'mari-chat mm-ds-chat ' + (wide ? 'is-wide' : '')}
-                  role="region"
-                  aria-label="Pergunte à Mari — prévia interativa"
-                >
-                  <header>
-                    <div>
-                      <strong>Pergunte à Mari</strong>
-                    </div>
-                    <button
-                      type="button"
-                      aria-label={wide ? 'Diminuir chat' : 'Ampliar chat'}
-                      onClick={() => setWide(!wide)}
-                    >
-                      {wide ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Fechar conversa"
-                      onClick={() => setOpen(false)}
-                    >
-                      <X size={19} />
-                    </button>
-                  </header>
-
-                  <div className="chat-topics" role="group" aria-label="Assuntos">
-                    {['Geral', 'Cases', 'Currículo', 'Redes'].map((label, i) => (
-                      <button
-                        key={label}
-                        type="button"
-                        aria-pressed={topic === i}
-                        onClick={() => setTopic(i)}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="chat-questions" aria-label="Perguntas sugeridas. Deslize para ver mais.">
-                    {QUESTIONS[topic].map((question, i) => (
-                      <button
-                        key={question}
-                        type="button"
-                        onClick={() => ask(question, ANSWERS[MAPPING[topic][i]])}
-                      >
-                        {question}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="chat-history" ref={historyRef}>
-                    {!messages.length && (
-                      <div className="chat-welcome">
-                        <span aria-hidden="true">✳</span>
-                        <h3>Por onde começamos?</h3>
-                        <p>Conheça meu trabalho, explore os cases ou me conte sobre seu projeto.</p>
-                      </div>
-                    )}
-                    {messages.map((message, i) => (
-                      <div className="chat-exchange" key={message.id}>
-                        <p className="chat-question">{message.question}</p>
-                        <StreamingText
-                          answer={[message.answer]}
-                          sources={[]}
-                          followUps={[]}
-                          autoplay={false}
-                          streamOnMount={i === messages.length - 1}
-                          paused={!!reduced}
-                          speed={22}
-                          locale="pt"
-                          colorScheme={theme}
-                        />
-                      </div>
-                    ))}
-                  </div>
-
-                  <form
-                    onSubmit={event => {
-                      event.preventDefault()
-                      ask(input)
-                    }}
-                  >
-                    <label className="sr-only" htmlFor="ds-mari-question">Sua pergunta</label>
-                    <input
-                      id="ds-mari-question"
-                      ref={inputRef}
-                      maxLength={500}
-                      value={input}
-                      onChange={event => setInput(event.target.value)}
-                      placeholder="O que você quer saber?"
-                    />
-                    <button type="submit" disabled={!input.trim()} aria-label="Enviar pergunta">
-                      <Send size={18} />
-                    </button>
-                  </form>
-                </aside>
+              {statesOpen ? (
+                <AskMariDialog
+                  theme={theme}
+                  reduced={reduced}
+                  wide={wide}
+                  setWide={setWide}
+                  topic={topic}
+                  setTopic={setTopic}
+                  input={input}
+                  setInput={setInput}
+                  messages={messages}
+                  onAsk={ask}
+                  onClose={() => setStatesOpen(false)}
+                  historyRef={historyRef}
+                  inputRef={inputRef}
+                  inputId="ds-mari-states-question"
+                />
               ) : (
                 <div className="mm-askmari-collapsed-state">
                   <button
@@ -251,7 +350,7 @@ export function AskMariShowcase() {
                     className="mari-chat-launch is-visible mm-ds-launch"
                     aria-expanded={false}
                     aria-label="Abrir Pergunte à Mari"
-                    onClick={() => setOpen(true)}
+                    onClick={() => setStatesOpen(true)}
                   >
                     <img src={memojiNeutral} alt="" width="56" height="60" />
                     <span>Pergunte à Mari</span>

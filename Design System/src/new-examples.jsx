@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import * as M from './components'
 import * as P from './portfolio-patterns'
 import * as O from './overlays'
-import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Search, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ChevronRight, FileText, Search, Upload, X } from 'lucide-react'
 import { projects, portfolio } from './portfolio-data'
 import demoVideo from './assets/pj-mobile.mp4'
 import { useReducedMotion } from 'framer-motion'
@@ -45,11 +45,6 @@ export function AnimatedMetric() {
   const [replay,setReplay]=useState(0)
   return <div className="demo-stack"><div className="mm-metrics"><P.Metric value={260} prefix="+" suffix=" mil" label="Sessões nas três URLs · jun–dez/2025" replay={replay}/><P.Metric value={96} suffix="%" label="Acesso mobile nas sessões analisadas" replay={replay}/></div><div><M.Button variant="secondary" onClick={()=>setReplay(replay+1)}>Repetir contagem</M.Button></div></div>
 }
-export function ChapterNav() {
-  const ref=useRef(null),[index,setIndex]=useState(0)
-  const chapters=['Contexto','Pesquisa','Resultados']
-  return <div><nav className="mm-row" aria-label="Índice de capítulos">{chapters.map((c,i)=><M.FilterPill selected={i===index} key={c} onClick={()=>ref.current.scrollTo({top:ref.current.children[i].offsetTop-ref.current.children[0].offsetTop})}>{c}</M.FilterPill>)}</nav><div ref={ref} className="mm-reader" onScroll={e=>setIndex(Math.round(e.currentTarget.scrollTop/e.currentTarget.clientHeight))}>{chapters.map((c,i)=><article key={c}><small>Capítulo {i+1}</small><h3>{c}</h3><p>{['Entender as dúvidas sobre serviços financeiros.','Ouvir os gerentes e clientes de cada região.','Observar as sessões nos canais lançados.'][i]}</p></article>)}</div></div>
-}
 export function PrototypeGallery() {
   const [p,setP]=useState(0),[i,setI]=useState(0)
   const project=projects[p],labels=[['Desktop PJ','Celular PJ'],['Equipe','Encontro institucional','Recepção'],['Home','Produto','Checkout']][p]
@@ -59,10 +54,10 @@ export function ScreenPair() {
   return <div className="photo-pair">{['Home','Detalhe do produto'].map((label,i)=><div key={label}><M.PhoneFrame label={label} src={projects[2].media[i]}/><p>{label} · LIVO</p></div>)}</div>
 }
 export function CaseClosing() {
-  return <div className="demo-stack"><P.SectionHeading eyebrow="Reflexão" title="O que levo deste projeto" subtitle="A escuta orientou tanto a escolha dos canais quanto a ordem do conteúdo."/><div><a className="mm-button primary" href={portfolio+'/projetos'}>Explorar projetos <ArrowRight size={16}/></a></div></div>
+  return <div className="demo-stack"><P.SectionHeading eyebrow="Reflexão" title="O que levo deste projeto" subtitle="A escuta orientou tanto a escolha dos canais quanto a ordem do conteúdo."/><div><M.Button variant="primary" href={portfolio+'/projetos'} target="_blank" rel="noreferrer">Explorar projetos <ArrowRight size={16}/></M.Button></div></div>
 }
 export function ContactCTA() {
-  return <div className="demo-stack"><P.SectionHeading eyebrow="Contato" title="Tem um projeto para tirar do papel?" subtitle="Podemos começar por uma conversa sobre o que já existe e qual é o próximo passo."/><div><a className="mm-button primary" href="https://w.app/marimou">Conte-me sobre seu projeto <ArrowUpRight size={16}/></a></div></div>
+  return <div className="demo-stack"><P.SectionHeading eyebrow="Contato" title="Tem um projeto para tirar do papel?" subtitle="Podemos começar por uma conversa sobre o que já existe e qual é o próximo passo."/><div><M.Button variant="primary" href="https://w.app/marimou" target="_blank" rel="noreferrer">Conte-me sobre seu projeto <ArrowUpRight size={16}/></M.Button></div></div>
 }
 export function MediaDialog() {
   return <O.Overlay trigger="Ampliar fotografia" title="Recepção · LWSA"><img className="mm-media-large" src={projects[1].media[2]} alt="Aplicação da identidade da LWSA na recepção"/></O.Overlay>
@@ -75,29 +70,82 @@ export function MultiSelect() {
   return <fieldset className="demo-stack"><legend>Disciplinas</legend>{['Pesquisa','Produto','Direção visual'].map(v=><M.Checkbox key={v} label={v} checked={values.includes(v)} onCheckedChange={checked=>setValues(checked?[...values,v]:values.filter(n=>n!==v))}/>)}<small aria-live="polite">{values.join(' · ')||'Nenhuma disciplina selecionada'}</small></fieldset>
 }
 export function FileUpload() {
-  const [file,setFile]=useState(null),[url,setUrl]=useState('')
-  useEffect(()=>{if(!file?.type.startsWith('image/')){setUrl('');return}const next=URL.createObjectURL(file);setUrl(next);return()=>URL.revokeObjectURL(next)},[file])
-  return <div className="demo-stack"><M.Input type="file" accept="image/*" label="Capa do projeto" hint="Prévia local da imagem selecionada." error={file&&!file.type.startsWith('image/')?'Escolha uma imagem.':undefined} onChange={e=>setFile(e.target.files[0])}/>{url&&<img className="mm-media-large" alt="Prévia da capa escolhida" src={url}/>}</div>
+  const inputRef=useRef(null)
+  const [file,setFile]=useState(null),[url,setUrl]=useState(''),[dragging,setDragging]=useState(false)
+  useEffect(()=>{if(!file?.type?.startsWith('image/')){setUrl('');return}const next=URL.createObjectURL(file);setUrl(next);return()=>URL.revokeObjectURL(next)},[file])
+  const pick=next=>{if(next)setFile(next)}
+  const sizeLabel=file?(file.size<1024?file.size+' B':file.size<1048576?(file.size/1024).toFixed(1)+' KB':(file.size/1048576).toFixed(1)+' MB'):''
+  return <div className="mm-upload">
+    <span className="mm-upload-label">Upload de arquivo</span>
+    <div
+      className={'mm-upload-zone '+(dragging?'is-dragging':'')}
+      role="button"
+      tabIndex={0}
+      aria-label="Selecionar ou arrastar arquivo para envio"
+      onClick={()=>inputRef.current?.click()}
+      onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inputRef.current?.click()}}}
+      onDragOver={e=>{e.preventDefault();setDragging(true)}}
+      onDragLeave={()=>setDragging(false)}
+      onDrop={e=>{e.preventDefault();setDragging(false);pick(e.dataTransfer.files?.[0])}}
+    >
+      <input ref={inputRef} type="file" className="mm-upload-input" onChange={e=>pick(e.target.files?.[0])}/>
+      <span className="mm-upload-icon" aria-hidden="true"><Upload size={18}/></span>
+      <strong>Arraste um arquivo ou clique para selecionar</strong>
+      <small>PNG, JPG, SVG, PDF ou DOC · prévia local instantânea</small>
+    </div>
+    {file && <div className="mm-upload-file" role="status">
+      {url ? <img src={url} alt={'Prévia de '+file.name} className="mm-upload-thumb"/> : <span className="mm-upload-doc" aria-hidden="true"><FileText size={18}/></span>}
+      <div className="mm-upload-meta"><b>{file.name}</b><small>{sizeLabel}</small></div>
+      <M.IconButton label="Remover arquivo" onClick={()=>{setFile(null);if(inputRef.current)inputRef.current.value=''}}><X size={15}/></M.IconButton>
+    </div>}
+  </div>
 }
 export function SearchField() {
   const [term,setTerm]=useState('')
-  const matches=projects.filter(p=>p.client.toLowerCase().includes(term.toLowerCase()))
-  return <div><div className="mm-row"><Search size={18}/><M.Input type="search" label="Buscar projeto" placeholder="Nome do cliente" value={term} onChange={e=>setTerm(e.target.value)}/><M.IconButton label="Limpar busca" onClick={()=>setTerm('')}><X size={16}/></M.IconButton></div><p className="mm-panel" role="status">{matches.map(p=>p.client).join(' · ')||'Nenhum projeto encontrado.'}</p></div>
+  const inputRef=useRef(null)
+  return <div className="mm-search-field">
+    <label htmlFor="ds-search-project">Buscar projeto</label>
+    <div className="mm-search-box">
+      <Search size={16} className="mm-search-icon" aria-hidden="true"/>
+      <input id="ds-search-project" ref={inputRef} type="search" placeholder="Nome do cliente ou disciplina" value={term} onChange={e=>setTerm(e.target.value)}/>
+      {term && <button type="button" className="mm-search-clear" aria-label="Limpar busca" onClick={()=>{setTerm('');inputRef.current?.focus()}}><X size={14}/></button>}
+    </div>
+  </div>
 }
 export function Breadcrumbs() {
-  return <nav className="mm-row" aria-label="Trilha de navegação"><a href="#/">Início</a> / <a href="#/navegacao">Navegação</a> / <span aria-current="page">Trilha de navegação</span></nav>
+  const fullPath=['Início','Projetos','Sicredi','Pesquisa']
+  const [depth,setDepth]=useState(fullPath.length-1)
+  const visible=fullPath.slice(0,depth+1)
+  return <div className="mm-breadcrumbs-demo">
+    <nav className="mm-breadcrumbs" aria-label="Trilha de navegação">
+      <ol>
+        {visible.map((label,i)=>{
+          const isCurrent=i===visible.length-1
+          return <li key={label}>
+            {i>0 && <ChevronRight size={14} className="mm-crumb-sep" aria-hidden="true"/>}
+            {isCurrent
+              ? <span className="mm-crumb-current" aria-current="page">{label}</span>
+              : <button type="button" className="mm-crumb-link" onClick={()=>setDepth(i)}>{label}</button>}
+          </li>
+        })}
+      </ol>
+    </nav>
+    {depth < fullPath.length-1 && (
+      <div className="mm-breadcrumbs-next">
+        <small>Navegar para:</small>
+        <button type="button" className="mm-crumb-forward" onClick={()=>setDepth(depth+1)}>
+          {fullPath[depth+1]}
+          <ChevronRight size={13}/>
+        </button>
+      </div>
+    )}
+  </div>
 }
 export function Accordion() {
   return <details className="mm-disclosure"><summary>Como a pesquisa orientou o projeto?</summary><p>As entrevistas ajudaram o time a escolher os canais, organizar a sequência das informações e definir a linguagem de cada página.</p></details>
 }
 export function Modal() {
-  return <O.Overlay trigger="Ver ficha técnica" title="Ficha técnica · Sicredi"><M.SpecBar items={[['Plataforma','Web'],['Ano','2025'],['Atuação','Pesquisa e design']]}/></O.Overlay>
-}
-export function Sheet() {
-  return <O.Overlay trigger="Abrir índice lateral" title="Índice de componentes" sheet><nav className="demo-stack">{[['Card de projeto','CaseCard'],['Polaroid','Polaroid'],['Métricas','AnimatedMetric']].map(([name,id])=><a key={id} href={'#/'+id}>{name}</a>)}</nav></O.Overlay>
-}
-export function Popover() {
-  return <O.Popover label="Explorar o case"><a href="#/CaseOpening">Abertura do case</a><a href="#/PrototypeGallery">Galeria de protótipos</a></O.Popover>
+  return <O.Overlay trigger="Ver ficha técnica" title="Ficha técnica · Sicredi"><M.SpecBar items={[['Meu papel','Product Designer'],['Período','2025 · março a maio'],['Plataforma','Web / Mobile'],['Escopo','Research, síntese, jornada e UI']]}/></O.Overlay>
 }
 export function Tooltip() {
   return <div className="mm-row">Período de análise <O.Tooltip label="Sobre o período">Junho a dezembro de 2025.</O.Tooltip></div>
@@ -114,7 +162,20 @@ export function EmptyState() {
 }
 export function BackToTop() {
   const ref=useRef(null)
-  return <div className="demo-stack"><div className="mm-reader" ref={ref} tabIndex={0} aria-label="Leitura de exemplo">{['Abertura','Pesquisa','Decisão'].map(x=><article key={x}><h3>{x}</h3><p>Role para percorrer os capítulos.</p></article>)}</div><div><M.Button onClick={()=>ref.current.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}><ArrowUp size={16}/>Voltar ao topo</M.Button></div></div>
+  return <div className="mm-backtop-demo">
+    <div className="mm-reader" ref={ref} tabIndex={0} aria-label="Leitura de exemplo">
+      {['Abertura','Pesquisa','Decisão'].map(x=><article key={x}><h3>{x}</h3><p>Role para percorrer os capítulos e clique no botão circular para retornar ao topo.</p></article>)}
+    </div>
+    <button
+      type="button"
+      className="mm-back-top-btn"
+      aria-label="Voltar ao topo"
+      title="Voltar ao topo"
+      onClick={()=>ref.current?.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+    >
+      <ArrowUp size={18}/>
+    </button>
+  </div>
 }
 
 

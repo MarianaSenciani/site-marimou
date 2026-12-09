@@ -20,8 +20,8 @@ export function Wordmark() {
 export function Button({ variant='primary', size='md', loading, disabled, children, href, className='', ...props }) {
   const tone={primary:'default',secondary:'outline',ghost:'ghost'}[variant] || variant
   const classes='mm-button '+variant+' '+size+' '+className
-  if(href && !disabled && !loading) return <UiButton asChild className={classes} variant={tone}><a href={href} {...props}>{children}</a></UiButton>
-  return <UiButton type="button" className={classes} variant={tone} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>{loading && <span className="mm-spinner" />}{children}</UiButton>
+  if(href && !disabled && !loading) return <UiButton asChild className={classes} variant={tone} size={size==='md'?'default':size}><a href={href} {...props}>{children}</a></UiButton>
+  return <UiButton type="button" className={classes} variant={tone} size={size==='md'?'default':size} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>{loading && <span className="mm-spinner" />}{children}</UiButton>
 }
 
 export function IconButton({ label, children, className='', ...props }) {
@@ -67,15 +67,18 @@ export function FilterPill({ selected, children, ...props }) {
 }
 export function Tabs({ items, label='Capítulos' }) {
   if (!items.length) return null
-  return <UiTabs defaultValue={items[0][0]} className="mm-tabs">
-    <TabsList aria-label={label} className="mm-row">{items.map(([title])=><TabsTrigger key={title} value={title} className="mm-filter">{title}</TabsTrigger>)}</TabsList>
-    {items.map(([title,content])=><TabsContent key={title} value={title} className="mm-panel">{content}</TabsContent>)}
+  const normalized = items.map(item => typeof item === 'string' ? [item, null] : item)
+  return <UiTabs defaultValue={normalized[0][0]} className="mm-tabs">
+    <TabsList aria-label={label} className="mm-row">{normalized.map(([title])=><TabsTrigger key={title} value={title} className="mm-filter">{title}</TabsTrigger>)}</TabsList>
+    {normalized.filter(([,content])=>Boolean(content)).map(([title,content])=><TabsContent key={title} value={title} className="mm-panel">{content}</TabsContent>)}
   </UiTabs>
 }
 
 export function Stepper({ steps }) {
   const [active, setActive] = useState(0)
-  return <div><div className="mm-row" aria-label="Etapas">{steps.map(([name], i) => <button type="button" key={name} className="mm-filter numbered" aria-label={name} aria-pressed={active === i} onClick={() => setActive(i)}>{i+1}</button>)}</div><div className="mm-panel" aria-live="polite"><b>{steps[active][0]}</b><p>{steps[active][1]}</p></div></div>
+  const normalized = steps.map(step => typeof step === 'string' ? [step, null] : step)
+  const current = normalized[active]
+  return <div><div className="mm-row" aria-label="Etapas">{normalized.map(([name], i) => <button type="button" key={name} className="mm-filter numbered" aria-label={name} aria-pressed={active === i} onClick={() => setActive(i)}>{i+1}</button>)}</div>{current?.[1] && <div className="mm-panel" aria-live="polite"><b>{current[0]}</b><p>{current[1]}</p></div>}</div>
 }
 export function Badge({ children, variant='soft', size='md' }) {
   return <UiBadge data-size={size} variant={variant==='solid'?'default':variant==='outline'?'outline':'secondary'} className={'mm-tag '+variant}>{children}</UiBadge>
@@ -93,10 +96,7 @@ export function Avatar({ src, name }) {
 }
 
 export function SpecBar({ items }) {
-  return <dl className="mm-spec">{items.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
-}
-export function StepStack({ items, active }) {
-  return <ol className="mm-stack">{items.map((item, i) => <li key={item}><span className={i === active ? 'current' : ''}>{item}</span>{i < items.length-1 && <ArrowDown size={14}/>}</li>)}</ol>
+  return <dl className="mm-case-facts">{items.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
 }
 export { PortfolioHeader as SiteHeader, PortfolioFooter as SiteFooter } from './portfolio-patterns'
 export function AskMari({ questions }) {

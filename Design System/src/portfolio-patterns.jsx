@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Download, Menu, Moon, Pause, Play, Search, Sun, Workflow, RefreshCw, X } from 'lucide-react'
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from './components/ui/card'
-import { Badge, BrowserFrame, PhoneFrame, Wordmark } from './components'
+import { Badge, BrowserFrame, Button, PhoneFrame, Wordmark } from './components'
 import { portfolio } from './portfolio-data'
 
 export function Polaroid({src, caption, alt = ''}) {
@@ -34,14 +34,32 @@ export function SectionHeading({eyebrow,title,subtitle}) {
 }
 export function AmbientGrid({interactive=false,children}) {
   const [enabled,setEnabled]=useState(true)
+  const glowRef=useRef(null)
+  const highlightRef=useRef(null)
   function follow(event) {
     if(!interactive || !enabled || event.pointerType!=='mouse' || !matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches) return
-    const el=event.currentTarget, rect=el.getBoundingClientRect()
-    el.style.setProperty('--x',event.clientX-rect.left+'px')
-    el.style.setProperty('--y',event.clientY-rect.top+'px')
-    el.dataset.lit='true'
+    const rect=event.currentTarget.getBoundingClientRect()
+    const x=event.clientX-rect.left
+    const y=event.clientY-rect.top
+    if(glowRef.current) {
+      glowRef.current.style.transform=`translate3d(${x-180}px, ${y-180}px, 0)`
+      glowRef.current.style.opacity='1'
+    }
+    if(highlightRef.current) {
+      highlightRef.current.style.setProperty('--cursor-x', `${x}px`)
+      highlightRef.current.style.setProperty('--cursor-y', `${y}px`)
+      highlightRef.current.style.opacity='1'
+    }
   }
-  return <div className="mm-grid-stage" onPointerMove={follow} onPointerLeave={e=>delete e.currentTarget.dataset.lit} data-enabled={enabled}><div>{children}{interactive && <button className="mm-button secondary" aria-pressed={enabled} onClick={()=>setEnabled(!enabled)}>{enabled?'Pausar efeito':'Ativar efeito'}</button>}</div></div>
+  function leave() {
+    if(glowRef.current) glowRef.current.style.opacity='0'
+    if(highlightRef.current) highlightRef.current.style.opacity='0'
+  }
+  useEffect(()=>{if(!enabled)leave()},[enabled])
+  return <div className="mm-grid-stage mm-site-grid-stage" onPointerMove={follow} onPointerLeave={leave} data-enabled={enabled}>
+    {interactive && <><div ref={glowRef} className="mm-site-grid-glow" aria-hidden="true"/><div ref={highlightRef} className="mm-site-grid-highlight" aria-hidden="true"/></>}
+    <div className="mm-grid-stage-inner">{children}{interactive && <Button variant="secondary" size="sm" aria-pressed={enabled} onClick={()=>setEnabled(!enabled)}>{enabled?'Pausar efeito':'Ativar efeito'}</Button>}</div>
+  </div>
 }
 export function Metric({value,suffix='',prefix='',label,replay=0}) {
   const ref=useRef(null),[number,setNumber]=useState(value)

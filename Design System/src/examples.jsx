@@ -2,6 +2,7 @@ import { PublicExample } from './PublicExamples'
 import { CaseCardShowcase } from './CaseCardShowcase'
 import { SiteHeaderShowcase, SiteHeaderMobileShowcase } from './SiteHeaderShowcase'
 import { AskMariShowcase } from './AskMariShowcase'
+import { BadgeShowcase } from './BadgeShowcase'
 import React, { useState } from 'react'
 import * as M from './components'
 import { ArrowRight, Heart } from 'lucide-react'
@@ -64,20 +65,19 @@ export function Switch() {
 
 export function FilterPill() {
   const [filter,setFilter] = useState('Todos')
-  const projects = [['Sicredi','Pesquisa'],['LIVO','Produto'],['LWSA','Marca']]
-  return <div><div className="mm-row">{['Todos','Pesquisa','Produto','Marca'].map(name => <M.FilterPill key={name} selected={filter===name} onClick={() => setFilter(name)}>{name}</M.FilterPill>)}</div><p className="mm-panel" aria-live="polite">{projects.filter(p => filter==='Todos' || p[1]===filter).map(p => p[0]).join(' · ')}</p></div>
+  return <div className="mm-row">{['Todos','Pesquisa','Produto','Marca'].map(name => <M.FilterPill key={name} selected={filter===name} onClick={() => setFilter(name)}>{name}</M.FilterPill>)}</div>
 }
 
 export function Tabs() {
-  return <M.Tabs items={[['Contexto','Aproximar informações de públicos com diferentes hábitos digitais.'],['Pesquisa','Ouvir gerentes, clientes e empreendedores.'],['Arquitetura','Organizar o conteúdo a partir das dúvidas encontradas.']]}/>
+  return <M.Tabs items={['Contexto','Pesquisa','Arquitetura']}/>
 }
 
 export function Stepper() {
-  return <M.Stepper steps={[['Descoberta','Entender o contexto e ouvir as pessoas.'],['Desenho','Explorar caminhos e construir protótipos.'],['Validação','Testar decisões e ajustar o fluxo.']]}/>
+  return <M.Stepper steps={['Descoberta','Desenho','Validação']}/>
 }
 
-export function Badge() {
-  return <div className="demo-stack">{['sm','md','lg'].map(size=><div className="mm-row" key={size}><code>{size}</code><M.Badge size={size} variant="solid">Pesquisa</M.Badge><M.Badge size={size} variant="outline">Experiência web</M.Badge><M.Badge size={size}>Produto</M.Badge></div>)}</div>
+export function Badge({ filter='all' }) {
+  return <BadgeShowcase filter={filter} />
 }
 
 export function Card() {
@@ -93,11 +93,7 @@ export function Avatar() {
 }
 
 export function SpecBar() {
-  return <M.SpecBar items={[['Papel','Pesquisa e design'],['Plataforma','Web'],['Período','Março a maio de 2025']]}/>
-}
-
-export function StepStack() {
-  return <M.StepStack items={['Entender a necessidade','Comparar os caminhos','Escolher o canal']} active={1}/>
+  return <PublicExample kind="specbar" />
 }
 
 export function SiteHeader() {
@@ -112,8 +108,8 @@ export function SiteFooter() {
   return <M.SiteFooter/>
 }
 
-export function AskMari() {
-  return <AskMariShowcase />
+export function AskMari({ mode='preview' }) {
+  return <AskMariShowcase mode={mode} />
 }
 
 export function Recommendation() {

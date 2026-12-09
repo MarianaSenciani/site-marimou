@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowLeft, ArrowUpRight, Code2, Eye, Moon, Search, Sun } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Code2, Eye, Layers, Moon, Search, Sun } from 'lucide-react'
 import { Button, IconButton, Select, Wordmark } from './components'
+import { BADGE_FILTER_OPTIONS } from './BadgeShowcase'
 import { components, foundations, groupName, groups, normalize } from './catalog'
 import { Guide, GroupHeading } from './Guide'
 import { CopyButton } from './Foundations'
@@ -52,28 +53,43 @@ const notes = {
   FilterPill:'O preenchimento em lima indica a seleção. Use filtros quando os resultados compartilham a mesma estrutura.',
   Tabs:'O seletor de capítulos segue o padrão aprovado para o case Sicredi. Use as setas, Home e End para navegar pelo teclado.',
   Stepper:'Reserve os círculos numerados para etapas ordenadas. Nomeie cada passo para tecnologias assistivas.',
-  Badge:'Identifique o conteúdo com uma categoria breve. Para filtrar a coleção, use o filtro em pílula.',
+  Badge:'Variações inspiradas no Nutbook adaptadas à paleta Mari Mou (pill color, pill outline, badge color, badge modern, dot, ícones, bandeira, avatar e removível). Use o filtro Estilo no cabeçalho da prévia para navegar.',
   Card:'Concentre cada card em uma ideia. O rótulo contextualiza o título e o parágrafo registra a decisão.',
   CaseCard:'Compare a versão completa (Sicredi, com foto de capa, mockups inclinados, vídeo mobile e animação sequencial) com o empty stage em wireframe. Use as diretrizes para preencher novos projetos mantendo a mesma grade e hierarquia.',
   Avatar:'Use a fotografia com nome acessível. Na ausência de imagem, mostre as iniciais.',
-  SpecBar:'Abra o case com dados objetivos. Em telas estreitas, os pares de rótulo e valor podem quebrar de linha.',
-  StepStack:'Destaque o passo que está sendo explicado. Mantenha a sequência legível de cima para baixo.',
-  SiteHeader:'Implementação fiel ao cabeçalho do portfólio (HeaderMenu.tsx): assinatura marimou ✳, links principais, CTA de currículo em pílula lima, seletor de idioma com bandeiras SVG, alternador de tema e controle de animações. Alterne entre Topo e Rolado para ver os dois estados.',
-  SiteHeaderMobile:'Comparativo lado a lado entre o menu mobile atual do site (observado) e uma proposta nova que preserva o modal flutuante, corrige o logotipo marimou ✳, equilibra os tamanhos dos links e compacta o controle de animações em uma única linha.',
+  SpecBar:'Reprodução exata da ficha técnica dos cases (CaseLayout.tsx · .case-opening-facts): papel, período, plataforma e escopo sobre superfície translúcida arredondada.',
+  SiteHeader:'Implementação fiel ao cabeçalho do portfólio (HeaderMenu.tsx): assinatura marimou ✳, links principais, CTA de currículo em pílula lima, seletor de idioma com bandeiras SVG, alternador de tema e controle de animações. Na largura Mobile, alterna para o cabeçalho mobile aprovado.',
+  SiteHeaderMobile:'Cabeçalho e modal flutuante mobile oficiais do Design System Mari Mou, com wordmark marimou ✳, links em 18 px com alvo de 44 px, CTA de currículo em largura total, utilitários compactos e controle de animações em linha única.',
   SiteFooter:'O bloco lima encerra a leitura e destaca o próximo contato.',
-  AskMari:'Implementação fiel ao MariChat do portfólio: gatilho circular com memoji em repouso (closed), pílula expandida no hover (“Pergunte à Mari”) e card aberto interativo com abas de assuntos, perguntas sugeridas e respostas com StreamingText. Restrito ao website.',
+  AskMari:'Na aba Prévia, experimente o componente funcional completo (repouso -> hover expandido -> clique para abrir o diálogo com StreamingText). Consulte a aba Estados para ver os três estados documentados lado a lado. Restrito ao website.',
   Recommendation:'Atribua cada fala à pessoa e mantenha os controles de troca ao alcance do teclado.',
   BrowserFrame:'Use sempre a moldura escura no desktop, inclusive no tema claro.',
   PhoneFrame:'Use capturas verticais. A moldura mantém a proporção e a barra de status do dispositivo.',
+  FileUpload:'Permite arrastar e soltar ou selecionar arquivos locais com prévia imediata e opção de remoção.',
+  SearchField:'Campo único com lupa integrada à esquerda e botão de limpeza interno quando houver texto digitado.',
+  Breadcrumbs:'A página atual recebe o verde da marca (--mm-accent-text) e os níveis anteriores permanecem clicáveis para navegação.',
+  BackToTop:'Botão circular flutuante fiel ao atalho presente na Home em produção.',
+  Polaroid:'Documenta os dois formatos usados no portfólio: o Polaroid detalhado da Hero do Sobre Mim (mais alto, com título, período e resumo) e o Polaroid compacto da trajetória.',
+  PointerGlow:'Reproduz o efeito de dupla camada do site: brilho suave de 360 px somado à máscara radial que ilumina as linhas da malha quadriculada ao redor do cursor.',
 }
 function Detail({ item, onNotice }) {
   const [id,title,,description] = item
-  const [code,setCode] = useState(false)
+  const [view,setView] = useState('preview')
   const [compact,setCompact] = useState(false)
+  const [badgeFilter,setBadgeFilter] = useState('all')
   const Demo = extra[id] || examples[id]
+  const isCode = view === 'code'
+  const hasStatesTab = id === 'AskMari'
   return <><header className="entry-heading"><small>{id}</small><h2>{title}</h2><p>{description}</p></header>
-    <section className="specimen"><header><div className="segmented"><Button variant="ghost" size="sm" aria-pressed={!code} onClick={()=>setCode(false)}><Eye size={15}/>Prévia</Button><Button variant="ghost" size="sm" aria-pressed={code} onClick={()=>setCode(true)}><Code2 size={15}/>Código</Button></div>{code ? <CopyButton text={exampleCode(id)} label="Copiar exemplo JSX" onNotice={onNotice}/> : <Select className="size-select specimen-size" label="Largura" aria-label="Largura da prévia" value={compact?'compact':'auto'} onValueChange={value=>setCompact(value==='compact')} options={[{value:'auto',label:'Flexível'},{value:'compact',label:'Mobile'}]}/>}</header>
-    {code ? <pre tabIndex={0}><code>{exampleCode(id)}</code></pre> : <div className="demo-ground"><div className={'demo '+(compact?'compact':'')}><Demo/></div></div>}</section>
+    <section className="specimen"><header><div className="segmented">
+      <Button variant="ghost" size="sm" aria-pressed={view==='preview'} onClick={()=>setView('preview')}><Eye size={15}/>Prévia</Button>
+      {hasStatesTab && <Button variant="ghost" size="sm" aria-pressed={view==='states'} onClick={()=>setView('states')}><Layers size={15}/>Estados</Button>}
+      <Button variant="ghost" size="sm" aria-pressed={isCode} onClick={()=>setView('code')}><Code2 size={15}/>Código</Button>
+    </div>{isCode ? <CopyButton text={exampleCode(id)} label="Copiar exemplo JSX" onNotice={onNotice}/> : <div className="specimen-tools">
+      {id==='Badge' && <Select className="size-select specimen-size specimen-filter" label="Estilo" aria-label="Filtrar variações de badge" value={badgeFilter} onValueChange={setBadgeFilter} options={BADGE_FILTER_OPTIONS}/>}
+      <Select className="size-select specimen-size" label="Largura" aria-label="Largura da prévia" value={compact?'compact':'auto'} onValueChange={value=>setCompact(value==='compact')} options={[{value:'auto',label:'Flexível'},{value:'compact',label:'Mobile'}]}/>
+    </div>}</header>
+    {isCode ? <pre tabIndex={0}><code>{exampleCode(id)}</code></pre> : <div className="demo-ground"><div className={'demo '+(compact?'compact':'')}><Demo filter={id==='Badge'?badgeFilter:undefined} mode={hasStatesTab?view:undefined}/></div></div>}</section>
     <h3 className="guide-usage">Como usar</h3><p className="explain">{notes[id] || description}</p>{item[4] && <p className="source-note">Origem · {item[4]}</p>}<details className="mm-disclosure mm-spec-tokens"><summary>Tokens de referência</summary><div className="token-table">{componentTokens(id).map(name=><div className="token-row" key={name}><code>--mm-{name}</code><span>{getComputedStyle(document.documentElement).getPropertyValue('--mm-'+name).trim()}</span><CopyButton text={'var(--mm-'+name+')'} label={'Copiar '+name} onNotice={onNotice}/></div>)}</div><a href="#/fundamentos/escalas">Consultar todas as escalas</a></details></>
 }
 function App() {
