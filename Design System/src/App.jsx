@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowUpRight, Code2, Eye, Layers, Moon, Search, Sun } from '
 import { Button, IconButton, Select, Wordmark } from './components'
 import { BADGE_FILTER_OPTIONS } from './BadgeShowcase'
 import { components, foundations, groupName, groups, normalize } from './catalog'
-import { Guide, GroupHeading } from './Guide'
+import { Guide, GroupHeading, scrollToCategory } from './Guide'
 import { CopyButton } from './Foundations'
 import { componentTokens } from './component-tokens'
 import { PublicExampleStyles } from './PublicExamples'
@@ -98,6 +98,8 @@ function App() {
   const [query,setQuery] = useState('')
   const [notice,setNotice] = useState('')
   const [nutbookAvailable,setNutbookAvailable] = useState(null)
+  const [scrollGroup,setScrollGroup] = useState('')
+  const [scrollTick,setScrollTick] = useState(0)
   const noticeTimer = useRef(null)
   const main = useRef(null)
   const categories = useRef(null)
@@ -105,6 +107,8 @@ function App() {
   const item=lookup(id)
   const current=item?.[2] || id
   const group=groups.find(g=>g[0]===current)
+  const inGuide = Boolean(group && id !== 'inicio' && id !== 'nutbook')
+  const highlightedGroup = inGuide ? (scrollGroup || current) : current
   useEffect(()=>{
     if(import.meta.env.MODE==='vercel')return
     const controller=new AbortController()
@@ -123,25 +127,53 @@ function App() {
     if(item.left<start || item.right>start+nav.clientWidth) {
       nav.scrollLeft+=item.left-start-(nav.clientWidth-item.width)/2
     }
-  },[current])
+  },[highlightedGroup])
   useEffect(()=>{
-    function changed() {const next=readRoute();if(next[0]!==id || lookup(next[0]) || (next[1] && !document.getElementById('guide-'+next[1])))setQuery('');setRoute(next);if(!next[1] && !lookup(next[0])){window.scrollTo(0,0);main.current?.focus({preventScroll:true})}}
+    function changed() {
+      const next=readRoute()
+      setQuery('')
+      setRoute(next)
+      setScrollTick(t=>t+1)
+      if(next[0]==='inicio' || next[0]==='nutbook'){
+        setScrollGroup('')
+        window.scrollTo(0,0)
+        main.current?.focus({preventScroll:true})
+      }
+    }
     window.addEventListener('hashchange',changed)
     return ()=>window.removeEventListener('hashchange',changed)
-  },[id])
-  useEffect(()=>{document.title=(item?.[1] || group?.[1] || 'Página')+' · Design System Mari Mou'},[id,item,group])
+  },[])
+  useEffect(()=>{document.title=(item?.[1] || groupName(highlightedGroup) || group?.[1] || 'Página')+' · Design System Mari Mou'},[id,item,group,highlightedGroup])
   function notify(message) {setNotice(message);clearTimeout(noticeTimer.current);noticeTimer.current=setTimeout(()=>setNotice(''),2800)}
   function toggleTheme() {const next=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;setTheme(next);try{localStorage.setItem('mm-catalog-theme',next)}catch{}}
+  function selectCategory(key, event) {
+    if (key === 'inicio' || key === 'nutbook') {
+      setQuery('')
+      return
+    }
+    if (inGuide) {
+      event?.preventDefault()
+      const nextHash = '#/' + key
+      if (location.hash !== nextHash) history.replaceState(history.state, '', nextHash)
+      if (query) setQuery('')
+      setScrollGroup(key)
+      setRoute([key])
+      setScrollTick(t => t + 1)
+    } else {
+      setQuery('')
+      if (!event) location.hash = '#/' + key
+    }
+  }
   const nutbook=id==='nutbook'
   return <><PublicExampleStyles/><a className="skip" href="#main-content" onClick={e=>{e.preventDefault();main.current.focus()}}>Pular para o conteúdo</a>
-    <header className="mast"><div className="wide mast-inner"><a className="signature" href="#/" aria-label="Mari Mou, início"><Wordmark/><span>Design System</span></a>{group && id!=='inicio' && <span className="mast-location">{groupName(current)}</span>}<div className="mast-tools"><span className="version">v1.0.0</span><IconButton className="theme-button" onClick={toggleTheme} label={'Ativar tema '+(theme==='dark'?'claro':'escuro')}>{theme==='dark'?<Sun size={16}/>:<Moon size={16}/>}</IconButton></div></div></header>
-    {group && id!=='inicio' && !nutbook && <GroupHeading group={current} query={query} setQuery={setQuery}/>}
-    <div className="nav-wrap"><nav ref={categories} className="wide categories" aria-label="Categorias">{groups.filter(([key])=>key!=='nutbook'||import.meta.env.MODE!=='vercel').map(([key,title,Icon])=><a key={key} href={key==='inicio'?'#/':'#/'+key} aria-current={current===key?'page':undefined} onClick={()=>setQuery('')}><Icon size={18} strokeWidth={1.5}/>{title}</a>)}</nav></div>
+    <header className="mast"><div className="wide mast-inner"><a className="signature" href="#/" aria-label="Mari Mou, início"><Wordmark/><span>Design System</span></a>{inGuide && <span className="mast-location">{groupName(highlightedGroup)}</span>}<div className="mast-tools"><span className="version">v1.0.0</span><IconButton className="theme-button" onClick={toggleTheme} label={'Ativar tema '+(theme==='dark'?'claro':'escuro')}>{theme==='dark'?<Sun size={16}/>:<Moon size={16}/>}</IconButton></div></div></header>
+    {inGuide && <GroupHeading activeGroup={highlightedGroup} query={query} setQuery={setQuery} onSelectCategory={value=>selectCategory(value)}/>}
+    <div className="nav-wrap"><nav ref={categories} className="wide categories" aria-label="Categorias">{groups.filter(([key])=>key!=='nutbook'||import.meta.env.MODE!=='vercel').map(([key,title,Icon])=><a key={key} href={key==='inicio'?'#/':'#/'+key} aria-current={highlightedGroup===key?'page':undefined} onClick={e=>selectCategory(key,e)}><Icon size={18} strokeWidth={1.5}/>{title}</a>)}</nav></div>
     <main id="main-content" ref={main} tabIndex={-1} className={'wide content '+(id==='inicio'?'home':nutbook?'nutbook-page':'inner')}>
       {id==='inicio'?<Home/>:nutbook?(
         nutbookAvailable ? <iframe className="nutbook-catalog" src="./nutbook/index.html?embed" title="Biblioteca Nutbook da Mari Mou"/> :
         <div className="wide inner"><h1>Nutbook</h1><p role="status">{import.meta.env.MODE==='vercel'?'A biblioteca Nutbook está disponível no ambiente local.':nutbookAvailable===null?'Carregando biblioteca…':'Gere a biblioteca local com node nutbook/build.mjs para abrir os componentes.'}</p></div>
-      ):group?<Guide group={current} target={item?.[0]||section} query={query} onNotice={notify} Detail={Detail} clear={()=>setQuery('')}/>:<div className="empty"><h1>Página não encontrada</h1><a href="#/todos">Abrir o catálogo</a></div>}
+      ):group?<Guide group={current} target={item?.[0]||section} scrollTick={scrollTick} query={query} onNotice={notify} Detail={Detail} clear={()=>setQuery('')} onActiveGroupChange={setScrollGroup}/>:<div className="empty"><h1>Página não encontrada</h1><a href="#/todos">Abrir o catálogo</a></div>}
     </main>{!nutbook&&<footer className="wide colophon"><span>Mari Mou <b>✳︎</b> Design System</span><span>v1.0.0</span></footer>}<div className={'toast '+(notice?'shown':'')} role="status">{notice}</div></>
 }
 createRoot(document.getElementById('root')).render(<App/>)

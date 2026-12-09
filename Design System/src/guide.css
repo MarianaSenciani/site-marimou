@@ -415,3 +415,12 @@ nav.categories a{flex:1 0 80px;min-width:max-content;padding:8px 10px;min-height
   .mm-siteheader-mobile-only{display:block !important}
   .mm-askmari-live-dialog-wrap{justify-content:center}
 }
+
+/* Grouped sidebar navigation (single-page anchor scroll) */
+.guide-rail nav{padding-right:4px}
+.guide-rail-group+.guide-rail-group{margin-top:12px;padding-top:12px;border-top:1px solid var(--guide-rule)}
+.guide-rail nav a.guide-rail-cat{font:650 10.5px/1.4 var(--mm-body);letter-spacing:.09em;text-transform:uppercase;color:var(--mm-accent-text);padding:4px 10px 6px;margin-bottom:3px;border-radius:6px;transition:background var(--mm-quick)}
+.guide-rail nav a.guide-rail-cat:hover{color:var(--mm-accent-text);background:var(--mm-surface)}
+.guide-rail-items{display:grid;gap:1px}
+.guide-rail nav .guide-rail-items a{font-size:13px;line-height:1.35;padding:6px 10px;margin-bottom:0;border-radius:7px}
+.guide-rail nav .guide-rail-items a[aria-current]{font-weight:600}
