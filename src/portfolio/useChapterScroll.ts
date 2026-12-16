@@ -67,7 +67,7 @@ export function useChapterScroll(home: boolean, paused: boolean) {
     const isNestedScroll = (target: EventTarget | null) => {
       if (!(target instanceof Element)) return false;
       return !!target.closest(
-        '[data-lenis-prevent], .mari-chat, .chat-history, .compact-menu-panel, input, textarea, select, [contenteditable="true"]'
+        '[data-lenis-prevent], .mari-chat, .chat-history, .compact-menu-panel, .mm-site-header__menu, input, textarea, select, [contenteditable="true"]'
       );
     };
 

@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, UserRound } from 'lucide-react';
+import { ArrowLeft, ArrowRight, UserRound } from 'lucide-react';
 import { WordPullUp } from '@/components/ui/word-pull-up';
 import { useMotionPaused } from '@/components/ui/motion-context';
 import { useExperience } from './experience-context';
@@ -109,6 +109,6 @@ export function Recommendations({ avatars }: { avatars?: readonly string[] } = {
         </motion.article>
       </AnimatePresence>
     </div>
-    <div className="testimonial-controls"><div className="testimonial-progress">{entries.map((_, i) => <button key={i} aria-label={`${t('Ver recomendação', 'View recommendation', 'Ver recomendación')} ${i + 1}`} aria-pressed={i === index} onClick={() => setIndex(i)}><span className={i === index ? 'is-active' : ''}/></button>)}</div><span className="testimonial-counter">{String(index + 1).padStart(2, '0')} / {String(entries.length).padStart(2, '0')}</span><div className="testimonial-arrows"><button aria-label={t('Recomendação anterior', 'Previous recommendation', 'Recomendación anterior')} onClick={() => move(-1)}><ChevronLeft size={22}/></button><button aria-label={t('Próxima recomendação', 'Next recommendation', 'Siguiente recomendación')} onClick={() => move(1)}><ChevronRight size={22}/></button></div></div>
+    <div className="testimonial-controls"><div className="testimonial-progress">{entries.map((_, i) => <button key={i} aria-label={`${t('Ver recomendação', 'View recommendation', 'Ver recomendación')} ${i + 1}`} aria-pressed={i === index} onClick={() => setIndex(i)}><span className={i === index ? 'is-active' : ''}/></button>)}</div><span className="testimonial-counter">{String(index + 1).padStart(2, '0')} / {String(entries.length).padStart(2, '0')}</span><div className="testimonial-arrows"><button aria-label={t('Recomendação anterior', 'Previous recommendation', 'Recomendación anterior')} onClick={() => move(-1)}><ArrowLeft size={18}/></button><button aria-label={t('Próxima recomendação', 'Next recommendation', 'Siguiente recomendación')} onClick={() => move(1)}><ArrowRight size={18}/></button></div></div>
   </section>;
 }

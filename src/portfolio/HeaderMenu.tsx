@@ -15,6 +15,8 @@ export function SiteHeader({ path, onToggleMotion, motionDisabled }: { path: str
   const { theme, setTheme, lang, setLang, t } = useExperience();
   const paused = useMotionPaused();
   const [menu, setMenu] = useState(false), [scrolled, setScrolled] = useState(false);
+  const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia(MOBILE_QUERY).matches);
+  useEffect(() => { const mq = window.matchMedia(MOBILE_QUERY); const sync = () => { setMobile(mq.matches); if (!mq.matches) setMenu(false); }; sync(); mq.addEventListener('change', sync); return () => mq.removeEventListener('change', sync); }, []);
   const handleContactClick = (e: React.MouseEvent) => {
     setMenu(false);
     if (path === '/') {
@@ -78,46 +80,60 @@ export function SiteHeader({ path, onToggleMotion, motionDisabled }: { path: str
       .catch(() => {});
   };
 
-  const controls = (isMobile = false) => <>
-    <a
-      className="pill primary header-talk header-cv"
-      href={cvHref}
-      download={cvFile}
-      onClick={() => setMenu(false)}
-      aria-label={t('Baixar currículo de Mariana Senciani em PDF', 'Download Mariana Senciani’s résumé (PDF)', 'Descargar currículum de Mariana Senciani en PDF')}
-    >
-      {t('Baixar currículo', 'Download CV', 'Descargar CV')}
-      <Download size={14} />
-    </a>
-    <details className="header-dropdown language-selector"><summary aria-label={t('Selecionar idioma', 'Select language', 'Elegir idioma')}><LanguageFlag language={lang} /><ChevronDown size={11} /></summary><div className="header-dropdown-panel">{(['pt', 'en', 'es'] as Language[]).map(code => <button key={code} lang={code} aria-pressed={lang === code} onClick={event => { setLang(code); event.currentTarget.closest('details')!.open = false; }}>{({ pt: '🇧🇷 Português', en: '🇬🇧 English', es: '🇪🇸 Español' })[code]}</button>)}</div></details>
-    <button className="theme-control" onClick={handleThemeToggle} aria-label={theme === 'dark' ? t('Ativar tema claro', 'Use light theme', 'Activar tema claro') : t('Ativar tema escuro', 'Use dark theme', 'Activar tema oscuro')}>{theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}</button>
-    {!isMobile && <button className="theme-control motion-control" onClick={onToggleMotion} aria-pressed={paused} aria-label={paused ? t('Retomar motions e animações', 'Resume motion & animations', 'Reanudar animaciones') : t('Pausar motions e animações', 'Pause motion & animations', 'Pausar animaciones')} title={paused ? t('Retomar motions e animações', 'Resume motion & animations', 'Reanudar animaciones') : t('Pausar motions e animações', 'Pause motion & animations', 'Pausar animaciones')}>{paused ? <Play size={18} /> : <Pause size={18} />}</button>}
-  </>;
-  return <header ref={ref} className={`experience-header wrap ${scrolled ? 'is-scrolled' : ''}`}>
-    <div className="header-full">
-      <a href="/" className="wordmark" aria-label="Mari Mou — início">mari<span>mou</span><i>✳</i></a>
-      <nav className="experience-nav" aria-label={t('Navegação principal', 'Main navigation', 'Navegación principal')}>
-        <a href="/projetos" aria-current={path.startsWith('/projetos') ? 'page' : undefined}>{t('Projetos', 'Projects', 'Proyectos')}</a>
-        <a href="/sobre" aria-current={path === '/sobre' ? 'page' : undefined}>{t('Sobre mim', 'About me', 'Sobre mí')}</a>
-        <a href="/#contato" onClick={handleContactClick}>{t('Contato', 'Contact', 'Contacto')}</a>
-      </nav>
-      <div className="experience-header-actions">{controls(false)}</div>
+  const cvLabel = t('Baixar currículo', 'Download CV', 'Descargar CV');
+  const cvAria = t('Baixar currículo de Mariana Senciani em PDF', 'Download Mariana Senciani’s résumé (PDF)', 'Descargar currículum de Mariana Senciani en PDF');
+  const motionAria = paused ? t('Retomar motions e animações', 'Resume motion & animations', 'Reanudar animaciones') : t('Pausar motions e animações', 'Pause motion & animations', 'Pausar animaciones');
+  const themeAria = theme === 'dark' ? t('Ativar tema claro', 'Use light theme', 'Activar tema claro') : t('Ativar tema escuro', 'Use dark theme', 'Activar tema oscuro');
+  const langCodes: Language[] = ['pt', 'en', 'es'];
+  const nav = (mobile: boolean) => {
+    const close = () => setMenu(false);
+    const arrow = mobile ? <ArrowUpRight size={16} aria-hidden="true" /> : null;
+    return <>
+      <a href="/projetos" onClick={close} aria-current={path.startsWith('/projetos') ? 'page' : undefined}><span>{t('Projetos', 'Projects', 'Proyectos')}</span>{arrow}</a>
+      <a href="/sobre" onClick={close} aria-current={path === '/sobre' ? 'page' : undefined}><span>{t('Sobre mim', 'About me', 'Sobre mí')}</span>{arrow}</a>
+      <a href="/#contato" onClick={handleContactClick}><span>{t('Contato', 'Contact', 'Contacto')}</span>{arrow}</a>
+    </>;
+  };
+  const brand = <a href="/" className="mm-site-header__brand" aria-label="Mari Mou — início"><b>mari</b><span>mou</span><i aria-hidden="true">✳</i></a>;
+
+  return <header ref={ref} className={`mm-site-header ${mobile ? 'is-mobile' : ''} ${scrolled ? 'is-floating' : ''} ${menu ? 'is-menu-open' : ''}`}>
+    <div className="mm-site-header__bar">
+      {brand}
+      <div className="mm-site-header__center">
+        <nav className="mm-site-header__nav" aria-label={t('Navegação principal', 'Main navigation', 'Navegación principal')}>{nav(false)}</nav>
+        <a className="mm-site-header__cv" href={cvHref} download={cvFile} aria-label={cvAria}><Download size={15} aria-hidden="true" />{cvLabel}</a>
+      </div>
+      <div className="mm-site-header__utilities">
+        <details className="mm-site-header__lang">
+          <summary aria-label={t('Selecionar idioma', 'Select language', 'Elegir idioma')}>{LANG_CHIP[lang]}<ChevronDown size={12} aria-hidden="true" /></summary>
+          <div className="mm-site-header__lang-panel">{langCodes.map(code => <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={event => { setLang(code); event.currentTarget.closest('details')!.open = false; }}><LanguageFlag language={code} /><span>{LANG_NAME[code]}</span></button>)}</div>
+        </details>
+        <button type="button" className="mm-site-header__icon" onClick={handleThemeToggle} aria-label={themeAria} title={themeAria}>{theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}</button>
+        <button type="button" className="mm-site-header__icon" onClick={onToggleMotion} aria-pressed={paused} aria-label={motionAria} title={motionAria}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>
+      </div>
+      <button type="button" className="mm-site-header__menu-trigger" aria-label={t('Menu de navegação', 'Navigation menu', 'Menú de navegación')} aria-expanded={menu} aria-controls="mm-site-header-menu" onClick={() => setMenu(!menu)}><Menu size={15} aria-hidden="true" /><span>Menu</span></button>
     </div>
-    <div className={`compact-menu ${menu ? 'is-open' : ''}`}>
-      <button className="compact-menu-trigger" aria-label={t('Menu de navegação', 'Navigation menu', 'Menú de navegación')} aria-expanded={menu} aria-controls="compact-navigation" onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <Menu size={21} />}</button>
-      <div id="compact-navigation" className="compact-menu-panel" {...(!menu ? { inert: '' } : {})}>
-        <a href="/" className="compact-menu-brand">mari mou <span>✳</span></a>
-        <nav aria-label={t('Explorar o site', 'Explore the site', 'Explorar el sitio')}>
-          <a href="/projetos" onClick={() => setMenu(false)}>{t('Projetos', 'Projects', 'Proyectos')}<ArrowUpRight size={19}/></a>
-          <a href="/sobre" onClick={() => setMenu(false)}>{t('Sobre mim', 'About me', 'Sobre mí')}<ArrowUpRight size={19}/></a>
-          <a href="/#contato" onClick={handleContactClick}>{t('Contato', 'Contact', 'Contacto')}<ArrowUpRight size={19}/></a>
-        </nav>
-        <div className="compact-menu-options">{controls(true)}</div>
-        <button className="menu-motion-control" onClick={onToggleMotion} aria-pressed={paused} aria-label={paused ? t('Retomar motions e animações', 'Resume motion & animations', 'Reanudar animaciones') : t('Pausar motions e animações', 'Pause motion & animations', 'Pausar animaciones')}>
-          {paused ? <Play size={15}/> : <Pause size={15}/>}
-          <span>{paused ? t('Retomar animações', 'Resume animations', 'Reanudar animaciones') : t('Pausar motions e animações', 'Pause motion & animations', 'Pausar animaciones')}</span>
-        </button>
+    <div id="mm-site-header-menu" className="mm-site-header__menu" {...(!menu ? { inert: '' } : {})}>
+      <div className="mm-site-header__menu-head">
+        {brand}
+        <button type="button" className="mm-site-header__icon is-outlined" aria-label={t('Fechar menu', 'Close menu', 'Cerrar menú')} onClick={() => setMenu(false)}><X size={15} /></button>
+      </div>
+      <nav className="mm-site-header__menu-nav" aria-label={t('Explorar o site', 'Explore the site', 'Explorar el sitio')}>{nav(true)}</nav>
+      <a className="mm-site-header__cv is-block" href={cvHref} download={cvFile} onClick={() => setMenu(false)} aria-label={cvAria}><Download size={17} aria-hidden="true" />{cvLabel}</a>
+      <div className="mm-site-header__menu-status">
+        <p>
+          <button type="button" onClick={() => setLang(langCodes[(langCodes.indexOf(lang) + 1) % langCodes.length])} aria-label={t('Trocar idioma', 'Change language', 'Cambiar idioma')}>{lang.toUpperCase()}</button>
+          <span aria-hidden="true"> · </span>
+          <button type="button" onClick={handleThemeToggle} aria-label={themeAria}>{t('Tema', 'Theme', 'Tema')}</button>
+          <span aria-hidden="true"> · </span>
+          <span>{t('Animações', 'Animations', 'Animaciones')}: {paused ? t('Pausadas', 'Paused', 'Pausadas') : t('Ativas', 'Active', 'Activas')}</span>
+        </p>
+        <button type="button" className="mm-site-header__icon" onClick={onToggleMotion} aria-pressed={paused} aria-label={motionAria} title={motionAria}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>
       </div>
     </div>
   </header>;
 }
+
+const MOBILE_QUERY = '(max-width: 959px)';
+const LANG_CHIP: Record<Language, string> = { pt: 'BR · PT', en: 'UK · EN', es: 'ES · ES' };
+const LANG_NAME: Record<Language, string> = { pt: 'Português', en: 'English', es: 'Español' };

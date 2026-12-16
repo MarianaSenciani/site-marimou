@@ -19,25 +19,45 @@ export function BadgeExperience() {
       const clipTop = parseFloat(getComputedStyle(clip.current).top);
       const next = { width: section.current.clientWidth, height: section.current.clientHeight, top: card.current.offsetTop, anchor: clipTop + clip.current.clientHeight * .12 };
       setGeometry(current => Object.keys(next).every(key => current[key as keyof typeof next] === next[key as keyof typeof next]) ? current : next);
+      // A cordinha sobe até a borda inferior do primeiro card de "Como eu trabalho" e termina ali.
+      const host = section.current.closest<HTMLElement>('.beyond-experience');
+      const anchorCard = document.querySelector<HTMLElement>('.process-experience .roadmap-stage');
+      if (host && anchorCard) {
+        // Posição de layout (offsetTop), sem transforms: o card tem animação de entrada (translateY)
+        // e medir no meio dela deixaria uma folga entre o card e a cordinha.
+        const layoutTop = (el: HTMLElement) => { let y = 0, node: HTMLElement | null = el; while (node) { y += node.offsetTop; node = node.offsetParent as HTMLElement | null; } return y; };
+        const cardBottom = layoutTop(anchorCard) + anchorCard.offsetHeight;
+        host.style.setProperty('--cord-reach', `${Math.max(0, Math.round(layoutTop(host) - cardBottom))}px`);
+      }
     };
     const observer = new ResizeObserver(measure);
     if (section.current) observer.observe(section.current);
     if (card.current) observer.observe(card.current);
-    measure(); return () => observer.disconnect();
+    const process = document.querySelector('.process-experience');
+    if (process) observer.observe(process);
+    window.addEventListener('resize', measure);
+    measure(); return () => { observer.disconnect(); window.removeEventListener('resize', measure); };
   }, []);
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>, entered = false;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && entry.intersectionRatio >= .15 && !entered) {
         entered = true; clearTimeout(timer); setRevealed(false);
-        if (paused) { stop(); x.set(0); y.set(0); setReady(true); observer.disconnect(); return; }
+        if (paused) { stop(); x.set(0); y.set(0); setReady(true); return; }
         x.set(-22); y.set(-410); setReady(false);
         timer = setTimeout(() => { setReady(true); returnToRest(); }, 60);
-        observer.disconnect();
       }
     }, { threshold: [0, .15] });
     if (section.current) observer.observe(section.current);
-    return () => { clearTimeout(timer); stop(); observer.disconnect(); };
+    // Ao voltar até o hero, o crachá e a cordinha somem e a queda recomeça na próxima descida.
+    // Voltar só um pouco (sem chegar ao hero) mantém o crachá onde está.
+    const hero = document.querySelector('.hero-option-1');
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || !entered) return;
+      entered = false; clearTimeout(timer); stop(); setReady(false); setRevealed(false);
+    }, { threshold: .25 });
+    if (hero) heroObserver.observe(hero);
+    return () => { clearTimeout(timer); stop(); observer.disconnect(); heroObserver.disconnect(); };
   }, [paused]);
   return <div className="physical-badge" ref={section}>
     <svg className="badge-cord" viewBox={`0 0 ${geometry.width} ${geometry.height}`} style={{ opacity: ready ? 1 : 0 }} aria-hidden="true"><defs><pattern id={pattern} width="550.8" height="22" patternUnits="userSpaceOnUse" patternTransform={`translate(${geometry.width / 2 + 11} 0) rotate(90)`}><image href="/assets/badge/cord.svg?v=2f4e4337" width="550.8" height="22" preserveAspectRatio="none" /></pattern></defs><motion.path d={rope} fill="none" stroke="#bddb42" strokeWidth="24" /><motion.path d={rope} fill="none" stroke="#bddb42" strokeWidth="19" /><motion.path d={rope} fill="none" stroke={`url(#${pattern})`} strokeWidth="24" strokeLinecap="butt" /></svg>

@@ -1,0 +1,135 @@
+/* Tema claro · ajustes de cor com os tokens do Design System
+   (Design System/src/tokens.css, bloco [data-theme="light"]).
+
+   Decisão da Mariana (dez/2026): no site, o destaque é sempre o verde-lima dos botões (--mm-accent),
+   também no tema claro. Por isso o --mm-accent-text do claro (#485a16) é trocado pelo lima aqui.
+   Obs.: lima sobre o fundo claro tem contraste ~1,4:1, abaixo do WCAG AA para texto. */
+
+html body .portfolio-site.experience-site[data-theme=light],
+html body .portfolio-site.experience-site[data-theme=light] .project-case .case-reading {
+  --mm-accent-text: var(--mm-accent);
+  --lime: var(--mm-accent);
+}
+
+/* Marca: o asterisco do logotipo mantém o desenho, em verde-escuro para aparecer no claro */
+html body .portfolio-site.experience-site[data-theme=light] .mm-site-header__brand i { color: var(--mm-accent-text); }
+
+/* Cards de "Projetos de destaque": painel de informações claro sobre a foto */
+html body .portfolio-site.experience-site[data-theme=light] .curated-case.curated-case-editorial {
+  border-color: var(--mm-line);
+}
+html body .portfolio-site.experience-site[data-theme=light] .curated-case.curated-case-editorial .curated-case-copy {
+  background: var(--mm-page);
+  color: var(--mm-text);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--mm-text) 6%, transparent);
+}
+html body .portfolio-site.experience-site[data-theme=light] .curated-case.curated-case-editorial :is(h3, .case-title-line, .case-outcome strong) {
+  color: var(--mm-text);
+}
+html body .portfolio-site.experience-site[data-theme=light] .curated-case.curated-case-editorial :is(.case-focus, .case-outcome > span) {
+  color: var(--mm-muted);
+}
+html body .portfolio-site.experience-site[data-theme=light] .curated-case.curated-case-editorial :is(.case-editorial-meta > span, .case-card-cta) {
+  color: var(--mm-accent-text);
+}
+html body .portfolio-site.experience-site[data-theme=light] .curated-case.curated-case-editorial .case-card-cta {
+  border-top-color: var(--mm-line);
+}
+
+/* Textos de apoio que usavam cores fixas pensadas para o fundo escuro */
+html body .portfolio-site.experience-site[data-theme=light] :is(.lwsa-center-caption, .lwsa-documentary-photo figcaption) {
+  color: var(--mm-muted);
+}
+
+/* Títulos do tema claro: cor de texto do DS (--mm-text) no lugar do preto fixo #11130e */
+html body .portfolio-site.experience-site[data-theme=light] :is(h1, h2, h3):not(.hero-first-title):not(.curated-case-editorial h3):not(.project-card-caption h3):not(.sc-campaign-info h3):not(.sc-flow-chosen h3),
+html body .portfolio-site.experience-site[data-theme=light] :is(.hero-first-role, .hero-first-prompt) {
+  color: var(--mm-text);
+}
+
+/* Textos com lima fixo (#bddb42) nos cases: no claro, verde-escuro do DS */
+html body .portfolio-site.experience-site[data-theme=light] :is(
+  .lwsa-ecosystem-kicker,
+  .lwsa-ecosystem-kicker i,
+  .lwsa-active-badge-count,
+  .lv-hero-stamp strong,
+  .lv-hero-stamp span
+) {
+  color: var(--mm-accent-text);
+}
+
+/* Botão play do carrossel: fica sobre a foto com fundo escuro translúcido, então o ícone é claro nos dois temas */
+html body .portfolio-site.experience-site[data-theme=light] .progressive-carousel-play { color: var(--mm-ivory); }
+
+/* Faixa de logos: vários logos originais têm partes brancas (feitos para o fundo escuro) e sumiam no claro.
+   No tema claro, todos viram silhuetas monocromáticas escuras; no hover, a silhueta ganha força. */
+html body .portfolio-site.experience-site[data-theme=light] .hero-brand-logo--idle {
+  filter: brightness(0) !important;
+  opacity: .42 !important;
+}
+html body .portfolio-site.experience-site[data-theme=light] .hero-brand-logo--color {
+  filter: brightness(0) !important;
+}
+html body .portfolio-site.experience-site[data-theme=light] .hero-brand-item:hover .hero-brand-logo--color { opacity: .85 !important; }
+
+/* Destaques em títulos (pedido da Mariana): lima do DS (--mm-accent, o mesmo dos botões) nos dois temas.
+   Vale para "OI, SOU A MARI", palavras destacadas dos títulos, o "&" do hero e o princípio dos cases.
+   Obs.: lima sobre o fundo claro tem contraste 1,4:1 — escolha de marca, abaixo do WCAG AA. */
+html body .portfolio-site.experience-site[data-theme=light] :is(
+  .hero-option-1 .hero-first-title,
+  .hero-first-title .pull-word,
+  .pull-word-accent,
+  .hero-first-role .hero-role-ampersand,
+  .case-principle-highlight.is-highlighted,
+  .case-principle-scene.is-still .case-principle-highlight
+) {
+  color: var(--mm-accent);
+}
+
+/* Contato · celular do chat no tema claro: WhatsApp em modo claro, com moldura prata lisa.
+   Telas e balões usam os tokens do DS; só a moldura metálica é ilustração do aparelho. */
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone {
+  border: 6px solid #c9ccc4;
+  background: var(--mm-page);
+  color: var(--mm-text);
+  box-shadow:
+    0 0 0 1px rgba(41, 46, 33, .12),
+    0 14px 30px -12px rgba(17, 19, 14, .22),
+    0 24px 44px -18px rgba(17, 19, 14, .16);
+}
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone > .android-status {
+  background: var(--mm-page);
+  color: var(--mm-text);
+}
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-status > i { background: var(--mm-text); }
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone :is(.phone-chat-header, .phone-composer) {
+  background: var(--mm-page);
+  border-color: var(--mm-line);
+  color: var(--mm-muted);
+}
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-chat-header img { background: var(--mm-raised); }
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-chat-header strong { color: var(--mm-text); }
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone :is(.phone-chat-header small, .phone-chat-header > svg) { color: var(--mm-muted); }
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-chat-body {
+  background-color: var(--mm-surface);
+  background-image: radial-gradient(color-mix(in srgb, var(--mm-text) 7%, transparent) 1px, transparent 1px);
+}
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-date { background: var(--mm-page); color: var(--mm-muted); }
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone :is(.phone-message.received, .phone-typing) {
+  background: var(--mm-page);
+  color: var(--mm-text);
+  box-shadow: 0 1px 1px rgba(17, 19, 14, .08);
+}
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-message.sent { box-shadow: 0 1px 1px rgba(17, 19, 14, .08); }
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-message.received .phone-message-time { color: var(--mm-muted); }
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-typing i { background: var(--mm-muted); }
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-composer > span { background: var(--mm-surface); color: var(--mm-muted); }
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-home { background: var(--mm-text); opacity: .7; }
+
+/* Verde-escuro fixo que sobrou (pedido: destaque sempre em lima) */
+html body .portfolio-site.experience-site :is(
+  .lv-result .lv-section-index,
+  .lv-result-numbers > div:last-child strong,
+  .lv-result-numbers > svg
+) { color: var(--mm-accent); }
+html body .portfolio-site.experience-site[data-theme=light] .polaroid-years { color: var(--mm-accent); }

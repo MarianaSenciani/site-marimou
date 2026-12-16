@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 5173
+    },
+    {
+      "name": "design-system",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "Design System", "run", "dev", "--", "--port", "5174"],
+      "port": 5174
     }
   ]
 }

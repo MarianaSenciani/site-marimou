@@ -6,6 +6,11 @@ import './portfolio/portfolio.css';
 import './portfolio/experience.css';
 import './portfolio/experience-refinements.css';
 import './portfolio/experience-polish.css';
+import '../Design System/src/tokens.css';
+import './portfolio/site-header.css';
+import './portfolio/ds-typography.css';
+import './portfolio/ds-layout.css';
+import './portfolio/ds-light.css';
 import App from './App.jsx';
 
 // Marca que o JS está ativo: habilita os estados iniciais escondidos das animações.

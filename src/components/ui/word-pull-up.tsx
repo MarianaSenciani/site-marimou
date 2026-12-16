@@ -12,10 +12,13 @@ interface WordPullUpProps {
   as?: 'h1' | 'h2' | 'h3';
   id?: string;
   paused?: boolean;
+  /** Palavras exibidas na cor de destaque (accent), sem considerar pontuação final. */
+  highlight?: string[];
 }
 
 export function WordPullUp({ words, delayMultiple = .055, wrapperFramerProps,
-  framerProps, className, as = 'h1', id, paused = false }: WordPullUpProps) {
+  framerProps, className, as = 'h1', id, paused = false, highlight = [] }: WordPullUpProps) {
+  const accent = new Set(highlight.map(word => word.toLowerCase()));
   const reduced = useReducedMotion();
   const still = reduced || paused;
   const Heading = as === 'h2' ? motion.h2 : as === 'h3' ? motion.h3 : motion.h1;
@@ -25,7 +28,13 @@ export function WordPullUp({ words, delayMultiple = .055, wrapperFramerProps,
     viewport={{ once: true, amount: .2 }}>
     {words.trim().split(/\s+/).map((word, i) => <motion.span key={`${word}-${i}`} aria-hidden="true"
       className="pull-word" variants={framerProps ?? { hidden: { y: 18, opacity: 0 }, show: { y: 0, opacity: 1, transition: { duration: still ? 0 : .45, ease: [.22, 1, .36, 1] } } }}>
-      {word}{' '}
+      {renderWord(word, accent)}{' '}
     </motion.span>)}
   </Heading>;
+}
+
+function renderWord(word: string, accent: Set<string>) {
+  const [, core, punct] = word.match(/^(.*?)([.,!?:;…]*)$/) ?? [word, word, ''];
+  if (!accent.has(core.toLowerCase())) return word;
+  return <><span className="pull-word-accent">{core}</span>{punct}</>;
 }

@@ -29,6 +29,16 @@
   --mm-space-xl: 40px;
   --mm-space-2xl: 64px;
   --mm-space-3xl: 96px;
+  /* Passos intermediários das variáveis space/* e radius/12 do Figma */
+  --mm-space-2xs: 2px;
+  --mm-space-6: 6px;
+  --mm-space-10: 10px;
+  --mm-space-12: 12px;
+  --mm-space-14: 14px;
+  --mm-space-20: 20px;
+  --mm-space-32: 32px;
+  --mm-radius-12: 12px;
+  --mm-control-field: 44px;
   --mm-radius-field: 9px;
   --mm-radius-card: 20px;
   --mm-radius-pill: 100px;
@@ -60,6 +70,26 @@
   --mm-type-xl: 28px;
   --mm-type-section: clamp(32px, 3.5vw, 49px);
   --mm-type-scene: clamp(36px, 5vw, 80px);
+  /* Estilos de texto do Figma (Site Mari Mou · desktop 1440). Cada papel: tamanho, entrelinha e tracking em px. */
+  --mm-text-hero-size: 170px; --mm-text-hero-line: 170px; --mm-text-hero-track: -6px; --mm-text-hero-weight: 800;
+  --mm-text-scene-size: 64px; --mm-text-scene-line: 72px; --mm-text-scene-track: -3.5px; --mm-text-scene-weight: 500;
+  --mm-text-h2-size: 42px; --mm-text-h2-line: 50px; --mm-text-h2-track: -2.31px; --mm-text-h2-weight: 500;
+  --mm-text-h3-size: 28px; --mm-text-h3-line: 33px; --mm-text-h3-track: -1.54px; --mm-text-h3-weight: 500;
+  --mm-text-h4-size: 22px; --mm-text-h4-line: 26px; --mm-text-h4-track: -1.1px; --mm-text-h4-weight: 500;
+  --mm-text-quote-size: 20px; --mm-text-quote-line: 30px; --mm-text-quote-track: -0.7px; --mm-text-quote-weight: 300;
+  --mm-text-body-lg-size: 18px; --mm-text-body-lg-line: 28px;
+  --mm-text-body-size: 16px; --mm-text-body-line: 26px;
+  --mm-text-body-sm-size: 14px; --mm-text-body-sm-line: 22px;
+  --mm-text-caption-size: 12px; --mm-text-caption-line: 18px;
+  --mm-text-button-lg-size: 18px; --mm-text-button-lg-line: 22px;
+  --mm-text-button-md-size: 16px; --mm-text-button-md-line: 20px;
+  --mm-text-button-sm-size: 14px; --mm-text-button-sm-line: 18px;
+  --mm-text-label-size: 14px; --mm-text-label-line: 20px;
+  --mm-text-pill-size: 13px; --mm-text-pill-line: 16px;
+  --mm-text-badge-sm-size: 11px; --mm-text-badge-sm-line: 14px;
+  --mm-text-eyebrow-size: 11px; --mm-text-eyebrow-line: 15px; --mm-text-eyebrow-track: 1.32px;
+  --mm-text-nav-size: 14px;
+  --mm-text-brand-size: 26px; --mm-text-brand-line: 28px; --mm-text-brand-track: -1.9px;
   --mm-radius-sm: 6px;
   --mm-radius-md: 9px;
   --mm-radius-lg: 16px;

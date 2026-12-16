@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, MoveHorizontal } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download, MoveHorizontal } from 'lucide-react';
 import { WordPullUp } from '@/components/ui/word-pull-up';
 import { Reveal } from '@/components/ui/reveal';
 import { useMotionPaused } from '@/components/ui/motion-context';
@@ -15,7 +15,7 @@ export function StoryPolaroid({ src, name, index, ...props }: { src: string; nam
 }
 
 export function PhotoStory({ images, single = false }: { images?: readonly string[]; single?: boolean } = {}) {
-  const { t } = useExperience(), paused = useMotionPaused();
+  const { t, lang } = useExperience(), paused = useMotionPaused();
   const [index, setIndex] = useState(0);
   const stories = [
     { name: t('O começo', 'The beginning', 'El comienzo'), text: t('Sempre gostei de desenhar e de explorar ideias pela arte. Foi assim que me apaixonei por design: vi que criar também podia ajudar pessoas a entender e usar melhor as coisas.', 'I have always loved drawing and exploring ideas through art. Design showed me that creating could also help people understand and use things better.', 'Siempre me gustó dibujar y explorar ideas a través del arte. El diseño me mostró que crear también podía ayudar a las personas a entender y usar mejor las cosas.') },
@@ -24,10 +24,12 @@ export function PhotoStory({ images, single = false }: { images?: readonly strin
     { name: t('Construir junto', 'Building together', 'Construir juntos'), text: t('Na LIVO, eu estava em Marketing e propus uma análise heurística do e-commerce. Ali percebi que investigar o problema era tão importante para mim quanto criar telas. Desde então começo pelas pessoas e pelos dados, e só depois desenho.', 'At LIVO, while in Marketing, I proposed a heuristic analysis of the e-commerce. That was when I realized researching the problem mattered just as much to me as creating screens. Since then, I start with people and data before designing.', 'En LIVO, estaba en Marketing y propuse un análisis heurístico del e-commerce. Allí me di cuenta de que investigar el problema era tan importante para mí como crear pantallas. Desde entonces comienzo por las personas y los datos, y solo después diseño.') },
     { name: t('Hoje e o que vem depois', 'Today and what comes next', 'Hoy y lo que viene'), text: t('Hoje sou Product Owner e Builder na Smartleader, da descoberta à entrega com Engenharia. Uso IA todos os dias para ganhar tempo em discovery, documentação e protótipos.', 'Today I am a Product Owner and Builder at Smartleader, from discovery to delivery alongside Engineering. I use AI every day to speed up discovery, documentation, and prototyping.', 'Hoy soy Product Owner y Builder en Smartleader, desde el discovery hasta la entrega junto con Ingeniería. Uso IA todos los días para ganar tiempo en discovery, documentación y prototipos.') },
   ];
+  const cvFile = lang === 'en' ? 'EN_Mariana-Senciani.pdf' : 'PT_Mariana-Senciani.pdf';
+  const cvHref = import.meta.env.DEV ? `/api/cv/pdf?lang=${lang}` : `/${cvFile}`;
   const move = (direction: number) => setIndex(value => (value + direction + stories.length) % stories.length);
   const photo = (i: number) => images?.[i] ?? `/assets/about/${i + 1}.jpeg`;
   if (single) return <div className="photo-story-stack"><StoryPolaroid src={photo(0)} name={stories[0].name} index={0} style={{ rotate: -4 }} /></div>;
-  return <section className="photo-story experience-section wrap"><div className="photo-story-copy"><WordPullUp as="h2" words={t('Como cheguei até aqui.', 'How I got here.', 'Cómo llegué hasta aquí.')} paused={paused} /><motion.p key={index} aria-live="polite" initial={paused ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35 }}>{stories[index].text}</motion.p><span className="story-index">0{index + 1} / 05 · {stories[index].name}</span></div><div className="photo-story-stack" tabIndex={0} role="group" aria-label={t('Arraste para a direita para avançar. Use as setas no teclado.', 'Drag right to advance. Use arrow keys on a keyboard.', 'Arrastra a la derecha para avanzar. Usa las flechas del teclado.')} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); } }}>
+  return <section className="photo-story experience-section wrap"><div className="photo-story-copy"><WordPullUp as="h2" words={t('Como iniciei minha trajetória?', 'How did my journey begin?', '¿Cómo empezó mi trayectoria?')} highlight={[t('iniciei', 'begin', 'empezó')]} paused={paused} /><motion.p key={index} aria-live="polite" initial={paused ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35 }}>{stories[index].text}</motion.p><span className="story-index sr-only">0{index + 1} / 05 · {stories[index].name}</span><div className="about-cv-bar photo-story-actions"><a className="pill primary" href={cvHref} download={cvFile}>{t('Baixar currículo', 'Download résumé', 'Descargar currículo')}<Download size={16} aria-hidden="true" /></a><a className="text-link about-timeline-link" href="/projetos">{t('Veja meus projetos', 'See my projects', 'Ver mis proyectos')}<ArrowUpRight size={14} aria-hidden="true" /></a></div></div><div className="photo-story-stack" tabIndex={0} role="group" aria-label={t('Arraste para a direita para avançar. Use as setas no teclado.', 'Drag right to advance. Use arrow keys on a keyboard.', 'Arrastra a la derecha para avanzar. Usa las flechas del teclado.')} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); } }}>
     {stories.map((story, i) => { const depth = (i - index + stories.length) % stories.length; return <StoryPolaroid src={photo(i)} name={story.name} index={i} key={i} style={{ zIndex: 5 - depth, touchAction: 'pan-y' }}
       animate={{ rotate: depth === 0 ? -4 : depth % 2 ? 7 : -8, y: depth * 7, scale: 1 - depth * .025 }} transition={{ duration: paused ? 0 : .35 }}
       drag={depth === 0 ? 'x' : false} dragConstraints={{ left: 0, right: 0 }} dragElastic={.65} dragMomentum={false} dragSnapToOrigin onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 55) move(info.offset.x > 0 ? 1 : -1); }} />; })}<span className="story-drag-hint"><MoveHorizontal size={17} />{t('Arraste para a direita para conhecer minha história', 'Drag right to explore my story', 'Arrastra a la derecha para conocer mi historia')}</span></div></section>;
@@ -84,11 +86,10 @@ export function AboutExperience() {
   );
 
   const experiences = [
-    ['2020 — 2021 · Grupo Rabbit', 'Organizar o time criativo para o projeto andar', 'Comecei como assistente de arte e passei a liderar o time criativo, distribuindo tarefas e acompanhando entregas. Foi ali que aprendi a organizar demandas entre copy, design e clientes de educação.'],
-    ['2021 — 2022 · VEX', 'Ler número de campanha para decidir mídia', 'Fiz a ponte entre Marketing, Vendas e Planejamento e analisei métricas de campanhas para apoiar decisões de mídia. Implementei a metodologia ágil Kanban e aprendi a apresentar dados para quem precisa decidir.'],
-    ['2022 — 2023 · LIVO', 'Onde investigar ficou tão importante quanto desenhar', 'Eu estava em Marketing quando propus uma análise heurística do e-commerce. Depois vieram testes e o redesenho de home, coleções, produto e checkout. O abandono de carrinho foi de 42% para 20% em dois meses, junto com outras ações comerciais.'],
+    ['2019 — 2020 · Grupo Rabbit', 'Organizar o time criativo para o projeto andar', 'Comecei como assistente de arte e passei a liderar o time criativo, distribuindo tarefas e acompanhando entregas. Foi ali que aprendi a organizar demandas entre copy, design e clientes de educação.'],
+    ['2020 — 2023 · LIVO', 'Onde investigar ficou tão importante quanto desenhar', 'Eu estava em Marketing quando propus uma análise heurística do e-commerce. Depois vieram testes e o redesenho de home, coleções, produto e checkout. O abandono de carrinho foi de 42% para 20% em dois meses, junto com outras ações comerciais.'],
     ['2023 — 2024 · LWSA', 'Pesquisa e direção visual em uma mudança de marca', 'Conduzi a pesquisa e a direção visual da evolução de Locaweb Company para LWSA, alinhando decisões com stakeholders e conectando o novo posicionamento à identidade.'],
-    ['2025 · Sicredi', 'Descobrir onde as pessoas queriam ler sobre dinheiro', 'Criei o roteiro de entrevistas e participei da pesquisa com públicos locais, participei da decisão de canal e desenhei landing pages pensando primeiro no celular. No Sicredi Centro-Norte, as páginas somaram mais de 260 mil sessões, cerca de 96% no celular. Foi aqui que comecei a usar IA para organizar o discovery, planejar entrevistas e gerar imagens.'],
+    ['2024 — 2026 · Sicredi', 'Descobrir onde as pessoas queriam ler sobre dinheiro', 'Criei o roteiro de entrevistas e participei da pesquisa com públicos locais, participei da decisão de canal e desenhei landing pages pensando primeiro no celular. No Sicredi Centro-Norte, as páginas somaram mais de 260 mil sessões, cerca de 96% no celular. Foi aqui que comecei a usar IA para organizar o discovery, planejar entrevistas e gerar imagens.'],
     ['2026 — atual · Smartleader', 'Do desenho do produto à entrega', 'Hoje sou Product Owner e Builder na Smartleader, da descoberta à entrega com Engenharia. Uso IA todos os dias para ganhar tempo em discovery, documentação e protótipos.'],
   ];
 
@@ -105,11 +106,12 @@ export function AboutExperience() {
       <section className="about-experience-hero about-hero-viewport wrap">
         <div className="about-hero-v1">
           <div className="about-v1-copy">
-            <WordPullUp paused={paused} words={headline} />
+            <WordPullUp paused={paused} words={headline} highlight={[t('desenho', 'drawing', 'dibujo'), t('produto', 'product', 'producto')]} />
             <p className="about-hero-lead">{leadText}</p>
             <div className="about-cv-bar">
               <a className="pill primary" href={cvHref} download={cvFile}>
                 {t('Baixar currículo', 'Download résumé', 'Descargar currículo')}
+                <Download size={16} aria-hidden="true" />
               </a>
               <a className="text-link about-timeline-link" href="#jornada">
                 {t('Ver linha do tempo', 'View timeline', 'Ver línea de tiempo')}
@@ -160,7 +162,7 @@ export function AboutExperience() {
                 {item.isMain ? (
                   <figcaption>
                     <strong>Product Designer</strong>
-                    <span className="polaroid-years">2020 — 2026</span>
+                    <span className="polaroid-years">2019 — 2026</span>
                     <span className="polaroid-line">
                       {t('Da direção de arte ao produto digital', 'From art direction to digital product', 'De dirección de arte a producto digital')}
                     </span>

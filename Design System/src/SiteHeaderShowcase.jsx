@@ -34,6 +34,10 @@ function LanguageFlag({ language }) {
 
 const COPY = {
   pt: {
+    theme: 'Tema',
+    closeAria: 'Fechar menu',
+    cycleLang: 'Trocar idioma',
+    exploreAria: 'Explorar o site',
     projects: 'Projetos',
     about: 'Sobre mim',
     contact: 'Contato',
@@ -54,6 +58,10 @@ const COPY = {
     shortLang: 'PT',
   },
   en: {
+    theme: 'Theme',
+    closeAria: 'Close menu',
+    cycleLang: 'Change language',
+    exploreAria: 'Explore the site',
     projects: 'Projects',
     about: 'About me',
     contact: 'Contact',
@@ -74,6 +82,10 @@ const COPY = {
     shortLang: 'EN',
   },
   es: {
+    theme: 'Tema',
+    closeAria: 'Cerrar menú',
+    cycleLang: 'Cambiar idioma',
+    exploreAria: 'Explorar el sitio',
     projects: 'Proyectos',
     about: 'Sobre mí',
     contact: 'Contacto',
@@ -100,259 +112,146 @@ const LANG_OPTIONS = [
   ['en', 'English'],
   ['es', 'Español'],
 ]
+const LANG_CODES = LANG_OPTIONS.map(([code]) => code)
+// Chip do seletor de idioma, como no Figma ("BR · PT")
+const LANG_CHIP = { pt: 'BR · PT', en: 'UK · EN', es: 'ES · ES' }
 
-function ApprovedMobileHeader({
-  theme,
-  setTheme,
-  lang,
-  setLang,
-  paused,
-  setPaused,
-  activeRoute,
-  setActiveRoute,
-  open,
-  setOpen,
-  scrolled = false,
-}) {
+/* Mesma marcação de src/portfolio/HeaderMenu.tsx e o mesmo CSS (site-header.css).
+   variant: 'desktop' | 'mobile'. floating: Desktop Floating / barra mobile com sombra. */
+function MmSiteHeader({ variant = 'desktop', floating = false, menuOpen = false, setMenuOpen = () => {}, theme, setTheme, lang, setLang, paused, setPaused, activeRoute, setActiveRoute }) {
   const t = COPY[lang]
-  const cvHref = portfolio + '/' + (lang === 'en' ? 'EN_Mariana-Senciani.pdf' : 'PT_Mariana-Senciani.pdf')
-  const pick = route => event => {
-    event.preventDefault()
-    setActiveRoute(route)
-  }
+  const mobile = variant === 'mobile'
+  const cvFile = lang === 'en' ? 'EN_Mariana-Senciani.pdf' : 'PT_Mariana-Senciani.pdf'
+  const cvHref = portfolio + '/' + cvFile
+  const pick = route => event => { event.preventDefault(); setActiveRoute(route) }
+  const themeAria = theme === 'dark' ? t.light : t.dark
+  const motionAria = paused ? t.resume : t.pause
+  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark')
+  const brand = <a href="#/" onClick={pick('/')} className="mm-site-header__brand" aria-label="Mari Mou — início"><b>mari</b><span>mou</span><i aria-hidden="true">✳</i></a>
+  const nav = withArrow => [['/projetos', t.projects], ['/sobre', t.about], ['/contato', t.contact]].map(([route, label]) => (
+    <a key={route} href={'#' + route} onClick={pick(route)} aria-current={activeRoute === route ? 'page' : undefined}>
+      <span>{label}</span>{withArrow && <ArrowUpRight size={16} aria-hidden="true" />}
+    </a>
+  ))
+  const motionButton = <button type="button" className="mm-site-header__icon" onClick={() => setPaused(!paused)} aria-pressed={paused} aria-label={motionAria} title={motionAria}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>
 
   return (
-    <div className="mm-mobile-viewport mm-mobile-approved">
-      <header className={'mm-mp-bar ' + (scrolled ? 'is-scrolled' : '')}>
-        <a href="#/" onClick={pick('/')} className="wordmark mm-mp-wordmark" aria-label="Mari Mou — início">
-          mari<span>mou</span><i>✳</i>
-        </a>
-        <button
-          type="button"
-          className="compact-menu-trigger mm-mp-trigger"
-          aria-label={t.menuAria}
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
-      </header>
-
-      <div className={'mm-mp-panel ' + (open ? 'is-open' : '')} inert={!open}>
-        <div className="mm-mp-panel-head">
-          <a href="#/" onClick={pick('/')} className="wordmark mm-mp-panel-wordmark" aria-label="Mari Mou — início">
-            mari<span>mou</span><i>✳</i>
-          </a>
-          <span className="mm-mp-eyebrow">Menu</span>
+    <header className={['mm-site-header', mobile && 'is-mobile', floating && 'is-floating', mobile && menuOpen && 'is-menu-open'].filter(Boolean).join(' ')}>
+      <div className="mm-site-header__bar">
+        {brand}
+        <div className="mm-site-header__center">
+          <nav className="mm-site-header__nav" aria-label={t.navAria}>{nav(false)}</nav>
+          <a className="mm-site-header__cv" href={cvHref} target="_blank" rel="noreferrer" aria-label={t.cvAria}><Download size={15} aria-hidden="true" />{t.cv}</a>
         </div>
-
-        <nav className="mm-mp-nav" aria-label={t.navAria}>
-          <a href="#/projetos" onClick={pick('/projetos')} aria-current={activeRoute === '/projetos' ? 'page' : undefined}>
-            <span>{t.projects}</span>
-            <ArrowUpRight size={15} />
-          </a>
-          <a href="#/sobre" onClick={pick('/sobre')} aria-current={activeRoute === '/sobre' ? 'page' : undefined}>
-            <span>{t.about}</span>
-            <ArrowUpRight size={15} />
-          </a>
-          <a href="#/contato" onClick={pick('/contato')} aria-current={activeRoute === '/contato' ? 'page' : undefined}>
-            <span>{t.contact}</span>
-            <ArrowUpRight size={15} />
-          </a>
-        </nav>
-
-        <a className="pill primary mm-mp-cv" href={cvHref} target="_blank" rel="noreferrer" aria-label={t.cvAria}>
-          {t.cv}
-          <Download size={14} />
-        </a>
-
-        <div className="mm-mp-utilities">
-          <details className="header-dropdown language-selector mm-mp-lang">
-            <summary aria-label={t.langAria}>
-              <LanguageFlag language={lang} />
-              <span>{t.shortLang}</span>
-              <ChevronDown size={12} />
-            </summary>
-            <div className="header-dropdown-panel">
+        <div className="mm-site-header__utilities">
+          <details className="mm-site-header__lang">
+            <summary aria-label={t.langAria}>{LANG_CHIP[lang]}<ChevronDown size={12} aria-hidden="true" /></summary>
+            <div className="mm-site-header__lang-panel">
               {LANG_OPTIONS.map(([code, label]) => (
-                <button
-                  key={code}
-                  type="button"
-                  lang={code}
-                  className="mm-lang-option"
-                  aria-pressed={lang === code}
-                  onClick={event => {
-                    setLang(code)
-                    event.currentTarget.closest('details').open = false
-                  }}
-                >
-                  <LanguageFlag language={code} />
-                  <span>{label}</span>
+                <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={event => { setLang(code); event.currentTarget.closest('details').open = false }}>
+                  <LanguageFlag language={code} /><span>{label}</span>
                 </button>
               ))}
             </div>
           </details>
-
-          <button
-            type="button"
-            className="mm-mp-utility-btn"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            aria-label={theme === 'dark' ? t.light : t.dark}
-          >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-            <span>{theme === 'dark' ? t.lightShort : t.darkShort}</span>
-          </button>
+          <button type="button" className="mm-site-header__icon" onClick={toggleTheme} aria-label={themeAria} title={themeAria}>{theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}</button>
+          {motionButton}
         </div>
-
-        <button
-          type="button"
-          className="mm-mp-motion-row"
-          onClick={() => setPaused(!paused)}
-          aria-pressed={paused}
-          aria-label={paused ? t.resume : t.pause}
-        >
-          <span className="mm-mp-motion-title">
-            {paused ? <Play size={13} /> : <Pause size={13} />}
-            <span>{t.motionLabel}</span>
-          </span>
-          <span className={'mm-mp-motion-pill ' + (paused ? 'is-paused' : '')}>
-            <i aria-hidden="true" />
-            {paused ? t.motionOff : t.motionOn}
-          </span>
-        </button>
+        <button type="button" className="mm-site-header__menu-trigger" aria-label={t.menuAria} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><Menu size={15} aria-hidden="true" /><span>Menu</span></button>
       </div>
+      {mobile && (
+        <div className="mm-site-header__menu" inert={!menuOpen ? '' : undefined}>
+          <div className="mm-site-header__menu-head">
+            {brand}
+            <button type="button" className="mm-site-header__icon is-outlined" aria-label={t.closeAria} onClick={() => setMenuOpen(false)}><X size={15} /></button>
+          </div>
+          <nav className="mm-site-header__menu-nav" aria-label={t.exploreAria}>{nav(true)}</nav>
+          <a className="mm-site-header__cv is-block" href={cvHref} target="_blank" rel="noreferrer" aria-label={t.cvAria}><Download size={17} aria-hidden="true" />{t.cv}</a>
+          <div className="mm-site-header__menu-status">
+            <p>
+              <button type="button" onClick={() => setLang(LANG_CODES[(LANG_CODES.indexOf(lang) + 1) % LANG_CODES.length])} aria-label={t.cycleLang}>{t.shortLang}</button>
+              <span aria-hidden="true"> · </span>
+              <button type="button" onClick={toggleTheme} aria-label={themeAria}>{t.theme}</button>
+              <span aria-hidden="true"> · </span>
+              <span>{t.motionLabel}: {paused ? t.motionOff : t.motionOn}</span>
+            </p>
+            {motionButton}
+          </div>
+        </div>
+      )}
+    </header>
+  )
+}
+
+/* Palco desktop: o header é desenhado em 1280 px (layout/content) e reduzido para caber no catálogo. */
+const DESKTOP_FRAME = 1280
+function ScaledDesktopStage({ children }) {
+  const outer = useRef(null)
+  const [scale, setScale] = useState(1)
+  useEffect(() => {
+    const el = outer.current
+    if (!el) return
+    const sync = () => setScale(Math.min(1, el.clientWidth / DESKTOP_FRAME))
+    sync()
+    const ro = new ResizeObserver(sync)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return (
+    <div className="mm-siteheader-stage" ref={outer} style={{ height: 236 * scale }}>
+      <div className="mm-siteheader-frame" style={{ width: DESKTOP_FRAME, transform: `scale(${scale})` }}>{children}</div>
     </div>
   )
 }
 
-export function SiteHeaderShowcase() {
+function useHeaderState() {
   const catalogTheme = useCatalogTheme()
   const [theme, setTheme] = useState(catalogTheme)
   const [lang, setLang] = useState('pt')
   const [paused, setPaused] = useState(false)
-  const [scrolled, setScrolled] = useState(true)
   const [activeRoute, setActiveRoute] = useState('/projetos')
-  const [mobileOpen, setMobileOpen] = useState(true)
-  const headerRef = useRef(null)
-
   useEffect(() => setTheme(catalogTheme), [catalogTheme])
+  return { theme, setTheme, lang, setLang, paused, setPaused, activeRoute, setActiveRoute }
+}
+
+function useCloseDetailsOutside(ref) {
   useEffect(() => {
-    const close = event => {
-      if (!headerRef.current?.contains(event.target)) {
-        headerRef.current?.querySelectorAll('details').forEach(el => { el.open = false })
-      }
-    }
-    const escape = event => {
-      if (event.key === 'Escape') {
-        headerRef.current?.querySelectorAll('details').forEach(el => { el.open = false })
-      }
-    }
+    const closeAll = () => ref.current?.querySelectorAll('details').forEach(el => { el.open = false })
+    const close = event => { if (!ref.current?.contains(event.target)) closeAll() }
+    const escape = event => { if (event.key === 'Escape') closeAll() }
     document.addEventListener('pointerdown', close)
     document.addEventListener('keydown', escape)
-    return () => {
-      document.removeEventListener('pointerdown', close)
-      document.removeEventListener('keydown', escape)
-    }
-  }, [])
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', escape) }
+  }, [ref])
+}
 
-  const t = COPY[lang]
-  const cvFile = lang === 'en' ? 'EN_Mariana-Senciani.pdf' : 'PT_Mariana-Senciani.pdf'
-  const cvHref = portfolio + '/' + cvFile
-  const prevent = route => event => {
-    event.preventDefault()
-    setActiveRoute(route)
-  }
+export function SiteHeaderShowcase() {
+  const state = useHeaderState()
+  const [floating, setFloating] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const ref = useRef(null)
+  useCloseDetailsOutside(ref)
 
   return (
-    <div className="mm-header-showcase" ref={headerRef}>
+    <div className="mm-header-showcase" ref={ref}>
       <div className="mm-showcase-bar">
-        <span className="mm-showcase-hint">Cabeçalho completo do portfólio (<code>HeaderMenu.tsx</code>) — alterna automaticamente para a versão mobile aprovada na largura Mobile.</span>
-        <div className="mm-showcase-toggle" role="group" aria-label="Estado de rolagem do cabeçalho">
-          <button type="button" aria-pressed={!scrolled} onClick={() => setScrolled(false)}>No topo</button>
-          <button type="button" aria-pressed={scrolled} onClick={() => setScrolled(true)}>Rolado (flutuante)</button>
+        <span className="mm-showcase-hint">Mesmo componente do portfólio (<code>HeaderMenu.tsx</code> + <code>site-header.css</code>), conforme o Figma SiteHeader. Na largura Mobile, mostra a barra mobile.</span>
+        <div className="mm-showcase-toggle" role="group" aria-label="Variante do cabeçalho">
+          <button type="button" aria-pressed={!floating} onClick={() => setFloating(false)}>Desktop · Top</button>
+          <button type="button" aria-pressed={floating} onClick={() => setFloating(true)}>Desktop · Floating</button>
         </div>
       </div>
 
-      <PortfolioPreviewSurface theme={theme} paused={paused} className="mm-siteheader-preview-surface">
+      <PortfolioPreviewSurface theme={state.theme} paused={state.paused} className="mm-siteheader-preview-surface">
         <div className="mm-siteheader-desktop-only">
-          <div className="mm-siteheader-stage">
-            <header className={'experience-header wrap ' + (scrolled ? 'is-scrolled' : '')}>
-              <div className="header-full">
-                <a href="#/" onClick={prevent('/')} className="wordmark" aria-label="Mari Mou — início">
-                  mari<span>mou</span><i>✳</i>
-                </a>
-                <nav className="experience-nav" aria-label={t.navAria}>
-                  <a href="#/projetos" onClick={prevent('/projetos')} aria-current={activeRoute === '/projetos' ? 'page' : undefined}>{t.projects}</a>
-                  <a href="#/sobre" onClick={prevent('/sobre')} aria-current={activeRoute === '/sobre' ? 'page' : undefined}>{t.about}</a>
-                  <a href="#/contato" onClick={prevent('/contato')} aria-current={activeRoute === '/contato' ? 'page' : undefined}>{t.contact}</a>
-                </nav>
-                <div className="experience-header-actions">
-                  <a className="pill primary header-talk header-cv" href={cvHref} target="_blank" rel="noreferrer" aria-label={t.cvAria}>
-                    {t.cv}
-                    <Download size={14} />
-                  </a>
-                  <details className="header-dropdown language-selector">
-                    <summary aria-label={t.langAria}>
-                      <LanguageFlag language={lang} />
-                      <ChevronDown size={11} />
-                    </summary>
-                    <div className="header-dropdown-panel">
-                      {LANG_OPTIONS.map(([code, label]) => (
-                        <button
-                          key={code}
-                          type="button"
-                          lang={code}
-                          className="mm-lang-option"
-                          aria-pressed={lang === code}
-                          onClick={event => {
-                            setLang(code)
-                            event.currentTarget.closest('details').open = false
-                          }}
-                        >
-                          <LanguageFlag language={code} />
-                          <span>{label}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </details>
-                  <button
-                    type="button"
-                    className="theme-control"
-                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                    aria-label={theme === 'dark' ? t.light : t.dark}
-                  >
-                    {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-                  </button>
-                  <button
-                    type="button"
-                    className="theme-control motion-control"
-                    onClick={() => setPaused(!paused)}
-                    aria-pressed={paused}
-                    aria-label={paused ? t.resume : t.pause}
-                    title={paused ? t.resume : t.pause}
-                  >
-                    {paused ? <Play size={18} /> : <Pause size={18} />}
-                  </button>
-                </div>
-              </div>
-            </header>
-          </div>
+          <ScaledDesktopStage>
+            <MmSiteHeader variant="desktop" floating={floating} {...state} />
+          </ScaledDesktopStage>
         </div>
-
         <div className="mm-siteheader-mobile-only">
-          <ApprovedMobileHeader
-            theme={theme}
-            setTheme={setTheme}
-            lang={lang}
-            setLang={setLang}
-            paused={paused}
-            setPaused={setPaused}
-            activeRoute={activeRoute}
-            setActiveRoute={setActiveRoute}
-            open={mobileOpen}
-            setOpen={setMobileOpen}
-            scrolled={scrolled}
-          />
+          <div className="mm-mobile-viewport">
+            <MmSiteHeader variant="mobile" floating={floating} menuOpen={mobileOpen} setMenuOpen={setMobileOpen} {...state} />
+          </div>
         </div>
       </PortfolioPreviewSurface>
     </div>
@@ -360,38 +259,25 @@ export function SiteHeaderShowcase() {
 }
 
 export function SiteHeaderMobileShowcase() {
-  const catalogTheme = useCatalogTheme()
-  const [theme, setTheme] = useState(catalogTheme)
-  const [lang, setLang] = useState('pt')
-  const [paused, setPaused] = useState(false)
-  const [activeRoute, setActiveRoute] = useState('/projetos')
+  const state = useHeaderState()
   const [open, setOpen] = useState(true)
-
-  useEffect(() => setTheme(catalogTheme), [catalogTheme])
+  const ref = useRef(null)
+  useCloseDetailsOutside(ref)
 
   return (
-    <div className="mm-mobile-header-showcase">
+    <div className="mm-mobile-header-showcase" ref={ref}>
       <div className="mm-showcase-bar">
-        <span className="mm-showcase-hint">Cabeçalho mobile oficial do Design System Mari Mou · clique no botão superior para abrir ou fechar o modal.</span>
+        <span className="mm-showcase-hint">Cabeçalho mobile do Figma (Mobile Bar e Mobile Menu Open) · use o botão Menu para abrir ou fechar.</span>
         <div className="mm-showcase-toggle" role="group" aria-label="Estado do menu mobile">
-          <button type="button" aria-pressed={open} onClick={() => setOpen(true)}>Menu aberto</button>
-          <button type="button" aria-pressed={!open} onClick={() => setOpen(false)}>Menu fechado</button>
+          <button type="button" aria-pressed={!open} onClick={() => setOpen(false)}>Mobile · Bar</button>
+          <button type="button" aria-pressed={open} onClick={() => setOpen(true)}>Mobile · Menu Open</button>
         </div>
       </div>
 
-      <PortfolioPreviewSurface theme={theme} paused={paused} className="mm-mobile-frame-surface mm-mobile-single-surface">
-        <ApprovedMobileHeader
-          theme={theme}
-          setTheme={setTheme}
-          lang={lang}
-          setLang={setLang}
-          paused={paused}
-          setPaused={setPaused}
-          activeRoute={activeRoute}
-          setActiveRoute={setActiveRoute}
-          open={open}
-          setOpen={setOpen}
-        />
+      <PortfolioPreviewSurface theme={state.theme} paused={state.paused} className="mm-mobile-frame-surface mm-mobile-single-surface">
+        <div className="mm-mobile-viewport">
+          <MmSiteHeader variant="mobile" menuOpen={open} setMenuOpen={setOpen} {...state} />
+        </div>
       </PortfolioPreviewSurface>
     </div>
   )

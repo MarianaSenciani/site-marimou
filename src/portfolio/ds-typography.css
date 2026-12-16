@@ -1,0 +1,345 @@
+/* Adequação tipográfica ao Design System Mari Mou (Figma "Site Mari Mou", frames desktop 1440).
+   Cada bloco aplica um estilo de texto do DS (tokens --mm-text-* em Design System/src/tokens.css)
+   aos componentes do portfólio. Vale a partir de 1024 px; abaixo disso, os ajustes mobile atuais
+   continuam valendo até existir referência mobile no Figma. */
+
+@media (min-width: 1024px) {
+
+  /* Display/Hero Desktop (170): o tamanho já é fluido; o tracking segue o estilo do Figma */
+  html body .portfolio-site.experience-site .hero-first-title {
+    letter-spacing: var(--mm-text-hero-track) !important;
+  }
+
+  /* Display/Scene (64) */
+  html body .portfolio-site.experience-site :is(
+    .standard-project-case .case-opening-title,
+    .livo-case .case-opening-title,
+    .case-principle-title,
+    .sc-campaign-info strong,
+    .sc-impact .sc-metric > strong,
+    .sc-mobile-copy .sc-metric > strong
+  ) {
+    font-family: var(--mm-display) !important;
+    font-size: var(--mm-text-scene-size) !important;
+    line-height: var(--mm-text-scene-line) !important;
+    letter-spacing: var(--mm-text-scene-track) !important;
+    font-weight: var(--mm-text-scene-weight) !important;
+  }
+
+  /* Heading/Section H2 (42) */
+  html body .portfolio-site.experience-site :is(
+    .hero-first-role,
+    .hero-first-prompt,
+    .experience-section-heading h2,
+    .process-heading h2,
+    .beyond-copy h2,
+    .recommendations > h2,
+    .contact-copy h2,
+    .footer-brand h2,
+    .public-page-heading h1,
+    .project-index-title,
+    .about-v1-copy h1,
+    .photo-story-copy h2,
+    .sicredi-case .case-opening-title,
+    .sc-title,
+    .sc-architecture-copy article h3,
+    .standard-project-case .case-opening-highlights strong,
+    .livo-case .case-opening-highlights strong,
+    .case-standard-chapter h2,
+    .case-reflection h2,
+    .lwsa-press-copy h3,
+    .lv-title,
+    .lv-home-stage strong,
+    .lv-checkout h3
+  ) {
+    font-family: var(--mm-display) !important;
+    font-size: var(--mm-text-h2-size) !important;
+    line-height: var(--mm-text-h2-line) !important;
+    letter-spacing: var(--mm-text-h2-track) !important;
+    font-weight: var(--mm-text-h2-weight) !important;
+  }
+
+  /* Heading/Card H3 (28) */
+  html body .portfolio-site.experience-site :is(
+    .sc-months article h3,
+    .sc-persona-top h3,
+    .lwsa-active-name,
+    .lv-roadmap-columns h3,
+    .case-next a
+  ) {
+    font-family: var(--mm-display) !important;
+    font-size: var(--mm-text-h3-size) !important;
+    line-height: var(--mm-text-h3-line) !important;
+    letter-spacing: var(--mm-text-h3-track) !important;
+    font-weight: var(--mm-text-h3-weight) !important;
+  }
+
+  /* Heading/Subheading H4 (22) */
+  html body .portfolio-site.experience-site :is(
+    .curated-case h3,
+    .curated-case .case-title-line,
+    .roadmap-stage h3,
+    .about-v1-polaroid.is-main figcaption strong,
+    .career-entry h3,
+    .case-opening-summary h2,
+    .sc-insights h3,
+    .sc-iteration h3,
+    .case-insight-card h3,
+    .lv-evidence h3
+  ) {
+    font-family: var(--mm-display) !important;
+    font-size: var(--mm-text-h4-size) !important;
+    line-height: var(--mm-text-h4-line) !important;
+    letter-spacing: var(--mm-text-h4-track) !important;
+    font-weight: var(--mm-text-h4-weight) !important;
+  }
+
+  /* Heading/Quote (20) */
+  html body .portfolio-site.experience-site .testimonial-quote p {
+    font-family: var(--mm-display) !important;
+    font-size: var(--mm-text-quote-size) !important;
+    line-height: var(--mm-text-quote-line) !important;
+    letter-spacing: var(--mm-text-quote-track) !important;
+    font-weight: var(--mm-text-quote-weight) !important;
+  }
+
+  /* Body/Large (18) */
+  html body .portfolio-site.experience-site :is(
+    .hero-first-description,
+    .experience-section-heading > p,
+    .process-heading .section-intro,
+    .beyond-copy > p,
+    .public-page-heading > p,
+    .about-hero-lead,
+    .photo-story-copy p,
+    .sicredi-case .case-opening-subtitle,
+    .case-principle-lead,
+    .sc-interview-count > span
+  ) {
+    font-family: var(--mm-body) !important;
+    font-size: var(--mm-text-body-lg-size) !important;
+    line-height: var(--mm-text-body-lg-line) !important;
+    letter-spacing: 0 !important;
+    font-weight: 400 !important;
+  }
+
+  /* Body/Base (16) */
+  html body .portfolio-site.experience-site :is(
+    .sc-hypothesis-note p,
+    .sc-insights p,
+    .sc-architecture-copy article p,
+    .sc-impact-box p,
+    .lwsa-press-copy > p:not(.lwsa-press-eyebrow),
+    .lv-decision-line p,
+    .lv-checkout p:not(.lv-small, .lv-section-index),
+    .lv-closing p:not(.lv-section-index)
+  ) {
+    font-family: var(--mm-body) !important;
+    font-size: var(--mm-text-body-size) !important;
+    line-height: var(--mm-text-body-line) !important;
+    letter-spacing: 0 !important;
+    font-weight: 400 !important;
+  }
+
+  /* Body/Small (14) */
+  html body .portfolio-site.experience-site :is(
+    .roadmap-stage > p,
+    .about-v1-polaroid.is-main .polaroid-line,
+    .career-entry p,
+    .case-opening-kicker,
+    .standard-project-case .case-opening-subtitle,
+    .livo-case .case-opening-subtitle,
+    .case-opening-facts dd,
+    .case-opening-summary p,
+    .case-opening-highlights p,
+    .sc-lead,
+    .sc-months article p,
+    .sc-persona p,
+    .sc-persona li,
+    .sc-flow li span:last-child,
+    .sc-flow-routes small,
+    .sc-scene-note,
+    .sc-campaign-info p,
+    .sc-impact .sc-metric > span,
+    .sc-mobile-copy .sc-metric > span,
+    .sc-iteration p,
+    .case-standard-chapter > div > p,
+    .case-insight-card p,
+    .lwsa-documentary-photo figcaption,
+    .progressive-carousel-captions button > span:not(.progressive-carousel-timer),
+    .lwsa-press-eyebrow,
+    .case-reflection-copy,
+    .lv-roadmap-columns p,
+    .lv-evidence p,
+    .lv-audit-details div > p,
+    .lv-audit-details div > span,
+    .lv-section-intro p,
+    .lv-pair-card figcaption .lv-small
+  ) {
+    font-family: var(--mm-body) !important;
+    font-size: var(--mm-text-body-sm-size) !important;
+    line-height: var(--mm-text-body-sm-line) !important;
+    letter-spacing: 0 !important;
+    font-weight: 400 !important;
+  }
+
+  /* Body/Caption (12) */
+  html body .portfolio-site.experience-site :is(
+    .curated-case .case-outcome span,
+    .phase-label,
+    .process-stage strong,
+    .process-stage p,
+    .physical-badge-hint,
+    .testimonial-counter,
+    .testimonial-attribution strong,
+    .testimonial-attribution span,
+    .footer-column a,
+    .footer-bottom span,
+    .index-back-link,
+    .polaroid-mini-caption span,
+    .polaroid-years,
+    .career-date,
+    .career-context,
+    .case-opening-facts dt,
+    .sc-safari-address,
+    .lwsa-mac-address,
+    .sc-months article button span,
+    .sc-persona-top span,
+    .sc-persona-top small,
+    .sc-flow li span:first-child,
+    .sc-flow-routes p,
+    .sc-architecture-head .sc-lead,
+    .sc-campaigns > .sc-lead,
+    .sc-mobile-copy .sc-lead,
+    .sc-campaign-info span,
+    .sc-next,
+    .sc-hero-metrics .sc-metric > span,
+    .lwsa-self-note,
+    .lwsa-team-scene figcaption,
+    .lwsa-laptop-stage figcaption,
+    .lv-hero-stamp span,
+    .lv-audit-details div > strong,
+    .lv-research-note,
+    .lv-home-stage p,
+    .lv-pair-card figcaption p:not(.lv-small),
+    .lv-checkout .lv-small,
+    .lv-causality,
+    .contact-lead,
+    .lv-roadmap-marker span
+  ) {
+    font-family: var(--mm-body) !important;
+    font-size: var(--mm-text-caption-size) !important;
+    line-height: var(--mm-text-caption-line) !important;
+    letter-spacing: 0 !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+  }
+
+  /* UI/Eyebrow (11) */
+  html body .portfolio-site.experience-site :is(
+    .curated-case .case-focus,
+    .footer-column strong,
+    .sc-impact-box > span,
+    .lv-hero-art-label,
+    .lv-evidence small,
+    .lv-home-stage span,
+    .lv-pair-card figcaption span,
+    .lv-decision-line span,
+    .lv-section-index,
+    .lv-result-numbers span
+  ) {
+    font-family: var(--mm-body) !important;
+    font-size: var(--mm-text-eyebrow-size) !important;
+    line-height: var(--mm-text-eyebrow-line) !important;
+    letter-spacing: var(--mm-text-eyebrow-track) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+  }
+
+  /* UI/Badge SM (11) */
+  html body .portfolio-site.experience-site :is(
+    .curated-case .case-editorial-meta > span,
+    .career-entry .case-tags span,
+    .sc-months li span,
+    .lv-roadmap-columns li span
+  ) {
+    font-family: var(--mm-body) !important;
+    font-size: var(--mm-text-badge-sm-size) !important;
+    line-height: var(--mm-text-badge-sm-line) !important;
+    letter-spacing: 0 !important;
+    font-weight: 600 !important;
+  }
+
+  /* UI/Badge & Pill (13) */
+  html body .portfolio-site.experience-site :is(
+    .public-project-filters button,
+    .process-tags span,
+    .case-reading-nav a,
+    .case-principle-pill span,
+    .lwsa-active-badge-count
+  ) {
+    font-family: var(--mm-body) !important;
+    font-size: var(--mm-text-pill-size) !important;
+    line-height: var(--mm-text-pill-line) !important;
+    letter-spacing: 0 !important;
+    font-weight: 600 !important;
+  }
+
+  /* UI/Field Label (14) */
+  html body .portfolio-site.experience-site :is(
+    .sc-interview-count > p,
+    .sc-flow h3,
+    .lv-audit-details > h3
+  ) {
+    font-family: var(--mm-body) !important;
+    font-size: var(--mm-text-label-size) !important;
+    line-height: var(--mm-text-label-line) !important;
+    letter-spacing: 0 !important;
+    font-weight: 500 !important;
+  }
+
+  /* Buttons · Primary (Small 32 / Medium 40 / Large 48) */
+  html body .portfolio-site.experience-site :is(
+    .curated-case .case-card-cta,
+    .about-timeline-link,
+    .sc-campaign-tabs button
+  ) {
+    font-family: var(--mm-body) !important;
+    font-size: var(--mm-text-button-sm-size) !important;
+    line-height: var(--mm-text-button-sm-line) !important;
+    letter-spacing: 0 !important;
+    font-weight: 600 !important;
+  }
+  html body .portfolio-site.experience-site :is(
+    .hero-first-action .pill,
+    .all-projects-link.pill,
+    .beyond-copy .pill,
+    .about-cv-bar .pill,
+    .sc-ending .pill,
+    .lwsa-press-copy .pill,
+    .lv-closing .pill
+  ) {
+    height: var(--mm-control-md) !important;
+    padding: 0 var(--mm-space-20) !important;
+    gap: var(--mm-space-sm) !important;
+    font-size: var(--mm-text-button-md-size) !important;
+    line-height: var(--mm-text-button-md-line) !important;
+    letter-spacing: 0 !important;
+    font-weight: 600 !important;
+  }
+  html body .portfolio-site.experience-site .contact-copy .pill {
+    height: var(--mm-control-lg) !important;
+    padding: 0 var(--mm-space-lg) !important;
+    gap: var(--mm-space-sm) !important;
+    font-size: var(--mm-text-button-lg-size) !important;
+    line-height: var(--mm-text-button-lg-line) !important;
+    letter-spacing: 0 !important;
+    font-weight: 600 !important;
+  }
+
+  /* Notas curtas sob títulos do Sicredi usam Caption (vence o Body/Small de .sc-lead) */
+  html body .portfolio-site.experience-site.experience-site :is(.sc-architecture-head, .sc-campaigns, .sc-mobile-copy) > .sc-lead.sc-lead {
+    font-size: var(--mm-text-caption-size) !important;
+    line-height: var(--mm-text-caption-line) !important;
+  }
+}
