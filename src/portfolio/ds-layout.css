@@ -1,6 +1,6 @@
-/* Adequação de layout ao Figma "Marimou - portfolio - site" (Início · 1440 px, node 55:2)
-   e aos tokens --mm-space-* (Design System/src/tokens.css).
-   A Hero mantém a proposta do código da Mariana; todas as demais seções da Home seguem fielmente o Figma. */
+/* Adequação de layout e espaçamentos ao Design System Mari Mou (Design System/src/tokens.css),
+   calibrada para visualização 100% do viewport (desktop e notebook) com largura total em "Como eu trabalho".
+   A Hero mantém exatamente a proposta definida no código pela Mariana. */
 
 @media (min-width: 1024px) {
 
@@ -61,14 +61,23 @@
   html body .portfolio-site.experience-site .hero-option-1 .tools-orbit .orbit-tool { width: 64px !important; }
   html body .portfolio-site.experience-site .hero-option-1 :is(.orbit-tool > img, .tool-model) { width: 60px !important; height: 60px !important; }
 
-  /* Home · Projetos de destaque (Figma 90:3081 / 90:3083):
-     título + subtítulo centralizados (gap 4), 3 cards de 553 px (radius 22, borda #596c32,
-     gap-x 31), painel interno escuro (#23271c, radius 15, px 24 py 22, row-gap 16),
-     métrica em H3 (28/33) e CTA sem linha divisória; botão primário abaixo com gap 36. */
-  html body .portfolio-site.experience-site #projetos {
-    min-height: 810px !important;
+  /* Home · Projetos de destaque:
+     centralizado em 100% do viewport (100svh) com respiro superior/inferior e espaçamentos enxutos. */
+  html body .portfolio-site.experience-site .projects-viewport {
+    min-height: 100svh !important;
     max-height: none !important;
-    padding-block: 74px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding-top: 84px !important;
+    padding-bottom: var(--mm-space-xl) !important;
+  }
+  html body .portfolio-site.experience-site #projetos {
+    min-height: 0 !important;
+    max-height: none !important;
+    padding-block: 0 !important;
+    gap: 0 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -81,7 +90,7 @@
     justify-content: center !important;
     text-align: center !important;
     gap: var(--mm-space-xs) !important;
-    margin-bottom: 36px !important;
+    margin-bottom: var(--mm-space-lg) !important;
   }
   html body .portfolio-site.experience-site #projetos .experience-section-heading h2 {
     max-width: none !important;
@@ -96,31 +105,31 @@
     width: 100% !important;
     margin-top: 0 !important;
     padding-top: 0 !important;
-    column-gap: 31px !important;
-    row-gap: 23px !important;
+    column-gap: var(--mm-space-lg) !important;
+    row-gap: var(--mm-space-lg) !important;
   }
   html body .portfolio-site.experience-site .curated-case.curated-case-editorial {
     position: relative !important;
-    min-height: 553px !important;
-    height: 553px !important;
+    min-height: 452px !important;
+    height: 452px !important;
     border: var(--mm-stroke-thin) solid #596c32 !important;
-    border-radius: 22px !important;
+    border-radius: var(--mm-radius-card) !important;
     overflow: hidden !important;
   }
   html body .portfolio-site.experience-site .curated-case.curated-case-editorial .curated-case-copy {
     position: absolute !important;
-    left: 12px !important;
-    right: 12px !important;
-    bottom: 12px !important;
+    left: var(--mm-space-12) !important;
+    right: var(--mm-space-12) !important;
+    bottom: var(--mm-space-12) !important;
     top: auto !important;
     margin: 0 !important;
-    min-height: 277px !important;
-    padding: 22px 24px !important;
+    min-height: 220px !important;
+    padding: var(--mm-space-20) !important;
     background: var(--mm-surface) !important;
-    border-radius: 15px !important;
+    border-radius: var(--mm-radius-lg) !important;
     display: grid !important;
     grid-template-rows: auto auto auto auto !important;
-    row-gap: var(--mm-space-md) !important;
+    row-gap: var(--mm-space-12) !important;
     align-content: space-between !important;
   }
   html body .portfolio-site.experience-site .curated-case.curated-case-editorial :is(h3, .case-outcome) {
@@ -135,7 +144,7 @@
   html body .portfolio-site.experience-site .curated-case.curated-case-editorial .case-outcome > span {
     display: block !important;
     margin-top: 0 !important;
-    padding-top: var(--mm-space-6) !important;
+    padding-top: var(--mm-space-xs) !important;
     color: var(--mm-muted) !important;
   }
   html body .portfolio-site.experience-site .curated-case.curated-case-editorial .case-card-cta {
@@ -150,16 +159,17 @@
     color: var(--mm-accent-text) !important;
   }
   html body .portfolio-site.experience-site #projetos .all-projects-link.pill {
-    margin-top: 36px !important;
+    margin-top: var(--mm-space-lg) !important;
   }
 
-  /* Home · Como eu trabalho (Figma 55:603 / 55:245):
-     3 cards de 437 px (gap 20, padding 22, radius 19, borda #a6bb6133),
-     caixa do ícone 47×47 (radius 13), lista com divisórias e badges pill lime DS (h 26). */
+  /* Home · Como eu trabalho:
+     centralizado em 100svh; cards ocupam 100% da largura do container (.wrap / 1280px). */
   html body .portfolio-site.experience-site .process-experience {
-    min-height: 810px !important;
+    min-height: 100svh !important;
     max-height: none !important;
-    padding-block: 115px !important;
+    box-sizing: border-box !important;
+    padding-top: 84px !important;
+    padding-bottom: var(--mm-space-xl) !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
@@ -171,57 +181,66 @@
     margin-inline: auto !important;
   }
   html body .portfolio-site.experience-site .process-heading .section-intro {
-    margin-top: 0 !important;
+    margin-top: var(--mm-space-xs) !important;
   }
   html body .portfolio-site.experience-site .process-roadmap {
     max-width: var(--mm-layout-content) !important;
     width: 100% !important;
-    margin: 35px auto 0 !important;
-    gap: var(--mm-space-20) !important;
+    margin: var(--mm-space-lg) auto 0 !important;
+    gap: var(--mm-space-lg) !important;
   }
   html body .portfolio-site.experience-site .roadmap-stage {
-    min-height: 437px !important;
-    padding: 22px !important;
-    border-radius: 19px !important;
+    min-height: 0 !important;
+    padding: var(--mm-space-lg) !important;
+    border-radius: var(--mm-radius-card) !important;
     background: color-mix(in srgb, var(--mm-surface) 94%, transparent) !important;
     border: var(--mm-stroke-thin) solid #a6bb6133 !important;
     display: flex !important;
     flex-direction: column !important;
   }
   html body .portfolio-site.experience-site .process-card-top {
-    min-height: 58px !important;
+    min-height: 52px !important;
     margin-bottom: 0 !important;
   }
   html body .portfolio-site.experience-site .process-card-top .process-card-icon {
-    width: 47px !important;
-    height: 47px !important;
-    border-radius: 13px !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: var(--mm-radius-12) !important;
     background: var(--mm-page) !important;
     border: var(--mm-stroke-thin) solid #a6bb6133 !important;
+    color: var(--mm-accent-text) !important;
+  }
+  html body .portfolio-site.experience-site .roadmap-stage:is(:hover, :focus-within) .process-card-top .process-card-icon {
+    background: var(--mm-accent) !important;
+    border-color: var(--mm-accent) !important;
+    color: var(--mm-on-accent) !important;
+  }
+  html body .portfolio-site.experience-site .roadmap-stage:is(:hover, :focus-within) .process-card-icon svg.mm-bespoke-svg {
+    animation: none !important;
   }
   html body .portfolio-site.experience-site .roadmap-stage h3 {
-    margin: 10px 0 13px !important;
+    margin: var(--mm-space-sm) 0 var(--mm-space-10) !important;
   }
   html body .portfolio-site.experience-site .roadmap-stage > p {
     margin: 0 !important;
   }
   html body .portfolio-site.experience-site .process-stage-list {
-    margin: 17px 0 0 !important;
+    margin: var(--mm-space-md) 0 0 !important;
     border-top: var(--mm-stroke-thin) solid #a6bb6133 !important;
   }
   html body .portfolio-site.experience-site .process-stage {
-    padding: 10px 0 !important;
+    padding: var(--mm-space-10) 0 !important;
     border-bottom: var(--mm-stroke-thin) solid #a6bb6133 !important;
   }
   html body .portfolio-site.experience-site .process-stage strong {
     color: var(--mm-text) !important;
   }
   html body .portfolio-site.experience-site .process-stage p {
-    margin: 5px 0 0 !important;
+    margin: var(--mm-space-xs) 0 0 !important;
   }
   html body .portfolio-site.experience-site .process-tags {
     margin-top: auto !important;
-    padding-top: 18px !important;
+    padding-top: var(--mm-space-md) !important;
     display: flex !important;
     flex-wrap: wrap !important;
     gap: var(--mm-space-sm) !important;
@@ -241,29 +260,49 @@
     background: color-mix(in srgb, var(--mm-accent) 24%, var(--mm-surface)) !important;
   }
 
-  /* Home · Além das entregas (Figma 55:604 / 55:377):
-     crachá 400 px à esquerda, texto 704 px à direita, gap 32 entre título, parágrafos e botão. */
+  /* Home · Além das entregas:
+     centralizado em 100svh; legenda "Puxe e solte para descobrir" a 16px abaixo do crachá. */
   html body .portfolio-site.experience-site .beyond-experience {
-    min-height: 810px !important;
+    min-height: 100svh !important;
     max-height: none !important;
-    grid-template-columns: 400px minmax(0, 704px) !important;
-    gap: 0 !important;
-    padding: 115px 56px !important;
-    justify-content: start !important;
+    box-sizing: border-box !important;
+    grid-template-columns: 360px minmax(0, 680px) !important;
+    gap: var(--mm-space-2xl) !important;
+    padding: 84px var(--mm-space-xl) var(--mm-space-xl) !important;
+    justify-content: center !important;
+    align-content: center !important;
     align-items: center !important;
   }
+  html body .portfolio-site.experience-site .physical-badge {
+    width: 360px !important;
+    height: 496px !important;
+  }
+  html body .portfolio-site.experience-site .physical-badge-card {
+    top: 112px !important;
+    width: 260px !important;
+    height: 325px !important;
+    margin-left: -130px !important;
+  }
+  html body .portfolio-site.experience-site .physical-badge-hint {
+    top: 453px !important;
+    bottom: auto !important;
+    min-height: 0 !important;
+  }
   html body .portfolio-site.experience-site .beyond-copy > h2 { max-width: none !important; white-space: nowrap; }
-  html body .portfolio-site.experience-site .beyond-copy > p { max-width: none !important; margin-top: var(--mm-space-md) !important; }
-  html body .portfolio-site.experience-site .beyond-copy > h2 + p { margin-top: var(--mm-space-32) !important; }
-  html body .portfolio-site.experience-site .beyond-copy .pill { margin-top: var(--mm-space-32) !important; }
+  html body .portfolio-site.experience-site .beyond-copy > p { max-width: none !important; margin-top: var(--mm-space-12) !important; }
+  html body .portfolio-site.experience-site .beyond-copy > h2 + p { margin-top: var(--mm-space-20) !important; }
+  html body .portfolio-site.experience-site .beyond-copy .pill { margin-top: var(--mm-space-lg) !important; }
 
-  /* Home · Recomendações (Figma 55:605 / 55:422):
-     título centralizado, numeral 309 px atrás da citação de 850 px (Alexandria Regular 20/30),
-     atribuição com avatar 54 px (gap 13) e controles com setas BackToTop (46 px, borda 1.25px accent). */
+  /* Home · Recomendações:
+     centralizado em 100svh, mantendo distância enxuta entre título, citação e controles. */
   html body .portfolio-site.experience-site .recommendations {
-    min-height: 810px !important;
+    min-height: 100svh !important;
     max-height: none !important;
-    padding-block: 115px 90px !important;
+    box-sizing: border-box !important;
+    display: grid !important;
+    align-content: center !important;
+    padding-top: 84px !important;
+    padding-bottom: var(--mm-space-xl) !important;
   }
   html body .portfolio-site.experience-site .recommendations > h2 {
     max-width: none !important;
@@ -274,19 +313,19 @@
     position: relative !important;
     display: block !important;
     min-height: 0 !important;
-    margin-top: var(--mm-space-sm) !important;
-    padding: 68px 0 0 235px !important;
+    margin-top: var(--mm-space-lg) !important;
+    padding: var(--mm-space-lg) 0 0 200px !important;
   }
   html body .portfolio-site.experience-site .testimonial-number {
     position: absolute !important;
-    top: 0;
-    left: 93px;
+    top: -26px !important;
+    left: 72px !important;
     z-index: 0;
     font-family: var(--mm-display) !important;
-    font-size: 309px !important;
+    font-size: 240px !important;
     font-weight: 200 !important;
-    line-height: 279px !important;
-    letter-spacing: -27.8px !important;
+    line-height: 220px !important;
+    letter-spacing: -20px !important;
     color: color-mix(in srgb, var(--mm-text) 5%, var(--mm-page)) !important;
     opacity: 1 !important;
     pointer-events: none;
@@ -294,28 +333,28 @@
   html body .portfolio-site.experience-site .testimonial-story {
     position: relative;
     z-index: 1;
-    max-width: 850px;
+    max-width: 820px;
     padding: 0 !important;
   }
   html body .portfolio-site.experience-site .testimonial-quote,
   html body .portfolio-site.experience-site .testimonial-quote p { color: var(--mm-text) !important; }
-  html body .portfolio-site.experience-site .testimonial-quote { display: grid; gap: var(--mm-space-md); }
+  html body .portfolio-site.experience-site .testimonial-quote { display: grid; gap: var(--mm-space-12); }
   html body .portfolio-site.experience-site .testimonial-quote p { margin: 0 !important; }
   html body .portfolio-site.experience-site .testimonial-attribution {
-    gap: 13px !important;
+    gap: var(--mm-space-12) !important;
     margin-top: var(--mm-space-md) !important;
     align-items: center;
   }
   html body .portfolio-site.experience-site .testimonial-attribution strong { color: var(--mm-text) !important; font-weight: 400 !important; }
   html body .portfolio-site.experience-site .testimonial-controls {
-    margin: 50px 106px 0 !important;
+    margin: var(--mm-space-lg) 72px 0 !important;
     width: auto !important;
     align-items: center;
   }
-  html body .portfolio-site.experience-site .testimonial-arrows { gap: var(--mm-space-14) !important; }
+  html body .portfolio-site.experience-site .testimonial-arrows { gap: var(--mm-space-12) !important; }
   html body .portfolio-site.experience-site .testimonial-arrows button {
-    width: 46px !important;
-    height: 46px !important;
+    width: 44px !important;
+    height: 44px !important;
     border: 1.25px solid var(--mm-accent) !important;
     border-radius: var(--mm-radius-pill) !important;
     background: var(--mm-surface) !important;
@@ -326,55 +365,66 @@
     background: var(--mm-raised) !important;
   }
 
-  /* Home · Contato (Figma 90:3501 / 90:3502):
-     celular 320 px à esquerda, gap 80, coluna de texto 741 px com título H2, parágrafo 18/28 (gap 32)
-     e botão pílula h 40 px 20 texto 18/22 (gap 32). */
+  /* Home · Contato:
+     celular Android idêntico ao .sc-phone do Sicredi (9/19.5, até 258×559px) + coluna de texto mais larga (660px), centralizados em 100svh. */
   html body .portfolio-site.experience-site .contact-redesign {
-    min-height: 810px !important;
-    padding: 115px 56px !important;
+    min-height: 100svh !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 102px var(--mm-space-xl) var(--mm-space-lg) !important;
   }
   html body .portfolio-site.experience-site .contact-composition {
-    grid-template-columns: 320px minmax(0, 1fr) !important;
-    gap: 80px !important;
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 660px) !important;
+    justify-content: center !important;
+    gap: var(--mm-space-xl) !important;
     align-items: center !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+  }
+  html body .portfolio-site.experience-site .contact-phone-scene {
+    width: clamp(232px, calc((100svh - 144px) * 9 / 19.5), 258px) !important;
   }
   html body .portfolio-site.experience-site .contact-copy {
-    max-width: 741px !important;
+    max-width: 660px !important;
     width: 100% !important;
   }
   html body .portfolio-site.experience-site .contact-copy h2 { max-width: none !important; }
   html body .portfolio-site.experience-site .contact-copy :is(.contact-lead, p) {
     max-width: none !important;
-    margin-top: var(--mm-space-32) !important;
+    margin-top: var(--mm-space-20) !important;
     margin-bottom: 0 !important;
   }
   html body .portfolio-site.experience-site .contact-copy .pill {
-    margin-top: var(--mm-space-32) !important;
+    margin-top: var(--mm-space-lg) !important;
     height: var(--mm-control-md) !important;
     padding: 0 var(--mm-space-20) !important;
   }
 
-  /* Home · Rodapé (Figma 55:607):
-     altura 330 px, pt 54 pb 28, grid 3 colunas (gap 45), h2 pt 25 pb 20, links gap 14. */
+  /* Home · Rodapé */
   html body .portfolio-site.experience-site .site-footer {
-    min-height: 330px !important;
-    padding: 54px 0 28px !important;
+    min-height: 280px !important;
+    padding: var(--mm-space-xl) 0 var(--mm-space-lg) !important;
   }
   html body .portfolio-site.experience-site .footer-brand h2 {
-    margin: 25px 0 20px !important;
+    margin: var(--mm-space-20) 0 var(--mm-space-md) !important;
   }
   html body .portfolio-site.experience-site .footer-column {
     padding-top: var(--mm-space-sm) !important;
-    gap: 18px !important;
+    gap: var(--mm-space-md) !important;
   }
   html body .portfolio-site.experience-site .footer-column strong {
     margin-bottom: var(--mm-space-sm) !important;
   }
   html body .portfolio-site.experience-site .footer-column a {
-    gap: var(--mm-space-14) !important;
+    gap: var(--mm-space-12) !important;
   }
 
-  /* Sobre · topo (Figma 43:2): texto de 526 px recuado 72 px, gap 64, pilha de fotos 547 px */
+  /* Sobre · topo */
   html body .portfolio-site.experience-site .about-hero-v1 {
     grid-template-columns: 598px 547px !important;
     gap: var(--mm-space-2xl) !important;
@@ -384,17 +434,17 @@
     max-width: 598px !important;
   }
   html body .portfolio-site.experience-site .about-v1-copy > :is(h1, p) { max-width: 526px !important; }
-  html body .portfolio-site.experience-site .about-hero-lead { margin-top: var(--mm-space-32) !important; }
+  html body .portfolio-site.experience-site .about-hero-lead { margin-top: var(--mm-space-lg) !important; }
   html body .portfolio-site.experience-site :is(.about-v1-copy, .photo-story-copy) .about-cv-bar {
-    margin-top: var(--mm-space-32) !important;
-    gap: var(--mm-space-20) !important;
+    margin-top: var(--mm-space-lg) !important;
+    gap: var(--mm-space-md) !important;
     align-items: center;
   }
 
   /* Sobre · linha do tempo */
   html body .portfolio-site.experience-site .career-entry {
     grid-template-columns: 244px 690px !important;
-    gap: 26px !important;
+    gap: var(--mm-space-lg) !important;
   }
   html body .portfolio-site.experience-site .career-date { text-align: right !important; }
 
@@ -406,9 +456,9 @@
   }
   html body .portfolio-site.experience-site .photo-story-copy { padding-left: 85px !important; }
   html body .portfolio-site.experience-site .photo-story-copy > :is(h2, p) { max-width: 590px !important; }
-  html body .portfolio-site.experience-site .photo-story-copy > p { margin-top: var(--mm-space-32) !important; min-height: 112px !important; }
+  html body .portfolio-site.experience-site .photo-story-copy > p { margin-top: var(--mm-space-lg) !important; min-height: 96px !important; }
 
-  /* Projetos (Figma 41:2): cabeçalho centralizado; "Explorar projetos" e filtros na mesma linha */
+  /* Projetos */
   html body .portfolio-site.experience-site .public-projects {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -435,9 +485,53 @@
     justify-self: end;
   }
   html body .portfolio-site.experience-site .public-projects > .curated-case-grid {
-    margin-top: 56px !important;
-    column-gap: 31px !important;
-    row-gap: 23px !important;
+    margin-top: var(--mm-space-xl) !important;
+    column-gap: var(--mm-space-lg) !important;
+    row-gap: var(--mm-space-lg) !important;
+  }
+}
+
+/* Ajuste fino em notebooks com altura útil <= 760px (ex.: 1366×768 com abas e barra de tarefas) */
+@media (min-width: 1024px) and (max-height: 760px) {
+  html body .portfolio-site.experience-site :is(#projetos, #processo, #historia, #recomendacoes, #contato) {
+    scroll-margin-top: 76px !important;
+  }
+  html body .portfolio-site.experience-site .projects-viewport,
+  html body .portfolio-site.experience-site .process-experience,
+  html body .portfolio-site.experience-site .beyond-experience,
+  html body .portfolio-site.experience-site .recommendations {
+    min-height: 100svh !important;
+    padding-top: 80px !important;
+    padding-bottom: var(--mm-space-xl) !important;
+  }
+  html body .portfolio-site.experience-site .contact-redesign {
+    min-height: 100svh !important;
+    padding-top: 102px !important;
+    padding-bottom: var(--mm-space-lg) !important;
+  }
+  html body .portfolio-site.experience-site #projetos .experience-section-heading {
+    margin-bottom: var(--mm-space-md) !important;
+  }
+  html body .portfolio-site.experience-site .curated-case.curated-case-editorial {
+    min-height: 382px !important;
+    height: 382px !important;
+  }
+  html body .portfolio-site.experience-site .curated-case.curated-case-editorial .curated-case-copy {
+    min-height: 188px !important;
+    padding: var(--mm-space-md) var(--mm-space-20) !important;
+    row-gap: var(--mm-space-sm) !important;
+  }
+  html body .portfolio-site.experience-site #projetos .all-projects-link.pill {
+    margin-top: var(--mm-space-md) !important;
+  }
+  html body .portfolio-site.experience-site .process-roadmap {
+    margin-top: var(--mm-space-md) !important;
+  }
+  html body .portfolio-site.experience-site .roadmap-stage {
+    padding: var(--mm-space-20) !important;
+  }
+  html body .portfolio-site.experience-site .process-card-top {
+    min-height: 46px !important;
   }
 }
 

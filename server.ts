@@ -1,4 +1,5 @@
 import express from "express";
+import { createServer as createHttpServer } from "node:http";
 import path from "path";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import multer from "multer";
@@ -301,11 +302,13 @@ ${pdfText}`;
   });
 
 
+  const httpServer = createHttpServer(app);
+
   // Vite middleware for development
   if (!production) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: { server: httpServer } },
       appType: "spa",
     });
     app.use(vite.middlewares);
@@ -317,14 +320,13 @@ ${pdfText}`;
     });
   }
 
-  app.listen(PORT, "127.0.0.1", (error?: Error) => {
-    if (error) {
-      console.error(`Could not start local server on port ${PORT}:`, error.message);
-      process.exitCode = 1;
-      return;
-    }
+  httpServer.listen(PORT, "127.0.0.1", () => {
     console.log(`Server running on http://localhost:${PORT}`);
     appLog.info('server_started', { port: PORT, production });
+  });
+  httpServer.on('error', (error: Error) => {
+    console.error(`Could not start local server on port ${PORT}:`, error.message);
+    process.exitCode = 1;
   });
 }
 

@@ -339,10 +339,10 @@ html.lenis { scroll-behavior: auto; }
 }
 
 /* =========================================================================
-   NOTEBOOK & LAPTOP ADAPTIVE FIT (Lenovo, Dell, MacBook with height <= 820px)
-   Ensures every home chapter fits 100% in viewport at 100% zoom without clipping.
+   NOTEBOOK & LAPTOP ADAPTIVE FIT (tablet/janela 801px–1023px com altura <= 820px)
+   Em >= 1024px o layout e a tipografia seguem exclusivamente ds-typography.css e ds-layout.css.
    ========================================================================= */
-@media (min-width: 801px) and (max-height: 820px) {
+@media (min-width: 801px) and (max-width: 1023px) and (max-height: 820px) {
   /* Chapter 2: Featured Projects */
   .experience-site .projects-viewport {
     min-height: 100svh !important;

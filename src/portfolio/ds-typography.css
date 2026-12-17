@@ -1,14 +1,18 @@
 /* Adequação tipográfica ao Design System Mari Mou (tokens --mm-text-* em Design System/src/tokens.css).
-   Padroniza desktop (>= 1024px) e mobile/tablet (< 1024px) exclusivamente com a escala do DS. */
+   Escala proporcional padronizada para todo o site em visualização 100% do viewport,
+   preservando a Hero exatamente como definida no código. */
 
 @media (min-width: 1024px) {
 
-  /* Display/Hero Desktop (170): o tamanho já é fluido; o tracking segue o estilo do Figma */
+  /* Display/Hero Desktop: preserva o estilo do código + tracking do DS */
   html body .portfolio-site.experience-site .hero-first-title {
     letter-spacing: var(--mm-text-hero-track) !important;
   }
+  html body .portfolio-site.experience-site :is(.hero-first-role, .hero-first-prompt) {
+    font-family: var(--mm-display) !important;
+  }
 
-  /* Display/Scene (64) */
+  /* Display/Scene -> Heading/Section H2 (42/50) para aberturas de case proporcionais */
   html body .portfolio-site.experience-site :is(
     .standard-project-case .case-opening-title,
     .livo-case .case-opening-title,
@@ -18,16 +22,14 @@
     .sc-mobile-copy .sc-metric > strong
   ) {
     font-family: var(--mm-display) !important;
-    font-size: var(--mm-text-scene-size) !important;
-    line-height: var(--mm-text-scene-line) !important;
-    letter-spacing: var(--mm-text-scene-track) !important;
-    font-weight: var(--mm-text-scene-weight) !important;
+    font-size: var(--mm-text-h2-size) !important;
+    line-height: var(--mm-text-h2-line) !important;
+    letter-spacing: var(--mm-text-h2-track) !important;
+    font-weight: var(--mm-text-h2-weight) !important;
   }
 
-  /* Heading/Section H2 (42) */
+  /* Títulos de seção (H2 / H1 internos) -> Heading/Card H3 do DS (28/33 · Alexandria 500) */
   html body .portfolio-site.experience-site :is(
-    .hero-first-role,
-    .hero-first-prompt,
     .experience-section-heading h2,
     .process-heading h2,
     .beyond-copy h2,
@@ -51,13 +53,13 @@
     .lv-checkout h3
   ) {
     font-family: var(--mm-display) !important;
-    font-size: var(--mm-text-h2-size) !important;
-    line-height: var(--mm-text-h2-line) !important;
-    letter-spacing: var(--mm-text-h2-track) !important;
-    font-weight: var(--mm-text-h2-weight) !important;
+    font-size: var(--mm-text-h3-size) !important;
+    line-height: var(--mm-text-h3-line) !important;
+    letter-spacing: var(--mm-text-h3-track) !important;
+    font-weight: var(--mm-text-h3-weight) !important;
   }
 
-  /* Heading/Card H3 (28) */
+  /* Métricas de card e subheadings destacados -> Heading/Subheading H4 do DS (22/26 · Alexandria 500) */
   html body .portfolio-site.experience-site :is(
     .curated-case .case-outcome strong,
     .sc-months article h3,
@@ -67,13 +69,13 @@
     .case-next a
   ) {
     font-family: var(--mm-display) !important;
-    font-size: var(--mm-text-h3-size) !important;
-    line-height: var(--mm-text-h3-line) !important;
-    letter-spacing: var(--mm-text-h3-track) !important;
-    font-weight: var(--mm-text-h3-weight) !important;
+    font-size: var(--mm-text-h4-size) !important;
+    line-height: var(--mm-text-h4-line) !important;
+    letter-spacing: var(--mm-text-h4-track) !important;
+    font-weight: var(--mm-text-h4-weight) !important;
   }
 
-  /* Heading/Subheading H4 (22) */
+  /* Títulos internos de cards -> --mm-type-lg do DS (20/26 · Alexandria 500) */
   html body .portfolio-site.experience-site :is(
     .curated-case h3,
     .curated-case .case-title-line,
@@ -87,25 +89,23 @@
     .lv-evidence h3
   ) {
     font-family: var(--mm-display) !important;
-    font-size: var(--mm-text-h4-size) !important;
+    font-size: var(--mm-type-lg) !important;
     line-height: var(--mm-text-h4-line) !important;
-    letter-spacing: var(--mm-text-h4-track) !important;
+    letter-spacing: var(--mm-text-quote-track) !important;
     font-weight: var(--mm-text-h4-weight) !important;
   }
 
-  /* Heading/Quote (20 · Figma 55:443 usa Alexandria Regular 400) */
+  /* Citação (Recomendações) -> 16/26 (--mm-text-body-*) · Alexandria 400 */
   html body .portfolio-site.experience-site .testimonial-quote p {
     font-family: var(--mm-display) !important;
-    font-size: var(--mm-text-quote-size) !important;
-    line-height: var(--mm-text-quote-line) !important;
+    font-size: var(--mm-text-body-size) !important;
+    line-height: var(--mm-text-body-line) !important;
     letter-spacing: var(--mm-text-quote-track) !important;
     font-weight: 400 !important;
   }
 
-  /* Body/Large (18) */
+  /* Parágrafos de leitura -> Body/Small do DS (14/22 · Inter 400) */
   html body .portfolio-site.experience-site :is(
-    .experience-section-heading > p,
-    .process-heading .section-intro,
     .beyond-copy > p,
     .contact-lead,
     .public-page-heading > p,
@@ -113,17 +113,7 @@
     .photo-story-copy p,
     .sicredi-case .case-opening-subtitle,
     .case-principle-lead,
-    .sc-interview-count > span
-  ) {
-    font-family: var(--mm-body) !important;
-    font-size: var(--mm-text-body-lg-size) !important;
-    line-height: var(--mm-text-body-lg-line) !important;
-    letter-spacing: 0 !important;
-    font-weight: 400 !important;
-  }
-
-  /* Body/Base (16) */
-  html body .portfolio-site.experience-site :is(
+    .sc-interview-count > span,
     .sc-hypothesis-note p,
     .sc-insights p,
     .sc-architecture-copy article p,
@@ -134,14 +124,16 @@
     .lv-closing p:not(.lv-section-index)
   ) {
     font-family: var(--mm-body) !important;
-    font-size: var(--mm-text-body-size) !important;
-    line-height: var(--mm-text-body-line) !important;
+    font-size: var(--mm-text-body-sm-size) !important;
+    line-height: var(--mm-text-body-sm-line) !important;
     letter-spacing: 0 !important;
     font-weight: 400 !important;
   }
 
-  /* Body/Small (14) */
+  /* Subtítulos de seção & Body/Small do DS (14/22 · Inter 400) */
   html body .portfolio-site.experience-site :is(
+    .experience-section-heading > p,
+    .process-heading .section-intro,
     .roadmap-stage > p,
     .about-v1-polaroid.is-main .polaroid-line,
     .career-entry p,
@@ -181,7 +173,7 @@
     font-weight: 400 !important;
   }
 
-  /* Body/Caption (12) */
+  /* Body/Caption (12/18 · Inter 400) */
   html body .portfolio-site.experience-site :is(
     .curated-case .case-outcome span,
     .phase-label,
@@ -231,7 +223,7 @@
     text-transform: none !important;
   }
 
-  /* UI/Eyebrow (11) */
+  /* UI/Eyebrow (11/15 · Inter 600) */
   html body .portfolio-site.experience-site :is(
     .curated-case .case-focus,
     .footer-column strong,
@@ -254,7 +246,7 @@
     text-transform: uppercase !important;
   }
 
-  /* UI/Badge SM (11) */
+  /* UI/Badge SM (11/14 · Inter 600) */
   html body .portfolio-site.experience-site :is(
     .curated-case .case-editorial-meta > span,
     .career-entry .case-tags span,
@@ -268,7 +260,7 @@
     font-weight: 600 !important;
   }
 
-  /* UI/Badge & Pill (13) */
+  /* UI/Badge & Pill (13/16 · Inter 600) */
   html body .portfolio-site.experience-site :is(
     .public-project-filters button,
     .process-tags span,
@@ -283,7 +275,7 @@
     font-weight: 600 !important;
   }
 
-  /* UI/Field Label (14) */
+  /* UI/Field Label (14/20 · Inter 500) */
   html body .portfolio-site.experience-site :is(
     .sc-interview-count > p,
     .sc-flow h3,
@@ -296,7 +288,7 @@
     font-weight: 500 !important;
   }
 
-  /* Buttons · Primary (Small 32 / Medium 40 / Large 48) */
+  /* Buttons · Primary (Small 14px em controles Medium 40px fora da Hero) */
   html body .portfolio-site.experience-site :is(
     .curated-case .case-card-cta,
     .about-timeline-link,
@@ -308,15 +300,7 @@
     letter-spacing: 0 !important;
     font-weight: 600 !important;
   }
-  html body .portfolio-site.experience-site :is(
-    .hero-first-action .pill,
-    .all-projects-link.pill,
-    .beyond-copy .pill,
-    .about-cv-bar .pill,
-    .sc-ending .pill,
-    .lwsa-press-copy .pill,
-    .lv-closing .pill
-  ) {
+  html body .portfolio-site.experience-site .hero-first-action .pill {
     height: var(--mm-control-md) !important;
     padding: 0 var(--mm-space-20) !important;
     gap: var(--mm-space-sm) !important;
@@ -325,12 +309,20 @@
     letter-spacing: 0 !important;
     font-weight: 600 !important;
   }
-  html body .portfolio-site.experience-site .contact-copy .pill {
+  html body .portfolio-site.experience-site :is(
+    .all-projects-link.pill,
+    .beyond-copy .pill,
+    .contact-copy .pill,
+    .about-cv-bar .pill,
+    .sc-ending .pill,
+    .lwsa-press-copy .pill,
+    .lv-closing .pill
+  ) {
     height: var(--mm-control-md) !important;
     padding: 0 var(--mm-space-20) !important;
     gap: var(--mm-space-sm) !important;
-    font-size: var(--mm-text-button-lg-size) !important;
-    line-height: var(--mm-text-button-lg-line) !important;
+    font-size: var(--mm-text-button-sm-size) !important;
+    line-height: var(--mm-text-button-sm-line) !important;
     letter-spacing: 0 !important;
     font-weight: 600 !important;
   }
@@ -342,7 +334,7 @@
   }
 }
 
-/* Padronização tipográfica Mobile & Tablet (< 1024px) com tokens do Design System */
+/* Padronização tipográfica Mobile & Tablet (< 1024px) com tokens do Design System (Hero preservada) */
 @media (max-width: 1023px) {
   html body .portfolio-site.experience-site :is(
     .experience-section-heading h2,
@@ -361,7 +353,7 @@
     font-size: var(--mm-text-h3-size) !important;
     line-height: var(--mm-text-h3-line) !important;
     letter-spacing: var(--mm-text-h3-track) !important;
-    font-weight: var(--mm-text-h2-weight) !important;
+    font-weight: var(--mm-text-h3-weight) !important;
   }
 
   html body .portfolio-site.experience-site :is(
@@ -372,23 +364,21 @@
     .case-opening-summary h2
   ) {
     font-family: var(--mm-display) !important;
-    font-size: var(--mm-text-h4-size) !important;
+    font-size: var(--mm-type-lg) !important;
     line-height: var(--mm-text-h4-line) !important;
-    letter-spacing: var(--mm-text-h4-track) !important;
+    letter-spacing: var(--mm-text-quote-track) !important;
     font-weight: var(--mm-text-h4-weight) !important;
   }
 
   html body .portfolio-site.experience-site .testimonial-quote p {
     font-family: var(--mm-display) !important;
-    font-size: var(--mm-text-quote-size) !important;
-    line-height: var(--mm-text-quote-line) !important;
+    font-size: var(--mm-text-body-size) !important;
+    line-height: var(--mm-text-body-line) !important;
     letter-spacing: var(--mm-text-quote-track) !important;
-    font-weight: var(--mm-text-quote-weight) !important;
+    font-weight: 400 !important;
   }
 
   html body .portfolio-site.experience-site :is(
-    .experience-section-heading > p,
-    .process-heading .section-intro,
     .beyond-copy > p,
     .contact-lead,
     .public-page-heading > p,
@@ -397,13 +387,15 @@
     .sicredi-case .case-opening-subtitle
   ) {
     font-family: var(--mm-body) !important;
-    font-size: var(--mm-text-body-size) !important;
-    line-height: var(--mm-text-body-line) !important;
+    font-size: var(--mm-text-body-sm-size) !important;
+    line-height: var(--mm-text-body-sm-line) !important;
     letter-spacing: 0 !important;
     font-weight: 400 !important;
   }
 
   html body .portfolio-site.experience-site :is(
+    .experience-section-heading > p,
+    .process-heading .section-intro,
     .roadmap-stage > p,
     .footer-column a,
     .career-entry p,
@@ -431,22 +423,6 @@
     text-transform: uppercase !important;
   }
 
-  html body .portfolio-site.experience-site .process-stage strong {
-    font-family: var(--mm-body) !important;
-    font-size: var(--mm-text-pill-size) !important;
-    line-height: var(--mm-text-caption-line) !important;
-    letter-spacing: 0 !important;
-    font-weight: 600 !important;
-  }
-
-  html body .portfolio-site.experience-site .testimonial-attribution strong {
-    font-family: var(--mm-body) !important;
-    font-size: var(--mm-text-label-size) !important;
-    line-height: var(--mm-text-label-line) !important;
-    letter-spacing: 0 !important;
-    font-weight: 600 !important;
-  }
-
   html body .portfolio-site.experience-site :is(
     .all-projects-link.pill,
     .beyond-copy .pill,
@@ -460,8 +436,8 @@
     padding: 0 var(--mm-space-md) !important;
     gap: var(--mm-space-sm) !important;
     font-family: var(--mm-body) !important;
-    font-size: var(--mm-text-button-md-size) !important;
-    line-height: var(--mm-text-button-md-line) !important;
+    font-size: var(--mm-text-button-sm-size) !important;
+    line-height: var(--mm-text-button-sm-line) !important;
     letter-spacing: 0 !important;
     font-weight: 600 !important;
   }

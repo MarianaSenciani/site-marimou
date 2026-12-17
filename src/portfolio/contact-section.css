@@ -17,47 +17,53 @@
 .experience-site .contact-option-2 .contact-copy .contact-lead + .contact-lead{margin-top:var(--mm-space-md)!important}
 .contact-option-2 .contact-copy .meeting-duration{order:4;margin:var(--mm-space-sm) 0 0 0!important;font-size:var(--mm-text-caption-size)}
 .contact-option-2 .contact-copy .contact-text-cta{order:3;margin:0!important}
-.contact-phone-scene{margin:0;justify-self:center;width:min(100%,320px);min-width:0}
-.contact-phone{position:relative;border:5px solid #303625;border-radius:44px;background:#1b1d15;color:#f2f1e8;box-shadow:0 0 0 1px rgba(174,179,157,0.26),0 14px 32px -10px rgba(0,0,0,0.55),0 24px 48px -16px rgba(0,0,0,0.45);overflow:hidden;font-family:Inter,sans-serif}
-.experience-site[data-theme=light] .contact-phone{box-shadow:0 0 0 1px rgba(41,46,33,0.14),0 12px 26px -10px rgba(17,19,14,0.24),0 20px 40px -16px rgba(17,19,14,0.16)}
-.phone-status{position:relative;height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:11px;font-weight:600}
-.phone-status>i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:85px;height:22px;border-radius:20px;background:#11130e}
-.phone-status>span:last-child{display:flex;gap:4px;align-items:center}
-.phone-chat-header{display:flex;gap:10px;align-items:center;padding:10px 14px 15px;background:#23271c;border-bottom:1px solid #aeb39d22}
-.phone-chat-header img{width:38px;height:38px;object-fit:contain;border-radius:50%;background:#303625}
+.contact-phone-scene{margin:0;justify-self:center;width:clamp(232px,calc((100svh - 144px) * 9 / 19.5),258px);min-width:0}
+/* Mesma carcaça Android do projeto Sicredi (.sc-phone em android-device.css): aspect-ratio 9/19.5, borda #20241a, bezel interno #10130e e aro #ffffff24 */
+.contact-phone{box-sizing:border-box;position:relative;width:100%;height:auto;aspect-ratio:9/19.5;border:4px solid #20241a;border-radius:18px;padding:2px;background:#10130e;color:#f2f1e8;box-shadow:0 0 0 1px #ffffff24,0 18px 36px rgba(0,0,0,0.45);overflow:hidden;display:flex;flex-direction:column;container-type:inline-size;font-family:var(--mm-body)}
+.experience-site[data-theme=light] .contact-phone{border-color:#20241a;box-shadow:0 0 0 1px rgba(41,46,33,0.18),0 18px 36px rgba(17,19,14,0.24)}
+.phone-status{position:relative;height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 11px;font-size:10.5px;font-weight:600}
+.phone-status>i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:7.5px;height:7.5px;border-radius:50%;background:#090b08;box-shadow:0 0 0 1px #58604a}
+.phone-status>span:last-child{display:flex;gap:3.5px;align-items:center}
+.phone-chat-header{flex:none;display:flex;gap:8px;align-items:center;padding:9px 12px;background:#23271c;border-bottom:1px solid #aeb39d22}
+.phone-chat-header img{width:32px;height:32px;object-fit:contain;border-radius:50%;background:#303625}
 .phone-chat-header>div{flex:1;min-width:0}
-.phone-chat-header strong{display:block;font-size:var(--mm-text-caption-size);line-height:var(--mm-text-caption-line);font-weight:400;color:var(--mm-text)}
-.phone-chat-header small{display:block;font-size:var(--mm-text-caption-size);line-height:var(--mm-text-caption-line);color:var(--mm-muted);margin-top:5px}
+.phone-chat-header strong{display:block;font-size:11.5px;line-height:14px;font-weight:600;color:var(--mm-text)}
+.phone-chat-header small{display:block;font-size:9.5px;line-height:12px;color:var(--mm-muted);margin-top:2px}
 .phone-chat-header>svg{flex:none;color:#aeb39d}
-.phone-chat-body{height:390px;padding:16px 12px;background-image:radial-gradient(#aeb39d12 1px,transparent 1px);background-size:15px 15px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.phone-date{font-size:9px;color:#aeb39d;background:#23271c;padding:4px 12px;border-radius:6px}
-.phone-messages{display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0;width:100%}
-.phone-message{max-width:90%;padding:10px 11px 6px;font-size:var(--mm-text-body-sm-size);font-weight:400;line-height:var(--mm-text-body-sm-line);border-radius:var(--mm-radius-12);text-align:left}
+.phone-chat-body{flex:1;min-height:0;height:auto;padding:12px 11px 10px;background-color:#1b1d15;background-image:radial-gradient(#aeb39d16 1px,transparent 1px);background-size:14px 14px;display:flex;flex-direction:column;align-items:center;gap:9px;overflow:hidden}
+.phone-date{flex:none;font-size:9.5px;line-height:1.2;color:#aeb39d;background:#23271c;padding:3.5px 10px;border-radius:6px}
+.phone-messages{display:flex;flex-direction:column;gap:9px;list-style:none;margin:0;padding:0;width:100%;min-height:0}
+.phone-message{max-width:86%;padding:8px 11px 6.5px;font-size:clamp(10.2px,4.6cqi,11.6px);font-weight:400;line-height:1.42;border-radius:11px;text-align:left}
 .phone-message.sent{align-self:flex-end;background:#bddb42;color:#1b1d15;border-top-right-radius:3px}
 .phone-message.received{align-self:flex-start;background:#303625;color:#f2f1e8;border-top-left-radius:3px}
-.phone-message-time{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:8px;margin-top:4px;opacity:.75}
-.phone-typing{display:flex;gap:4px;padding:12px 14px;border-radius:12px;background:#303625}
+.phone-message-time{display:flex;justify-content:flex-end;align-items:center;gap:3px;font-size:8px;line-height:1;margin-top:3px;opacity:.75}
+.phone-message-time svg{width:10.5px;height:10.5px}
+.phone-typing{flex:none;display:flex;gap:4px;padding:8px 10px;border-radius:10px;background:#303625}
 .phone-typing.sent{align-self:flex-end}.phone-typing.received{align-self:flex-start}
-.phone-typing i{height:5px;width:5px;border-radius:50%;background:#aeb39d;animation:phone-dot 1s ease-in-out infinite}
+.phone-typing i{height:4.5px;width:4.5px;border-radius:50%;background:#aeb39d;animation:phone-dot 1s ease-in-out infinite}
 .phone-typing i:nth-child(2){animation-delay:.15s}.phone-typing i:nth-child(3){animation-delay:.3s}
-.phone-composer{display:flex;align-items:center;gap:12px;padding:12px 14px;color:#aeb39d;background:#23271c}
-.phone-composer>span:not(.mm-icon-glyph){flex:1;border-radius:20px;background:#303625;padding:9px 12px;font-size:var(--mm-text-caption-size);line-height:var(--mm-text-caption-line)}
-.phone-home{height:4px;width:100px;margin:10px auto;background:#aeb39d;border-radius:4px}
+.phone-composer{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:8px;padding:9px 11px 10px;color:#aeb39d;background:#23271c;border-top:1px solid #aeb39d1c;border-radius:0 0 12px 12px}
+.phone-composer svg{width:15px;height:15px}
+.phone-composer>span:not(.mm-icon-glyph){flex:1;border-radius:16px;background:#303625;padding:6px 11px;font-size:10.5px;line-height:14px}
+.phone-home{display:none}
 .contact-phone-scene figcaption{text-align:center;color:var(--muted);font-size:11px;margin-top:20px;line-height:1.6}
 .contact-phone-scene figcaption small{display:block;font-size:9px;opacity:.8;margin-top:4px}
 @keyframes phone-dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-3px);opacity:1}}
-@media(max-width:800px){.contact-option-2 .contact-composition{display:flex;flex-direction:column;gap:40px}.contact-option-2 .contact-copy{order:0;gap:0!important}.contact-option-2 .contact-phone-scene{order:1;align-self:center}.experience-site .contact-option-2{padding-inline:0}.contact-option-2 .contact-copy .contact-lead{order:2}}
-/* Comfortable inset spacing inside the contact handset. */
-.experience-site .contact-phone>.android-status{height:56px;padding:12px 28px;align-items:center}
-.experience-site .contact-phone>.android-status>span{gap:5px}
-.experience-site .contact-phone .phone-chat-header{display:grid;grid-template-columns:19px 40px minmax(0,1fr) 18px 16px;align-items:center;padding:18px 22px;gap:12px}
-.experience-site .contact-phone .phone-chat-header img{width:40px;height:40px;flex:none}
-.experience-site .contact-phone .phone-chat-header small{margin-top:5px}
+@media(max-width:800px){.contact-option-2 .contact-composition{display:flex;flex-direction:column;gap:32px}.contact-option-2 .contact-copy{order:0;gap:0!important}.contact-option-2 .contact-phone-scene{order:1;align-self:center}.experience-site .contact-option-2{padding-inline:0}.contact-option-2 .contact-copy .contact-lead{order:2}}
+/* Barra de status Android e cabeçalho idênticos ao .sc-phone do projeto Sicredi */
+.experience-site .contact-phone>.android-status{height:28px;padding:0 11px;align-items:center;font-size:10.5px;border-radius:12px 12px 0 0;background:#1b1d15}
+.experience-site .contact-phone>.android-status>span{gap:3.5px}
+.experience-site .contact-phone>.android-status svg{width:11.5px;height:11.5px}
+.experience-site .contact-phone>.android-status>i{width:7.5px;height:7.5px;margin:0;left:50%;top:50%;transform:translate(-50%,-50%);background:#090b08;box-shadow:0 0 0 1px #58604a}
+.experience-site .contact-phone .phone-chat-header{display:grid;grid-template-columns:15px 32px minmax(0,1fr) 15px 14px;align-items:center;padding:9px 12px;gap:8px}
+.experience-site .contact-phone .phone-chat-header svg{width:14.5px;height:14.5px}
+.experience-site .contact-phone .phone-chat-header img{width:32px;height:32px;flex:none}
+.experience-site .contact-phone .phone-chat-header small{margin-top:2px}
 .experience-site .contact-phone .phone-chat-header>div{display:flex;flex-direction:column;justify-content:center;align-self:center;text-align:left}
-.experience-site .contact-phone .phone-chat-header strong{margin:0;line-height:1.3}
-.experience-site .contact-phone .phone-chat-header small{line-height:1.3}
+.experience-site .contact-phone .phone-chat-header strong{margin:0;line-height:1.25}
+.experience-site .contact-phone .phone-chat-header small{line-height:1.25}
 .experience-site .contact-phone .phone-chat-header>svg,.experience-site .contact-phone .phone-chat-header>img{margin:0;align-self:center}
-.experience-site .contact-phone>.android-status>i{margin:0;left:50%;top:50%;transform:translate(-50%,-50%)}
-.experience-site .contact-phone .phone-chat-body{padding:20px 18px}
-.experience-site .contact-phone .phone-composer{padding:14px 20px}
-@media(max-width:380px){.experience-site .contact-phone .phone-chat-header{padding-inline:16px;gap:10px}.experience-site .contact-phone>.android-status{padding-inline:24px}}
+.experience-site .contact-phone .phone-chat-body{padding:11px 11px 10px}
+.experience-site .contact-phone .phone-composer{padding:9px 11px 10px;border-radius:0 0 12px 12px}
+.experience-site .contact-phone .phone-home{display:none}
+@media(max-width:380px){.experience-site .contact-phone .phone-chat-header{padding-inline:10px;gap:7px}.experience-site .contact-phone>.android-status{padding-inline:10px}}
