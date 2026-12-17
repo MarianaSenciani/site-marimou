@@ -11,6 +11,7 @@ import './portfolio/site-header.css';
 import './portfolio/ds-typography.css';
 import './portfolio/ds-layout.css';
 import './portfolio/ds-light.css';
+import './lib/posthog.js';
 import App from './App.jsx';
 
 // Marca que o JS está ativo: habilita os estados iniciais escondidos das animações.

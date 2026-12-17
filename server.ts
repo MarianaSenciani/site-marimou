@@ -3,7 +3,19 @@ import path from "path";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import multer from "multer";
 import pdfParse from "pdf-parse/lib/pdf-parse.js";
-import { GoogleGenAI, Type, Schema } from "@google/genai";
+import { GoogleGenAI as PlainGoogleGenAI, Type, Schema } from "@google/genai";
+import { GoogleGenAI } from "@posthog/ai/gemini";
+import { PostHog } from "posthog-node";
+import { appLog, shutdownLogs } from "./server-logs";
+
+// PostHog AI Observability: one session per server run, one trace per request.
+const posthogToken = process.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
+const posthogHost = process.env.VITE_PUBLIC_POSTHOG_HOST;
+if (!posthogToken && process.env.NODE_ENV !== 'production') {
+  console.warn('VITE_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once VITE_PUBLIC_POSTHOG_PROJECT_TOKEN is configured');
+}
+const posthog = posthogToken ? new PostHog(posthogToken, { host: posthogHost, privacyMode: false }) : null;
+const aiSessionId = crypto.randomUUID();
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
 
@@ -83,9 +95,22 @@ async function startServer() {
       if (!key) {
         throw new Error('GEMINI_API_KEY environment variable is required');
       }
-      ai = new GoogleGenAI({ apiKey: key });
+      // Without a PostHog token, keep the plain client so the app works unchanged.
+      ai = posthog
+        ? new GoogleGenAI({ apiKey: key, posthog })
+        : (new PlainGoogleGenAI({ apiKey: key }) as unknown as GoogleGenAI);
     }
     return ai;
+  }
+
+  // Flush buffered AI events on shutdown, bounded so it never hangs the exit.
+  for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+    process.once(signal, () => {
+      Promise.all([
+        posthog ? posthog.shutdown(3000).catch(() => {}) : Promise.resolve(),
+        shutdownLogs(),
+      ]).finally(() => process.exit(0));
+    });
   }
 
   // --- API Routes ---
@@ -95,6 +120,7 @@ async function startServer() {
     try {
       const { data, sourceLang, targetLangs } = req.body;
       const genAI = getAI();
+      appLog.info('translate_cv requested', { target_language_count: Array.isArray(targetLangs) ? targetLangs.length : 0 });
 
       if (!targetLangs || !Array.isArray(targetLangs)) {
         return res.status(400).json({ error: "targetLangs must be an array" });
@@ -140,7 +166,9 @@ ${JSON.stringify(data, null, 2)}`;
           responseMimeType: "application/json",
           responseSchema: responseSchema as Schema,
           temperature: 0.1,
-        }
+        },
+        posthogTraceId: crypto.randomUUID(),
+        posthogProperties: { $ai_session_id: aiSessionId, $ai_span_name: 'translate_cv' },
       });
 
       const resultText = response.text || "{}";
@@ -148,6 +176,7 @@ ${JSON.stringify(data, null, 2)}`;
       res.json(translations);
 
     } catch (err: any) {
+      appLog.error('translate_cv failed', { error_type: err?.name ?? 'Error' });
       console.error(err);
       res.status(500).json({ error: err.message });
     }
@@ -162,6 +191,7 @@ ${JSON.stringify(data, null, 2)}`;
 
       const pdfData = await pdfParse(req.file.buffer);
       const pdfText = pdfData.text;
+      appLog.info('parse_cv requested', { pdf_bytes: req.file.size });
 
       const genAI = getAI();
 
@@ -254,7 +284,9 @@ ${pdfText}`;
           responseMimeType: "application/json",
           responseSchema: responseSchema as Schema,
           temperature: 0.1,
-        }
+        },
+        posthogTraceId: crypto.randomUUID(),
+        posthogProperties: { $ai_session_id: aiSessionId, $ai_span_name: 'parse_cv' },
       });
 
       const resultText = response.text || "{}";
@@ -262,6 +294,7 @@ ${pdfText}`;
       res.json(parsedCV);
 
     } catch (err: any) {
+      appLog.error('parse_cv failed', { error_type: err?.name ?? 'Error' });
       console.error(err);
       res.status(500).json({ error: err.message });
     }
@@ -291,6 +324,7 @@ ${pdfText}`;
       return;
     }
     console.log(`Server running on http://localhost:${PORT}`);
+    appLog.info('server_started', { port: PORT, production });
   });
 }
 

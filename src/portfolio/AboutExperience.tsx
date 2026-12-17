@@ -6,6 +6,7 @@ import { Reveal } from '@/components/ui/reveal';
 import { useMotionPaused } from '@/components/ui/motion-context';
 import { useExperience } from './experience-context';
 import './about-hero-variants.css';
+import posthog from '../lib/posthog.js';
 
 export function StoryPolaroid({ src, name, index, ...props }: { src: string; name: string; index: number } & React.ComponentProps<typeof motion.figure>) {
   return <motion.figure className="story-polaroid" {...props}>
@@ -109,7 +110,7 @@ export function AboutExperience() {
             <WordPullUp paused={paused} words={headline} highlight={[t('desenho', 'drawing', 'dibujo'), t('produto', 'product', 'producto')]} />
             <p className="about-hero-lead">{leadText}</p>
             <div className="about-cv-bar">
-              <a className="pill primary" href={cvHref} download={cvFile}>
+              <a className="pill primary" href={cvHref} download={cvFile} onClick={() => posthog.capture('cv_downloaded', { location: 'about_page', language: lang })}>
                 {t('Baixar currículo', 'Download résumé', 'Descargar currículo')}
                 <Download size={16} aria-hidden="true" />
               </a>
