@@ -1,7 +1,7 @@
 import { AndroidStatus } from './AndroidStatus';
 import { LivoProblem } from './LivoProblem';
 import { useEffect } from 'react';
-import { ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ChevronDown } from './ds-icons';
 import { WordPullUp } from '@/components/ui/word-pull-up';
 import { Reveal } from '@/components/ui/reveal';
 import { useMotionPaused } from '@/components/ui/motion-context';

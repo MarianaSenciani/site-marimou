@@ -1,6 +1,6 @@
 import { StandardProjectCase } from './StandardProjectCase';
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from './ds-icons';
 import { useProjects } from './ProjectContext.jsx';
 import { caseStudies, localizeCase } from './case-studies';
 import { CaseCard } from './HomeSections';

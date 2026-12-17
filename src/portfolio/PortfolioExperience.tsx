@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { useChapterScroll, scrollToContact } from './useChapterScroll';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp } from './ds-icons';
 import { MotionPreference } from '@/components/ui/motion-context';
 import { ExperienceContext, type Language, type Theme } from './experience-context';
 import { HeroExperience } from './HeroExperience';

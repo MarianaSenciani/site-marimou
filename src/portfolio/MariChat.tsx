@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Maximize2, Minimize2, Send, X } from 'lucide-react';
+import { Maximize2, Minimize2, Send, X } from './ds-icons';
 import { StreamingText } from '@/components/streaming-text/streaming-text';
 import { useMotionPaused } from '@/components/ui/motion-context';
 import { useExperience } from './experience-context';

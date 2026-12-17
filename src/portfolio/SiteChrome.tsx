@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from './ds-icons';
 import './contact-section.css';
 import { ContactPhone } from './ContactPhone';
 import { WordPullUp } from '@/components/ui/word-pull-up';

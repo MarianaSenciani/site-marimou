@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from './ds-icons';
 import { Reveal } from '@/components/ui/reveal';
 import { useExperience } from './experience-context';
 import { LwsaEcosystem } from './LwsaEcosystem';

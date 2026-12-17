@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Download, MoveHorizontal } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download, MoveHorizontal } from './ds-icons';
 import { WordPullUp } from '@/components/ui/word-pull-up';
 import { Reveal } from '@/components/ui/reveal';
 import { useMotionPaused } from '@/components/ui/motion-context';

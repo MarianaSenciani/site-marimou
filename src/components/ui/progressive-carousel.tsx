@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Pause, Play } from 'lucide-react';
+import { Pause, Play } from '@/portfolio/ds-icons';
 import { useMotionPaused } from './motion-context';
 import './progressive-carousel.css';
 

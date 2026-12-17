@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent, useTransform } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from './ds-icons';
 import { useMotionPaused } from '@/components/ui/motion-context';
 import { useExperience } from './experience-context';
 

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useMotionValue, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, ArrowDown } from 'lucide-react';
+import { ArrowUpRight, ArrowDown } from './ds-icons';
 import { WordPullUp } from '@/components/ui/word-pull-up';
 import { BubbleText } from '@/components/ui/bubble-text';
 import { useMotionPaused } from '@/components/ui/motion-context';

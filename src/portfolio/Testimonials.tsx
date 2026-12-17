@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, UserRound } from 'lucide-react';
+import { ArrowLeft, ArrowRight, UserRound } from './ds-icons';
 import { WordPullUp } from '@/components/ui/word-pull-up';
 import { useMotionPaused } from '@/components/ui/motion-context';
 import { useExperience } from './experience-context';

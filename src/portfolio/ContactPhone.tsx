@@ -1,7 +1,7 @@
 import { AndroidStatus } from './AndroidStatus';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, BatteryFull, CheckCheck, Mic, Plus, Signal, Video, Phone, Wifi } from 'lucide-react';
+import { ArrowLeft, BatteryFull, CheckCheck, Mic, Plus, Signal, Video, Phone, Wifi } from './ds-icons';
 import { useMotionPaused } from '@/components/ui/motion-context';
 import { useExperience } from './experience-context';
 

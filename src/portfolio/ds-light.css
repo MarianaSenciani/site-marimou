@@ -123,7 +123,7 @@ html body .portfolio-site.experience-site[data-theme=light] .contact-phone :is(.
 html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-message.sent { box-shadow: 0 1px 1px rgba(17, 19, 14, .08); }
 html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-message.received .phone-message-time { color: var(--mm-muted); }
 html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-typing i { background: var(--mm-muted); }
-html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-composer > span { background: var(--mm-surface); color: var(--mm-muted); }
+html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-composer > span:not(.mm-icon-glyph) { background: var(--mm-surface); color: var(--mm-muted); }
 html body .portfolio-site.experience-site[data-theme=light] .contact-phone .phone-home { background: var(--mm-text); opacity: .7; }
 
 /* Verde-escuro fixo que sobrou (pedido: destaque sempre em lima) */

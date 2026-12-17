@@ -1,21 +1,21 @@
-.experience-site .contact-redesign{box-sizing:border-box;padding:clamp(28px,5vw,72px);padding-block:96px 40px;margin-block:0;min-height:100svh;display:grid;align-content:center;text-align:left}
+.experience-site .contact-redesign{box-sizing:border-box;padding:var(--mm-space-3xl) var(--mm-space-xl) var(--mm-space-xl);margin-block:0;min-height:100svh;display:grid;align-content:center;text-align:left}
 .contact-redesign h2{text-align:left!important}
-.experience-site .contact-redesign .contact-lead{color:var(--muted);font-family:Inter,sans-serif;font-size:12.5px!important;font-weight:400;line-height:1.42!important}
+.experience-site .contact-redesign .contact-lead{color:var(--muted);font-family:var(--mm-body);font-size:var(--mm-text-body-size);font-weight:400;line-height:var(--mm-text-body-line)}
 .contact-redesign .meeting-duration{color:var(--muted)}
-.contact-redesign .contact-text-cta{font-size:14px;max-width:100%;white-space:normal;text-align:left}
-.contact-redesign .contact-text-cta:focus-visible{outline:2px solid var(--ivory);outline-offset:5px}
+.contact-redesign .contact-text-cta{font-size:var(--mm-text-button-sm-size);max-width:100%;white-space:normal;text-align:left}
+.contact-redesign .contact-text-cta:focus-visible{outline:var(--mm-stroke-focus) solid var(--mm-focus);outline-offset:var(--mm-space-xs)}
 .contact-motion-paused .contact-composition *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.contact-redesign .contact-composition *{animation:none!important;transition:none!important}}
-@media(max-width:760px){.experience-site .contact-redesign{padding:88px 22px 40px}}
+@media(max-width:760px){.experience-site .contact-redesign{padding:var(--mm-space-2xl) var(--mm-space-md) var(--mm-space-xl)}}
 .experience-site .contact-option-2{background:transparent;border:0;border-radius:0;overflow:visible}
 .portfolio-site.experience-site .site-footer.restored-footer{background-image:none}
 .restored-footer .footer-bottom{justify-content:flex-end}
-.contact-option-2 .contact-composition{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);align-items:center}
+.contact-option-2 .contact-composition{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);gap:var(--mm-space-2xl);align-items:center}
 .contact-option-2 .contact-copy{display:flex;flex-direction:column;align-items:flex-start;gap:0!important;min-width:0}
-.experience-site .contact-option-2 .contact-copy h2{margin:0!important;line-height:1.12!important;order:1}
-.experience-site .contact-option-2 .contact-copy .contact-lead{margin:22px 0 18px 0!important;max-width:520px;order:2}
-.experience-site .contact-option-2 .contact-copy .contact-lead + .contact-lead{margin-top:-10px!important}
-.contact-option-2 .contact-copy .meeting-duration{order:4;margin:8px 0 0 0!important;font-size:12px}
+.experience-site .contact-option-2 .contact-copy h2{margin:0!important;order:1}
+.experience-site .contact-option-2 .contact-copy .contact-lead{margin:var(--mm-space-lg) 0 var(--mm-space-lg) 0!important;max-width:520px;order:2}
+.experience-site .contact-option-2 .contact-copy .contact-lead + .contact-lead{margin-top:var(--mm-space-md)!important}
+.contact-option-2 .contact-copy .meeting-duration{order:4;margin:var(--mm-space-sm) 0 0 0!important;font-size:var(--mm-text-caption-size)}
 .contact-option-2 .contact-copy .contact-text-cta{order:3;margin:0!important}
 .contact-phone-scene{margin:0;justify-self:center;width:min(100%,320px);min-width:0}
 .contact-phone{position:relative;border:5px solid #303625;border-radius:44px;background:#1b1d15;color:#f2f1e8;box-shadow:0 0 0 1px rgba(174,179,157,0.26),0 14px 32px -10px rgba(0,0,0,0.55),0 24px 48px -16px rgba(0,0,0,0.45);overflow:hidden;font-family:Inter,sans-serif}
@@ -26,13 +26,13 @@
 .phone-chat-header{display:flex;gap:10px;align-items:center;padding:10px 14px 15px;background:#23271c;border-bottom:1px solid #aeb39d22}
 .phone-chat-header img{width:38px;height:38px;object-fit:contain;border-radius:50%;background:#303625}
 .phone-chat-header>div{flex:1;min-width:0}
-.phone-chat-header strong{display:block;font-size:13px;font-weight:600;color:#f2f1e8}
-.phone-chat-header small{display:block;font-size:10px;color:#aeb39d;margin-top:3px}
+.phone-chat-header strong{display:block;font-size:var(--mm-text-caption-size);line-height:var(--mm-text-caption-line);font-weight:400;color:var(--mm-text)}
+.phone-chat-header small{display:block;font-size:var(--mm-text-caption-size);line-height:var(--mm-text-caption-line);color:var(--mm-muted);margin-top:5px}
 .phone-chat-header>svg{flex:none;color:#aeb39d}
 .phone-chat-body{height:390px;padding:16px 12px;background-image:radial-gradient(#aeb39d12 1px,transparent 1px);background-size:15px 15px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .phone-date{font-size:9px;color:#aeb39d;background:#23271c;padding:4px 12px;border-radius:6px}
 .phone-messages{display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0;width:100%}
-.phone-message{max-width:90%;padding:10px 11px 6px;font-size:11.5px;font-weight:400;line-height:1.55;border-radius:12px;text-align:left}
+.phone-message{max-width:90%;padding:10px 11px 6px;font-size:var(--mm-text-body-sm-size);font-weight:400;line-height:var(--mm-text-body-sm-line);border-radius:var(--mm-radius-12);text-align:left}
 .phone-message.sent{align-self:flex-end;background:#bddb42;color:#1b1d15;border-top-right-radius:3px}
 .phone-message.received{align-self:flex-start;background:#303625;color:#f2f1e8;border-top-left-radius:3px}
 .phone-message-time{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:8px;margin-top:4px;opacity:.75}
@@ -41,7 +41,7 @@
 .phone-typing i{height:5px;width:5px;border-radius:50%;background:#aeb39d;animation:phone-dot 1s ease-in-out infinite}
 .phone-typing i:nth-child(2){animation-delay:.15s}.phone-typing i:nth-child(3){animation-delay:.3s}
 .phone-composer{display:flex;align-items:center;gap:12px;padding:12px 14px;color:#aeb39d;background:#23271c}
-.phone-composer>span{flex:1;border-radius:20px;background:#303625;padding:9px 12px;font-size:11px}
+.phone-composer>span:not(.mm-icon-glyph){flex:1;border-radius:20px;background:#303625;padding:9px 12px;font-size:var(--mm-text-caption-size);line-height:var(--mm-text-caption-line)}
 .phone-home{height:4px;width:100px;margin:10px auto;background:#aeb39d;border-radius:4px}
 .contact-phone-scene figcaption{text-align:center;color:var(--muted);font-size:11px;margin-top:20px;line-height:1.6}
 .contact-phone-scene figcaption small{display:block;font-size:9px;opacity:.8;margin-top:4px}

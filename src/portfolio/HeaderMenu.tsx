@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { ArrowUpRight, ChevronDown, Download, Menu, Moon, Sun, X, Pause, Play } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Download, Menu, Moon, Sun, X, Pause, Play } from './ds-icons';
 import { useMotionPaused } from '@/components/ui/motion-context';
 import { useExperience, type Language } from './experience-context';
 import { scrollToContact } from './useChapterScroll';

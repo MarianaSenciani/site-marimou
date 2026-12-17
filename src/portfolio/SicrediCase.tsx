@@ -1,7 +1,7 @@
 import { AndroidStatus } from './AndroidStatus';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { animate, motion, useInView, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUpRight, MessageCircle, Rocket } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, MessageCircle, Rocket } from './ds-icons';
 import { WordPullUp } from '@/components/ui/word-pull-up';
 import { useMotionPaused } from '@/components/ui/motion-context';
 import { Reveal } from '@/components/ui/reveal';

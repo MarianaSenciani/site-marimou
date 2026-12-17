@@ -1,4 +1,4 @@
-import { ArrowUpRight, Search } from 'lucide-react';
+import { ArrowUpRight, ProcessChart, ProcessSearch, ProcessWireframe, Search } from './ds-icons';
 import { WordPullUp } from '@/components/ui/word-pull-up';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
@@ -15,9 +15,9 @@ import { ProjectHover } from './ProjectHover';
 gsap.registerPlugin(ScrollTrigger);
 
 function ProcessIcon({ stage }: { stage: number }) {
-  if (stage === 0) return <Search strokeWidth={1.7} size={27} />;
-  if (stage === 1) return <svg className="wire-build" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.5"><rect className="wire-part wire-part-0" x="3" y="4" width="26" height="24" rx="2"/><path className="wire-part wire-part-1" d="M3 10H29"/><rect className="wire-part wire-part-2" x="6" y="13" width="6" height="12" rx="1"/><rect className="wire-part wire-part-3" x="16" y="13" width="10" height="6" rx="1"/><path className="wire-part wire-part-4" d="M16 22H26M16 25H22"/></svg>;
-  return <svg className="chart-build" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path className="chart-bar chart-bar-0" d="M5 28V24"/><path className="chart-bar chart-bar-1" d="M12 28V21"/><path className="chart-bar chart-bar-2" d="M19 28V17"/><path className="chart-bar chart-bar-3" d="M26 28V12"/><path className="chart-line" pathLength="1" d="M4 19L12 13L19 15L28 4M23 4H28V9"/></svg>;
+  if (stage === 0) return <ProcessSearch strokeWidth={1.7} size={27} />;
+  if (stage === 1) return <ProcessWireframe strokeWidth={1.6} size={30} />;
+  return <ProcessChart strokeWidth={1.8} size={30} />;
 }
 
 export function CaseCard({ project: base }: { project: CaseStudy; compact?: boolean }) {
