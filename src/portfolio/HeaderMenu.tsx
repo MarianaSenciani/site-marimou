@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronDown, Download, Menu, Moon, Sun, X, Pause, Play } 
 import { useMotionPaused } from '@/components/ui/motion-context';
 import { useExperience, type Language } from './experience-context';
 import { scrollToContact } from './useChapterScroll';
+import posthog from '../lib/posthog.js';
 
 function LanguageFlag({ language }: { language: Language }) {
   return <svg width="23" height="16" viewBox="0 0 30 20" aria-hidden="true" className="language-flag">
@@ -42,6 +43,7 @@ export function SiteHeader({ path, onToggleMotion, motionDisabled }: { path: str
 
   const handleThemeToggle = (event: React.MouseEvent<HTMLButtonElement>) => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    posthog.capture('theme_changed', { theme: nextTheme });
     const doc = document as Document & {
       startViewTransition?: (callback: () => void) => { ready: Promise<void> };
     };
@@ -101,12 +103,12 @@ export function SiteHeader({ path, onToggleMotion, motionDisabled }: { path: str
       {brand}
       <div className="mm-site-header__center">
         <nav className="mm-site-header__nav" aria-label={t('Navegação principal', 'Main navigation', 'Navegación principal')}>{nav(false)}</nav>
-        <a className="mm-site-header__cv" href={cvHref} download={cvFile} aria-label={cvAria}><Download size={15} aria-hidden="true" />{cvLabel}</a>
+        <a className="mm-site-header__cv" href={cvHref} download={cvFile} onClick={() => posthog.capture('cv_downloaded', { location: 'header', language: lang })} aria-label={cvAria}><Download size={15} aria-hidden="true" />{cvLabel}</a>
       </div>
       <div className="mm-site-header__utilities">
         <details className="mm-site-header__lang">
           <summary aria-label={t('Selecionar idioma', 'Select language', 'Elegir idioma')}>{LANG_CHIP[lang]}<ChevronDown size={12} aria-hidden="true" /></summary>
-          <div className="mm-site-header__lang-panel">{langCodes.map(code => <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={event => { setLang(code); event.currentTarget.closest('details')!.open = false; }}><LanguageFlag language={code} /><span>{LANG_NAME[code]}</span></button>)}</div>
+          <div className="mm-site-header__lang-panel">{langCodes.map(code => <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={event => { posthog.capture('language_changed', { language: code, previous_language: lang, source: 'language_menu' }); setLang(code); event.currentTarget.closest('details')!.open = false; }}><LanguageFlag language={code} /><span>{LANG_NAME[code]}</span></button>)}</div>
         </details>
         <button type="button" className="mm-site-header__icon" onClick={handleThemeToggle} aria-label={themeAria} title={themeAria}>{theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}</button>
         <button type="button" className="mm-site-header__icon" onClick={onToggleMotion} aria-pressed={paused} aria-label={motionAria} title={motionAria}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>
@@ -119,10 +121,10 @@ export function SiteHeader({ path, onToggleMotion, motionDisabled }: { path: str
         <button type="button" className="mm-site-header__icon is-outlined" aria-label={t('Fechar menu', 'Close menu', 'Cerrar menú')} onClick={() => setMenu(false)}><X size={15} /></button>
       </div>
       <nav className="mm-site-header__menu-nav" aria-label={t('Explorar o site', 'Explore the site', 'Explorar el sitio')}>{nav(true)}</nav>
-      <a className="mm-site-header__cv is-block" href={cvHref} download={cvFile} onClick={() => setMenu(false)} aria-label={cvAria}><Download size={17} aria-hidden="true" />{cvLabel}</a>
+      <a className="mm-site-header__cv is-block" href={cvHref} download={cvFile} onClick={() => { posthog.capture('cv_downloaded', { location: 'mobile_menu', language: lang }); setMenu(false); }} aria-label={cvAria}><Download size={17} aria-hidden="true" />{cvLabel}</a>
       <div className="mm-site-header__menu-status">
         <p>
-          <button type="button" onClick={() => setLang(langCodes[(langCodes.indexOf(lang) + 1) % langCodes.length])} aria-label={t('Trocar idioma', 'Change language', 'Cambiar idioma')}>{lang.toUpperCase()}</button>
+          <button type="button" onClick={() => { const next = langCodes[(langCodes.indexOf(lang) + 1) % langCodes.length]; posthog.capture('language_changed', { language: next, previous_language: lang, source: 'mobile_menu' }); setLang(next); }} aria-label={t('Trocar idioma', 'Change language', 'Cambiar idioma')}>{lang.toUpperCase()}</button>
           <span aria-hidden="true"> · </span>
           <button type="button" onClick={handleThemeToggle} aria-label={themeAria}>{t('Tema', 'Theme', 'Tema')}</button>
           <span aria-hidden="true"> · </span>

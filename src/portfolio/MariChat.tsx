@@ -3,6 +3,7 @@ import { Maximize2, Minimize2, Send, X } from 'lucide-react';
 import { StreamingText } from '@/components/streaming-text/streaming-text';
 import { useMotionPaused } from '@/components/ui/motion-context';
 import { useExperience } from './experience-context';
+import posthog from '../lib/posthog.js';
 
 const questions = {
   pt: [
@@ -51,11 +52,14 @@ export function MariChat({ visible }: { visible: boolean }) {
     if (!question.trim()) return;
     const normalized = question.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     let resolved = answer;
+    let matched = true;
     if (!resolved) {
       const rule: [RegExp, number][] = [[/relatorio|report|informe/, 9], [/sicredi/, 5], [/lwsa|locaweb|marca|benchmark/, 7], [/livo|carrinho|cart|carrito/, 8], [/curriculo|resume|linkedin/, 11], [/contato|contact|email|whatsapp|zap|w\.?app|orcamento|budget|presupuesto|freelan|consult|prazo|precio|preco|price|project|projeto|proyecto/, 10], [/figma|claude|ferramenta|tool|herramienta/, 3], [/owner|priori|gestao/, 2], [/process|pesquisa|research|investiga/, 1]];
       const match = rule.find(([regex]) => regex.test(normalized));
+      matched = Boolean(match);
       resolved = match ? answers[match[1]] : t('Ainda não tenho essa informação na base do portfólio. Para uma resposta específica, fale comigo pelo WhatsApp (https://w.app/marimou) ou por e-mail: marianasenciani@gmail.com.', 'That information is not in the portfolio’s knowledge base yet. For a specific answer, message me on WhatsApp (https://w.app/marimou) or email marianasenciani@gmail.com.', 'Esa información aún no está en la base del portafolio. Para una respuesta específica, escríbeme por WhatsApp (https://w.app/marimou) o por correo a marianasenciani@gmail.com.');
     }
+    posthog.capture('chat_question_asked', { source: answer ? 'suggested' : 'typed', topic_index: answer ? topic : undefined, matched_answer: matched, language: lang });
     setMessages(current => [...current.slice(-19), { question: question.trim(), answer: resolved!, id: Date.now() }]); setInput('');
   };
   useEffect(() => { if (history.current) history.current.scrollTop = history.current.scrollHeight; }, [messages]);
@@ -66,6 +70,6 @@ export function MariChat({ visible }: { visible: boolean }) {
     {open && <aside className={`mari-chat ${wide ? 'is-wide' : ''}`} role="dialog" data-lenis-prevent aria-modal="false" aria-labelledby="mari-chat-title"><header><div><strong id="mari-chat-title">{t('Pergunte à Mari', 'Ask Mari', 'Pregúntale a Mari')}</strong></div><button aria-label={wide ? t('Diminuir chat', 'Shrink chat', 'Reducir chat') : t('Ampliar chat', 'Expand chat', 'Ampliar chat')} onClick={() => setWide(!wide)}>{wide ? <Minimize2 size={16} /> : <Maximize2 size={16} />}</button><button aria-label={t('Fechar conversa', 'Close chat', 'Cerrar conversación')} onClick={() => { setOpen(false); launcher.current?.focus(); }}><X size={19} /></button></header><div className="chat-topics" role="group" aria-label={t('Assuntos', 'Topics', 'Temas')}>{[t('Geral', 'General', 'General'), 'Cases', t('Currículo', 'Résumé', 'Currículo'), t('Redes', 'Contact', 'Redes')].map((label, i) => <button key={label} aria-pressed={topic === i} onClick={() => { setTopic(i); }}>{label}</button>)}</div><div className="chat-questions" aria-label={t('Perguntas sugeridas. Deslize para ver mais.', 'Suggested questions. Scroll for more.', 'Preguntas sugeridas. Desliza para ver más.')}>{questions[lang][topic].map((question, i) => <button key={question} onClick={() => ask(question, answers[mapping[topic][i]])}>{question}</button>)}</div><div className="chat-history" ref={history}>{!messages.length && <div className="chat-welcome"><span aria-hidden="true">✳</span><h3>{t('Por onde começamos?', 'Where shall we start?', '¿Por dónde empezamos?')}</h3><p>{t('Conheça meu trabalho, explore os cases ou me conte sobre seu projeto.', 'Get to know my work, explore the cases, or tell me about your project.', 'Conoce mi trabajo, explora los casos o cuéntame sobre tu proyecto.')}</p></div>}{messages.map((message, i) => <div className="chat-exchange" key={message.id}><p className="chat-question">{message.question}</p><StreamingText answer={[message.answer]} sources={[]} followUps={[]} autoplay={false} streamOnMount={i === messages.length - 1} paused={paused} speed={22} locale={lang} colorScheme={theme} /></div>)}</div><form onSubmit={event => { event.preventDefault(); ask(input); }}><label className="sr-only" htmlFor="mari-question">{t('Sua pergunta', 'Your question', 'Tu pregunta')}</label><input id="mari-question" ref={field} maxLength={500} value={input} onChange={event => setInput(event.target.value)} placeholder={t('O que você quer saber?', 'What would you like to know?', '¿Qué quieres saber?')} /><button type="submit" disabled={!input.trim()} aria-label={t('Enviar pergunta', 'Send question', 'Enviar pregunta')}><Send size={18} /></button></form></aside>}
     <button ref={launcher} className={`mari-chat-launch ${visible || open ? 'is-visible' : ''}`} tabIndex={visible || open ? 0 : -1} aria-hidden={!(visible || open)} aria-expanded={open} aria-label={t('Pergunte à Mari', 'Ask Mari', 'Pregúntale a Mari')}
       onPointerLeave={() => clearTimeout(hoverTimer.current)}
-      onClick={() => { clearTimeout(hoverTimer.current); setOpen(true); requestAnimationFrame(() => field.current?.focus()); }}><img src="/assets/memoji-neutral.png" alt="" width="56" height="60" /><span>{t('Pergunte à Mari', 'Ask Mari', 'Pregúntale a Mari')}</span></button>
+      onClick={() => { clearTimeout(hoverTimer.current); posthog.capture('chat_opened', { language: lang }); setOpen(true); requestAnimationFrame(() => field.current?.focus()); }}><img src="/assets/memoji-neutral.png" alt="" width="56" height="60" /><span>{t('Pergunte à Mari', 'Ask Mari', 'Pregúntale a Mari')}</span></button>
   </>;
 }
