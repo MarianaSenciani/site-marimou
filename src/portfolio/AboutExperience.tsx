@@ -75,9 +75,9 @@ export function AboutExperience() {
   const cvHref = import.meta.env.DEV ? `/api/cv/pdf?lang=${lang}` : `/${cvFile}`;
 
   const headline = t(
-    'Do desenho ao produto.',
-    'From drawing to product.',
-    'Del dibujo al producto.'
+    'Do desenho ao produto',
+    'From drawing to product',
+    'Del dibujo al producto'
   );
 
   const leadText = t(

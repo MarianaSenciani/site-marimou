@@ -148,8 +148,8 @@
   cursor: pointer;
 }
 .mm-site-header__lang summary::-webkit-details-marker { display: none; }
-.mm-site-header__lang[open] summary svg { transform: rotate(180deg); }
-.mm-site-header__lang summary svg { transition: transform var(--mm-motion-quick); }
+.mm-site-header__lang[open] summary svg:not(.language-flag) { transform: rotate(180deg); }
+.mm-site-header__lang summary svg:not(.language-flag) { transition: transform var(--mm-motion-quick); }
 .mm-site-header__lang-panel {
   position: absolute;
   top: calc(100% + var(--mm-space-sm));

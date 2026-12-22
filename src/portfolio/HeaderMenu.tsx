@@ -107,7 +107,7 @@ export function SiteHeader({ path, onToggleMotion, motionDisabled }: { path: str
       </div>
       <div className="mm-site-header__utilities">
         <details className="mm-site-header__lang">
-          <summary aria-label={t('Selecionar idioma', 'Select language', 'Elegir idioma')}>{LANG_CHIP[lang]}<ChevronDown size={12} aria-hidden="true" /></summary>
+          <summary aria-label={t('Selecionar idioma', 'Select language', 'Elegir idioma')}><LanguageFlag language={lang} /><ChevronDown size={12} aria-hidden="true" /></summary>
           <div className="mm-site-header__lang-panel">{langCodes.map(code => <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={event => { posthog.capture('language_changed', { language: code, previous_language: lang, source: 'language_menu' }); setLang(code); event.currentTarget.closest('details')!.open = false; }}><LanguageFlag language={code} /><span>{LANG_NAME[code]}</span></button>)}</div>
         </details>
         <button type="button" className="mm-site-header__icon" onClick={handleThemeToggle} aria-label={themeAria} title={themeAria}>{theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}</button>
@@ -137,5 +137,4 @@ export function SiteHeader({ path, onToggleMotion, motionDisabled }: { path: str
 }
 
 const MOBILE_QUERY = '(max-width: 959px)';
-const LANG_CHIP: Record<Language, string> = { pt: 'BR · PT', en: 'UK · EN', es: 'ES · ES' };
 const LANG_NAME: Record<Language, string> = { pt: 'Português', en: 'English', es: 'Español' };

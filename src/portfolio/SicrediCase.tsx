@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { animate, motion, useInView, useReducedMotion, useScroll } from 'framer-motion';
-import { Card } from '../../Design System/src/components/ui/card';
+import { useEffect, useRef, useState } from 'react';
+import { animate, useInView, useReducedMotion } from 'framer-motion';
+import { CaseCard, Chapter, DecisionCard, List, Progress, Roadmap } from './CaseBlocks';
 import { Reveal } from '@/components/ui/reveal';
 import { WordPullUp } from '@/components/ui/word-pull-up';
 import { useMotionPaused } from '@/components/ui/motion-context';
-import { ArrowRight, ArrowUpRight } from './ds-icons';
 import { CaseHero, CaseNext, CaseOverview, CasePrinciple, CaseReading, type CaseChapter } from './CaseLayout';
 import { useExperience } from './experience-context';
 import { Architecture, CampaignsSection, HeroVisual, MobileSection } from './SicrediMedia';
@@ -13,11 +12,6 @@ import '../../Design System/src/case-components.css';
 import './sicredi-case.css';
 
 const media = '/assets/cases/sicredi/';
-
-function Progress() {
-  const { scrollYProgress } = useScroll();
-  return <motion.div aria-hidden="true" className="sc-progress" style={{ scaleX: scrollYProgress }} />;
-}
 
 function Metric({ metric, count = false, period = false }: {
   metric: SicrediContent['metrics'][number]; count?: boolean; period?: boolean;
@@ -45,68 +39,6 @@ function Metric({ metric, count = false, period = false }: {
     <p>{label}</p>
     {period && <span>{metric.period}</span>}
   </div>;
-}
-
-function CaseCard({ children, selected = false, className = '' }: { children: ReactNode; selected?: boolean; className?: string }) {
-  return <Card as="article" className={`mm-card ${className}`.trim()} data-selected={selected}>{children}</Card>;
-}
-
-function List({ items, sign }: { items: string[]; sign?: '+' | '−' }) {
-  return <ul className="sc-list">{items.map(item => <li key={item}>
-    <span aria-hidden="true" data-negative={sign === '−'}>{sign ?? '•'}</span>{item}
-  </li>)}</ul>;
-}
-
-function Chapter({ chapter, data, children, aside }: {
-  chapter: CaseChapter; data: { title: string; intro: string }; children: ReactNode; aside?: ReactNode;
-}) {
-  const paused = useMotionPaused();
-  const [label, id] = chapter;
-  const content = <>
-    <Reveal><span className="sc-chapter-label">{label}</span></Reveal>
-    <WordPullUp id={id + '-title'} as="h2" className="sc-title" words={data.title} paused={paused} delayMultiple={0.035} />
-    <Reveal><p className="sc-intro">{data.intro}</p></Reveal>
-  </>;
-  return <section id={id} aria-labelledby={id + '-title'} className="sc-chapter wrap">
-    {aside ? <div className="sc-split"><div>{content}{children}</div>{aside}</div> : <>{content}{children}</>}
-  </section>;
-}
-
-function Roadmap({ phases }: { phases: SicrediContent['roadmap']['phases'] }) {
-  const paused = useMotionPaused();
-  const reduced = useReducedMotion();
-  const still = paused || !!reduced;
-
-  return (
-    <div className="sc-grid sc-three sc-timeline">
-      {phases.map((phase, i) => (
-        <motion.div
-          className="sc-phase"
-          key={phase.when}
-          initial={still ? false : { opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          animate={still ? { opacity: 1, y: 0 } : undefined}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={
-            still
-              ? { duration: 0 }
-              : {
-                  duration: 0.55,
-                  delay: i * 0.28,
-                  ease: [0.22, 1, 0.36, 1],
-                }
-          }
-        >
-          <div className="sc-date">{phase.when}</div>
-          <CaseCard>
-            <h3>{phase.title}</h3>
-            <p>{phase.description}</p>
-            <List items={phase.steps} />
-          </CaseCard>
-        </motion.div>
-      ))}
-    </div>
-  );
 }
 
 function PersonaAvatar({ photo, name, initials }: { photo: string; name: string; initials: string }) {
@@ -194,18 +126,7 @@ function Strategy({ strategy }: { strategy: SicrediContent['strategy'] }) {
   const { t } = useExperience();
   return <>
     <Reveal className="sc-grid">
-      {strategy.options.map(option => <CaseCard key={option.title} selected={option.selected}>
-        <div className="sc-option">
-          <h3>{option.title}</h3>
-          {option.selected && <span className="mm-tag solid">{t('Caminho escolhido', 'Chosen approach', 'Camino elegido')}</span>}
-        </div>
-        <ol className="sc-flow">{option.steps.map((step, i) => <li key={step}>
-          {i > 0 && <ArrowRight size={16} aria-hidden="true" />}<span>{step}</span>
-        </li>)}</ol>
-        <p className="sc-legend">{option.caption}</p>
-        <List items={option.pros} sign="+" />
-        <List items={option.cons} sign="−" />
-      </CaseCard>)}
+      {strategy.options.map(option => <DecisionCard key={option.title} option={option} badge={t('Caminho escolhido', 'Chosen approach', 'Camino elegido')} />)}
     </Reveal>
     <Reveal className="sc-reason"><h3>{strategy.reason}</h3><p>{strategy.closing}</p></Reveal>
   </>;
@@ -316,9 +237,6 @@ export function SicrediCase() {
         </Reveal>
       </section>
       <CaseNext href="/projetos/lwsa" label={t('Próximo case · LWSA', 'Next case · LWSA', 'Próximo caso · LWSA')} />
-      <div className="sc-ending wrap">
-        <a className="pill primary" href="/#contato">{t('Vamos construir algo juntos?', 'Shall we build something together?', '¿Construimos algo juntos?')}<ArrowUpRight size={17} /></a>
-      </div>
     </CaseReading>
   </main>;
 }

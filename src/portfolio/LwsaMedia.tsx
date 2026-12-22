@@ -19,12 +19,12 @@ export function LwsaPhoto({ src, title, alt }: { src: string; title: string; alt
   );
 }
 
-function DigitalTouchpoints() {
+export function DigitalTouchpoints({ device }: { device?: 'tablet' | 'phone' }) {
   const { t } = useExperience();
   return (
     <div className="lwsa-digital-stage">
       <div className="lwsa-digital-devices">
-        <div className="lwsa-digital-tablet">
+        {device !== 'phone' && <div className="lwsa-digital-tablet">
           <AndroidStatus />
           <div
             className="lwsa-digital-scroll"
@@ -33,10 +33,10 @@ function DigitalTouchpoints() {
             aria-label={t('Explore o site LWSA no tablet com o scroll', 'Scroll to explore LWSA on the tablet', 'Explora el sitio LWSA en la tablet')}
             data-lenis-prevent
           >
-            <img src="/assets/cases/lwsa/website.png" alt="Site LWSA" />
+            <img src="/assets/cases/lwsa/brand/site-full.jpg" alt="Site LWSA" />
           </div>
-        </div>
-        <div className="lwsa-digital-phone">
+        </div>}
+        {device !== 'tablet' && <div className="lwsa-digital-phone">
           <AndroidStatus />
           <div
             className="lwsa-digital-scroll"
@@ -45,30 +45,32 @@ function DigitalTouchpoints() {
             aria-label={t('Explore o Instagram no celular Android com o scroll', 'Scroll to explore Instagram on the Android phone', 'Explora Instagram en el celular Android')}
             data-lenis-prevent
           >
-            <img src="/assets/cases/lwsa/instagram.png" alt="Instagram lwsa.tech" />
+            <img src="/assets/cases/lwsa/brand/instagram-full.jpg" alt="Instagram lwsa.tech" />
           </div>
-        </div>
+        </div>}
       </div>
-      <p className="lwsa-digital-hint">{t('Explore as telas com o scroll.', 'Scroll to explore the screens.', 'Explora las pantallas con el scroll.')}</p>
+      {!device && <p className="lwsa-digital-hint">{t('Explore as telas com o scroll.', 'Scroll to explore the screens.', 'Explora las pantallas con el scroll.')}</p>}
     </div>
   );
 }
 
-function LwsaLaptopViewer({ paused, t }: { paused: boolean; t: (pt: string, en: string, es: string) => string }) {
+export function LwsaLaptopViewer({ paused, t }: { paused: boolean; t: (pt: string, en: string, es: string) => string }) {
   const stageRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(stageRef, { amount: 0.35, once: true });
+  const isInView = useInView(stageRef, { amount: 0.35 });
+  const [focused, setFocused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const userInteractingRef = useRef(false);
   const userTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (paused || !isInView) return;
+    if (paused || focused || !isInView) return;
 
     const el = scrollRef.current;
     if (!el) return;
 
     let animId: number;
+    let position = el.scrollTop;
     // States: waiting after lid opens -> scrolling down -> resting at bottom -> smooth glide up -> resting at top -> repeat
     let state: 'waiting_open' | 'scrolling_down' | 'pause_bottom' | 'scrolling_up' | 'pause_top' = 'waiting_open';
     let stateStartTime = performance.now();
@@ -79,7 +81,7 @@ function LwsaLaptopViewer({ paused, t }: { paused: boolean; t: (pt: string, en: 
     const OPEN_DELAY_MS = 1800;
     const BOTTOM_PAUSE_MS = 2400;
     const TOP_PAUSE_MS = 1600;
-    const SPEED_DOWN = 54; // px / sec (smooth, readable pace)
+    const SPEED_DOWN = 72; // px / sec (smooth, readable pace)
     const SPEED_UP = 420; // px / sec (swift and smooth return)
 
     const loop = (now: number) => {
@@ -95,7 +97,8 @@ function LwsaLaptopViewer({ paused, t }: { paused: boolean; t: (pt: string, en: 
               state = 'scrolling_down';
             }
           } else if (state === 'scrolling_down') {
-            el.scrollTop += SPEED_DOWN * delta;
+            position += SPEED_DOWN * delta;
+            el.scrollTop = position;
             if (el.scrollTop >= maxScroll - 2) {
               el.scrollTop = maxScroll;
               state = 'pause_bottom';
@@ -108,7 +111,7 @@ function LwsaLaptopViewer({ paused, t }: { paused: boolean; t: (pt: string, en: 
           } else if (state === 'scrolling_up') {
             el.scrollTop -= SPEED_UP * delta;
             if (el.scrollTop <= 2) {
-              el.scrollTop = 0;
+              position = el.scrollTop = 0;
               state = 'pause_top';
               stateStartTime = now;
             }
@@ -118,6 +121,8 @@ function LwsaLaptopViewer({ paused, t }: { paused: boolean; t: (pt: string, en: 
             }
           }
         }
+      } else {
+        position = el.scrollTop;
       }
 
       animId = requestAnimationFrame(loop);
@@ -127,9 +132,10 @@ function LwsaLaptopViewer({ paused, t }: { paused: boolean; t: (pt: string, en: 
 
     return () => {
       cancelAnimationFrame(animId);
+      userInteractingRef.current = false;
       if (userTimeoutRef.current) clearTimeout(userTimeoutRef.current);
     };
-  }, [isInView, paused, isHovered]);
+  }, [isInView, paused, isHovered, focused]);
 
   const onUserInteraction = () => {
     userInteractingRef.current = true;
@@ -176,6 +182,9 @@ function LwsaLaptopViewer({ paused, t }: { paused: boolean; t: (pt: string, en: 
               <div
                 ref={scrollRef}
                 className="lwsa-article-scroll"
+                role="region" aria-label="InvestNews" tabIndex={0} data-lenis-prevent
+                onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+                onTouchStart={onUserInteraction}
                 onWheel={onUserInteraction}
                 onTouchMove={onUserInteraction}
               >
@@ -270,9 +279,9 @@ export function LwsaMedia({ chapter }: { chapter: number }) {
           <p className="lwsa-press-eyebrow">{t('Na imprensa · InvestNews', 'In the press · InvestNews', 'En la prensa · InvestNews')}</p>
           <h3>
             {t(
-              'A nova fase da marca ganhou espaço no noticiário.',
-              'The brand’s new phase made it into the news.',
-              'La nueva etapa de la marca ganó espacio en las noticias.'
+              'A nova fase da marca ganhou espaço no noticiário',
+              'The brand’s new phase made it into the news',
+              'La nueva etapa de la marca ganó espacio en las noticias'
             )}
           </h3>
           <p>

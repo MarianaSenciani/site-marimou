@@ -88,7 +88,7 @@ export function Recommendations({ avatars }: { avatars?: readonly string[] } = {
   }, [paused, interacting, index, isExtraLongQuote, isLongQuote, entries.length]);
   return <section id="recomendacoes" className="experience-section recommendations wrap" aria-roledescription={t('Carrossel de recomendações', 'Recommendation carousel', 'Carrusel de recomendaciones')}
     onPointerEnter={() => setInteracting(true)} onPointerLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
-    <WordPullUp as="h2" paused={paused} words={t('O que dizem sobre meu trabalho.', 'What people say about my work.', 'Lo que dicen sobre mi trabajo.')} />
+    <WordPullUp as="h2" paused={paused} words={t('O que dizem sobre meu trabalho', 'What people say about my work', 'Lo que dicen sobre mi trabajo')} />
     <div className="testimonial-stage">
       <span className="testimonial-number" aria-hidden="true">0{index + 1}</span>
       <AnimatePresence mode="wait" initial={false}>

@@ -71,7 +71,7 @@ export function BadgeExperience() {
         <div className="badge-face badge-face-back" aria-hidden={!revealed}><img src="/assets/badge/back.svg?v=89edd69b" alt={t('Verso do crachá de Mariana Senciani', 'Back of Mariana Senciani’s badge', 'Reverso de la credencial de Mariana Senciani')} draggable={false} />
           <img
             className="badge-qr-code"
-            src="/assets/badge/whatsapp-qr.svg?v=1"
+            src="/assets/badge/whatsapp-qr.png?v=2"
             alt={t('QR code para WhatsApp de Mariana Senciani (w.app/marimou)', 'QR code for Mariana Senciani’s WhatsApp (w.app/marimou)', 'Código QR para el WhatsApp de Mariana Senciani (w.app/marimou)')}
             draggable={false}
           />

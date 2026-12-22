@@ -3,9 +3,9 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
   return {
     hero: {
       title: t(
-        "Explicar crédito no lugar certo: das redes sociais para uma página própria.",
-        "Explaining credit in the right place: from social media to a dedicated page.",
-        "Explicar el crédito en el lugar adecuado: de las redes sociales a una página propia.",
+        "Explicar crédito no lugar certo: das redes sociais para uma página própria",
+        "Explaining credit in the right place: from social media to a dedicated page",
+        "Explicar el crédito en el lugar adecuado: de las redes sociales a una página propia",
       ),
       subtitle: t(
         "Entre fevereiro e setembro de 2025, atuei como Product Designer do projeto, do discovery ao acompanhamento das páginas no ar. As entrevistas mudaram a estratégia: em vez de concentrar tudo nas redes sociais, criamos landing pages dedicadas para cada campanha.",
@@ -58,7 +58,7 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
       {label: t("Impacto", "Impact", "Impacto"), id: "impacto"},
     ],
     roadmap: {
-      title: t("De fevereiro a setembro, três fases.", "Three phases from February to September.", "De febrero a septiembre, tres fases."),
+      title: t("De fevereiro a setembro, três fases", "Three phases from February to September", "De febrero a septiembre, tres fases"),
       intro: t(
         "O primeiro mês foi dedicado a entender o comportamento das pessoas. No segundo, transformamos os aprendizados em páginas. A partir de abril, colocamos a solução no ar e acompanhamos o uso até setembro, ajustando o que fosse necessário.",
         "We spent the first month understanding people’s behavior. In the second, we turned those findings into pages. In April, we launched the pages and monitored usage through September, making adjustments as needed.",
@@ -117,9 +117,9 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
     },
     research: {
       title: t(
-        "No começo, a aposta era usar as redes sociais como principal canal.",
-        "At the beginning, the bet was to use social media as the main channel.",
-        "Al principio, la apuesta era usar las redes sociales como canal principal.",
+        "No começo, a aposta era usar as redes sociais como principal canal",
+        "At the beginning, the bet was to use social media as the main channel",
+        "Al principio, la apuesta era usar las redes sociales como canal principal",
       ),
       intro: t(
         "O projeto começou junto aos times de design e mídia paga. A ideia era usar banners, posts e vídeos curtos para apresentar as ofertas e levar as pessoas direto para o atendimento. Esse mesmo canal também funcionaria para explicar produtos financeiros com mais detalhes?",
@@ -173,9 +173,9 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
       ],
       personasHeading: {
         title: t(
-          "Personas que guiaram a experiência.",
-          "Personas that guided the experience.",
-          "Personas que guiaron la experiencia.",
+          "Personas que guiaram a experiência",
+          "Personas that guided the experience",
+          "Personas que guiaron la experiencia",
         ),
         subtitle: t(
           "Sintetizamos as entrevistas de campo em dois perfis completos que representam os públicos prioritários do projeto na região Centro-Norte.",
@@ -266,9 +266,9 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
         },
       ],
       callout: t(
-        "As entrevistas mudaram o rumo do projeto.",
-        "The interviews changed the direction of the project.",
-        "Las entrevistas cambiaron el rumbo del proyecto.",
+        "As entrevistas mudaram o rumo do projeto",
+        "The interviews changed the direction of the project",
+        "Las entrevistas cambiaron el rumbo del proyecto",
       ),
     },
     quote: t(
@@ -285,7 +285,7 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
       { text: "." },
     ],
     strategy: {
-      title: t("Landing pages dedicadas para cada campanha.", "A dedicated landing page for each campaign.", "Landing pages específicas para cada campaña."),
+      title: t("Landing pages dedicadas para cada campanha", "A dedicated landing page for each campaign", "Landing pages específicas para cada campaña"),
       intro: t(
         "Com esse aprendizado, passamos a trabalhar também com o time de tecnologia. A proposta foi criar páginas dedicadas para cada campanha, com contexto suficiente para a pessoa entender a oferta antes de falar com o atendimento.",
         "With this learning, we also began working with the tech team. The proposal was to create dedicated pages for each campaign, with enough context for people to understand the offer before talking to customer service.",
@@ -354,9 +354,9 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
         },
       ],
       reason: t(
-        "A landing page passou a responder as dúvidas antes do WhatsApp.",
-        "The landing page started answering questions before WhatsApp.",
-        "La landing page pasó a responder las dudas antes del WhatsApp.",
+        "A landing page passou a responder as dúvidas antes do WhatsApp",
+        "The landing page started answering questions before WhatsApp",
+        "La landing page pasó a responder las dudas antes del WhatsApp",
       ),
       closing: t(
         "Em vez de mandar a pessoa direto para um bot de triagem, a página explicava o produto, respondia dúvidas frequentes e deixava mais claro qual seria o próximo passo. Uma decisão de experiência: responder às dúvidas antes de chegar ao atendimento.",
@@ -366,9 +366,9 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
     },
     architecture: {
       title: t(
-        "A estrutura seguia a forma como as pessoas diziam procurar informação.",
-        "The structure followed the way people said they looked for information.",
-        "La estructura seguía la forma en que las personas decían buscar información.",
+        "A estrutura seguia a forma como as pessoas diziam procurar informação",
+        "The structure followed the way people said they looked for information",
+        "La estructura seguía la forma en que las personas decían buscar información",
       ),
       intro: t(
         "Nas entrevistas, um padrão apareceu com frequência: primeiro entender a proposta, depois descobrir o que era possível fazer e só então aprofundar os detalhes. A ordem do conteúdo faz parte da experiência.",
@@ -417,9 +417,9 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
     },
     campaigns: {
       title: t(
-        "A mesma base, adaptada para três campanhas.",
-        "The same foundation, adapted for three campaigns.",
-        "La misma base, adaptada para tres campañas.",
+        "A mesma base, adaptada para três campanhas",
+        "The same foundation, adapted for three campaigns",
+        "La misma base, adaptada para tres campañas",
       ),
       intro: t(
         "PJ e Agro usaram praticamente a mesma estrutura. Na campanha de Cuiabá, mantivemos a lógica de conteúdo, mas com mais liberdade visual para acompanhar o contexto esportivo.",
@@ -460,7 +460,7 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
       ],
     },
     mobile: {
-      title: t("O celular era o principal ponto de acesso.", "The phone was the main point of access.", "El celular era el principal punto de acceso."),
+      title: t("O celular era o principal ponto de acesso", "The phone was the main point of access", "El celular era el principal punto de acceso"),
       intro: t(
         "Nos dados de uso posteriores ao lançamento, cerca de 96% das sessões analisadas vieram de dispositivos móveis. Isso reforça por que a experiência precisava funcionar bem no celular desde o início.",
         "After launch, about 96% of the sessions we analyzed came from mobile devices. That reinforced why the experience needed to work well on a phone from the start.",
@@ -474,9 +474,9 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
     },
     adjustments: {
       title: t(
-        "Os dados mostraram quando a estrutura precisava mudar.",
-        "The data showed when the structure needed to change.",
-        "Los datos mostraron cuándo la estructura necesitaba cambiar.",
+        "Os dados mostraram quando a estrutura precisava mudar",
+        "The data showed when the structure needed to change",
+        "Los datos mostraron cuándo la estructura necesitaba cambiar",
       ),
       intro: t(
         "O stakeholder queria mudar a ordem do conteúdo e as cores, e colocar a interação antes da informação principal. Ele foi muito resistente, e aplicamos a mudança. Os dados do analytics mostraram que não estava dando certo: as pessoas chegavam pela mídia paga e não permaneciam na página, com evasão grande e queda no tempo de rolagem. Levamos os dados ao stakeholder, ele aprovou o ajuste e, um mês depois, os dados consolidados mostraram uma melhora grande. São os layouts que estão no ar hoje.",
@@ -553,9 +553,9 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
       learnedCard: {
         label: t("O que aprendi", "What I learned", "Lo que aprendí"),
         title: t(
-          "A estrutura segue a forma como a pessoa procura informação.",
-          "The structure follows how people look for information.",
-          "La estructura sigue la forma en que se busca la información.",
+          "A estrutura segue a forma como a pessoa procura informação",
+          "The structure follows how people look for information",
+          "La estructura sigue la forma en que se busca la información",
         ),
         body: t(
           "Separar atração e explicação respeitou a forma como as pessoas buscavam contexto antes de decidir. O formato precisa acompanhar a necessidade real do usuário.",
@@ -566,9 +566,9 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
     },
     impact: {
       title: t(
-        "As páginas continuaram recebendo tráfego depois do projeto.",
-        "The pages kept receiving traffic after the project.",
-        "Las páginas siguieron recibiendo tráfico después del proyecto.",
+        "As páginas continuaram recebendo tráfego depois do projeto",
+        "The pages kept receiving traffic after the project",
+        "Las páginas siguieron recibiendo tráfico después del proyecto",
       ),
       intro: t(
         "As páginas somaram mais de 260 mil sessões, quase todas no celular, e 5.000 sessões com ação de contato: pessoas que vieram da landing page e clicaram em \"Entrar em contato\". O contato era a métrica de sucesso do projeto.",
@@ -629,9 +629,9 @@ export function sicrediContent(t: (pt: string, en: string, es: string) => string
     reflection: {
       title: t("O que eu levo deste projeto", "What I take away from this project", "Lo que me llevo de este proyecto"),
       lead: t(
-        "Product Design pode começar antes da primeira tela.",
-        "Product Design can start before the first screen.",
-        "El diseño de producto puede empezar antes de la primera pantalla.",
+        "Product Design pode começar antes da primeira tela",
+        "Product Design can start before the first screen",
+        "El diseño de producto puede empezar antes de la primera pantalla",
       ),
       items: [
         t(

@@ -802,14 +802,46 @@ html body .portfolio-site.experience-site main.sicredi-case .case-principle-scen
   padding-block: var(--mm-space-md);
 }
 .sicredi-case .sc-campaigns-scene .sc-sticky-head .sc-intro {
-  margin-block: var(--mm-space-sm) var(--mm-space-xl);
+  margin-block: var(--mm-space-sm) var(--mm-space-lg);
 }
 .sicredi-case .sc-campaigns-scene .sc-gallery {
-  gap: var(--mm-space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 310px);
+  gap: clamp(24px, 3vw, 40px);
+  align-items: stretch;
 }
 .sicredi-case .sc-campaigns-scene .sc-panels .mm-browser {
-  width: min(100%, calc((100svh - 410px) * 2.2));
-  margin-inline: auto;
+  width: min(100%, calc((100svh - 290px) * 2.2));
+  margin-inline: 0;
+}
+.sicredi-case .sc-campaigns-scene .sc-gallery-bar {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--mm-space-lg);
+  height: 100%;
+}
+.sicredi-case .sc-campaigns-scene .sc-gallery-bar .sc-selectors {
+  justify-content: flex-start;
+}
+.sicredi-case .sc-campaigns-scene .sc-gallery-meta {
+  flex: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--mm-space-12);
+  text-align: left;
+}
+.sicredi-case .sc-campaigns-scene .sc-gallery-meta-copy h3 {
+  font: var(--mm-text-h4-weight) var(--mm-text-h4-size)/var(--mm-text-h4-line) var(--mm-display);
+}
+.sicredi-case .sc-campaigns-scene .sc-gallery-meta-copy p {
+  margin-top: var(--mm-space-sm);
+  font: 400 var(--mm-text-body-sm-size)/var(--mm-text-body-sm-line) var(--mm-body);
+}
+.sicredi-case .sc-campaigns-scene .sc-gallery-count {
+  order: -1;
 }
 .sicredi-case .sc-mobile-scene .sc-intro {
   margin-block: var(--mm-space-md) var(--mm-space-lg);
@@ -872,6 +904,8 @@ html body .portfolio-site.experience-site main.sicredi-case .case-principle-scen
   .sicredi-case { --sc-gap: var(--mm-space-md); --sc-block: var(--mm-space-32); }
   .sicredi-case .mm-card { padding: var(--mm-space-20); }
   .sicredi-case .mm-card.sc-persona-card { grid-template-columns: minmax(0, 1fr); gap: var(--mm-space-lg); }
+  .sicredi-case .sc-campaigns-scene .sc-gallery { grid-template-columns: minmax(0, 1fr); gap: var(--mm-space-md); }
+  .sicredi-case .sc-campaigns-scene .sc-panels .mm-browser { width: 100%; }
   .sc-architecture-body { grid-template-columns: 1fr; gap: var(--mm-space-lg); }
   .sc-laptop-perspective { width: 100%; }
   .sc-person { align-items: start; }
