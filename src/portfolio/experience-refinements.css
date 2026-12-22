@@ -84,11 +84,6 @@ html.lenis { scroll-behavior: auto; }
   text-decoration: none;
 }
 
-.hero-first-project-link span {
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 4px;
-}
-
 .hero-first-project-link svg {
   box-sizing: content-box;
   flex: none;
