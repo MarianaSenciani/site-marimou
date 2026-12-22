@@ -9,17 +9,6 @@ type Opening = { summary: string; highlights: string[][] };
 export function useCaseOpening(id: string): Opening | undefined {
   const { t } = useExperience();
   const openings: Record<string, Opening> = {
-    sicredi: {
-      summary: t(
-        'Trabalhando pela Sioux, participei da investigação com gerentes e públicos locais, da definição da abordagem junto a estratégia, redação e mídia e conduzi o design das páginas. O objetivo era explicar serviços e oferecer um próximo passo compreensível.',
-        'Working through Sioux, I took part in the research with managers and local audiences, in defining the approach together with strategy, copywriting, and media, and I led the page design. The goal was to explain services and offer an understandable next step.',
-        'Trabajando por medio de Sioux, participé en la investigación con gerentes y públicos locales, en la definición del enfoque junto con estrategia, redacción y medios, y conduje el diseño de las páginas. El objetivo era explicar los servicios y ofrecer un siguiente paso comprensible.'),
-      highlights: [
-        [t('+260 mil', '+260K', '+260 mil'), t('Sessões registradas nas três URLs · jan–jun/2025.', 'Sessions recorded across the three URLs · Jan–Jun 2025.', 'Sesiones registradas en las tres URL · ene–jun/2025.')],
-        ['≈96%', t('Acessos mobile nos dados posteriores.', 'Mobile access in the later data.', 'Accesos móviles en los datos posteriores.')],
-        ['592', t('Sessões com ação de contato.', 'Sessions with a contact action.', 'Sesiones con una acción de contacto.')],
-      ],
-    },
     lwsa: {
       summary: t(
         'Conduzi a direção visual da evolução de Locaweb Company para LWSA e as aprovações com as partes interessadas. Com Relações Públicas, pesquisei o posicionamento desejado e participei do benchmarking que orientou a marca.',
@@ -57,29 +46,6 @@ function Artifact({ title, caption }: { title: string; caption: string }) {
 
 export function CaseSectionDetails({ id, chapter }: { id: string; chapter: number }) {
   const { t } = useExperience();
-  if (id === 'sicredi') return <div className="case-section-details">
-    {chapter === 0 && <Cards items={[
-      [t('Gerentes das agências', 'Branch managers', 'Gerentes de las agencias'), t('O que as pessoas perguntavam e como os serviços eram explicados no atendimento.', 'What people asked and how services were explained during customer service.', 'Lo que las personas preguntaban y cómo se explicaban los servicios en la atención.')],
-      [t('Clientes e empreendedores', 'Customers and entrepreneurs', 'Clientes y emprendedores'), t('Hábitos, necessidades e linguagem de quem vive o contexto da região.', 'Habits, needs, and language of the people who live the region’s context.', 'Hábitos, necesidades y lenguaje de quienes viven el contexto de la región.')],
-      [t('Equipe multidisciplinar', 'Multidisciplinary team', 'Equipo multidisciplinario'), t('Estratégia, redação, mídia e design conectando os achados à comunicação.', 'Strategy, copywriting, media, and design connecting the findings to communication.', 'Estrategia, redacción, medios y diseño conectando los hallazgos con la comunicación.')],
-    ]}/>}
-    {chapter === 1 && <Artifact title={t('Mapa de achados da pesquisa', 'Research findings map', 'Mapa de hallazgos de la investigación')} caption={t('Sínteses anonimizadas e sua relação com as decisões de conteúdo. Os registros públicos ainda estão sendo selecionados.', 'Anonymized syntheses and how they relate to content decisions. The public records are still being selected.', 'Síntesis anonimizadas y su relación con las decisiones de contenido. Los registros públicos aún se están seleccionando.')}/>}
-    {chapter === 2 && <><Cards items={[
-      [t('Aplicativo', 'App', 'Aplicación'), t('Alternativa considerada no início da discussão.', 'Alternative considered at the start of the discussion.', 'Alternativa considerada al inicio de la discusión.')],
-      ['Landing pages', t('Canal escolhido para reunir informação e oferecer caminhos de ação.', 'Channel chosen to gather information and offer paths to action.', 'Canal elegido para reunir información y ofrecer caminos de acción.')],
-      [t('Posts e vídeos', 'Posts and videos', 'Posts y videos'), t('Alternativas de distribuição, com limites para explicar o assunto inteiro.', 'Distribution alternatives, with limits for explaining the whole subject.', 'Alternativas de distribución, con límites para explicar todo el tema.')],
-    ]}/><div className="architecture-flow">{[
-      [t('Primeira mensagem', 'First message', 'Primer mensaje'), t('Qual necessidade vem antes?', 'Which need comes first?', '¿Qué necesidad viene primero?')],
-      [t('Explicação', 'Explanation', 'Explicación'), t('Como apresentar os serviços?', 'How to present the services?', '¿Cómo presentar los servicios?')],
-      [t('Clareza e confiança', 'Clarity and trust', 'Claridad y confianza'), t('Quais dúvidas responder?', 'Which questions to answer?', '¿Qué dudas responder?')],
-      [t('Próximo passo', 'Next step', 'Siguiente paso'), t('Abertura de conta ou WhatsApp.', 'Account opening or WhatsApp.', 'Apertura de cuenta o WhatsApp.')],
-    ].map(([title, body], i) => <article key={i}><span>0{i + 1}</span><h3>{title}</h3><p>{body}</p><ArrowRight aria-hidden="true"/></article>)}</div><p className="case-curation-note">{t('Esquema de leitura em validação; não representa uma reprodução da ordem final das campanhas.', 'Reading scheme under validation; it does not reproduce the final order of the campaigns.', 'Esquema de lectura en validación; no representa una reproducción del orden final de las campañas.')}</p></>}
-    {chapter === 3 && <Cards items={[
-      [t('Alcance', 'Reach', 'Alcance'), t('257.417 sessões registradas nas duas landing pages; sessões não equivalem a pessoas únicas.', '257,417 sessions recorded across the two landing pages; sessions are not equivalent to unique people.', '257.417 sesiones registradas en las dos landing pages; las sesiones no equivalen a personas únicas.')],
-      [t('Permanência', 'Time on page', 'Permanencia'), t('De 21 para 28 segundos de tempo médio. Esse indicador não é uma taxa de retenção.', 'From 21 to 28 seconds of average time. This indicator is not a retention rate.', 'De 21 a 28 segundos de tiempo promedio. Este indicador no es una tasa de retención.')],
-      [t('Aprendizado', 'Learning', 'Aprendizaje'), t('Pesquisa, conteúdo, experiência e mídia atuaram juntos. A leitura dos números considera esse contexto.', 'Research, content, experience, and media worked together. Reading the numbers takes that context into account.', 'Investigación, contenido, experiencia y medios actuaron juntos. La lectura de los números considera ese contexto.')],
-    ]}/>}
-  </div>;
   if (id === 'lwsa') return <div className="case-section-details">
     {chapter === 0 && <LwsaEcosystem />}
     {chapter === 1 && <Cards items={[

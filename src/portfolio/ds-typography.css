@@ -15,6 +15,7 @@
   /* Display/Scene -> Heading/Section H2 (42/50) para aberturas de case proporcionais */
   html body .portfolio-site.experience-site :is(
     .standard-project-case .case-opening-title,
+    .sicredi-case .case-opening-title,
     .livo-case .case-opening-title,
     .case-principle-title,
     .sc-campaign-info strong,
@@ -40,7 +41,6 @@
     .project-index-title,
     .about-v1-copy h1,
     .photo-story-copy h2,
-    .sicredi-case .case-opening-title,
     .sc-title,
     .sc-architecture-copy article h3,
     .standard-project-case .case-opening-highlights strong,

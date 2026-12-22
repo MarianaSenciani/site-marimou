@@ -142,7 +142,7 @@ export function CasePrinciple({
   pill,
 }: {
   id?: string;
-  lead: string;
+  lead?: string;
   segments: readonly PrincipleSegment[];
   pill?: string;
 }) {
@@ -186,17 +186,19 @@ export function CasePrinciple({
           className="wrap"
           style={still || isMobile ? { scale: 1 } : { scale: titleScale }}
         >
-          <motion.p
-            className="case-principle-lead"
-            initial={still ? false : { opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            animate={still ? { opacity: 1, y: 0 } : undefined}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: still ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
-            style={still || isMobile ? { opacity: 1, y: 0 } : { opacity: leadOpacity }}
-          >
-            {lead}
-          </motion.p>
+          {lead && (
+            <motion.p
+              className="case-principle-lead"
+              initial={still ? false : { opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              animate={still ? { opacity: 1, y: 0 } : undefined}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: still ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
+              style={still || isMobile ? { opacity: 1, y: 0 } : { opacity: leadOpacity }}
+            >
+              {lead}
+            </motion.p>
+          )}
           <motion.h2
             key={fullText}
             id={id}

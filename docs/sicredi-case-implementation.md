@@ -1,39 +1,30 @@
-# Sicredi Centro-Norte — página final
+# Sicredi Centro-Norte
 
-Implementação local em `/projetos/sicredi`, a partir do wireframe V5 e do prompt fornecidos por Mariana em 13/10/2026.
+A página em `/projetos/sicredi` usa a estrutura do wireframe e o conteúdo público de `case.json` do pacote `case-sicredi-centro-norte` de dezembro de 2026. Os wireframes anteriores permanecem como histórico.
 
-## Fonte de verdade
+## Conteúdo
 
-- Wireframe preservado em `Wireframes/sicredi_case_wireframe_v5.html`.
-- Página: `src/portfolio/SicrediCase.tsx`; estilos isolados: `src/portfolio/sicredi-case.css`.
-- Narrativa: hipótese inicial → entrevistas → mudança de canal → arquitetura → quatro campanhas → acompanhamento → continuidade de uso → reflexão.
-- Papel: Product Designer. Trabalho original: 2024, três meses.
-- Os três highlights são +260 mil sessões, aproximadamente 96% de acessos mobile e 592 sessões com ação de contato. São dados posteriores de jan–jun/2025 para PJ, Agro e Cuiabá, sem deduplicação entre URLs. Não equivalem a usuários únicos, contas abertas ou uma conversão atribuída ao trabalho de 2024.
-- O comparativo de fluxos é uma decisão de experiência; não é apresentado como experimento A/B formal.
+Mariana atuou como Product Designer entre fevereiro e setembro de 2025. As landing pages foram lançadas em abril e acompanhadas até setembro. Os destaques são mais de 260 mil sessões, aproximadamente 96% de acessos em dispositivos móveis e 5.000 sessões com ação de contato. O último número indica cliques em “Entrar em contato”. A conversão em contas abertas não foi medida.
 
-## Assets públicos
+Os oito capítulos são Roadmap, Pesquisa, Estratégia, Estrutura, Campanhas, Mobile, Ajustes e Impacto. A reflexão sobre o uso de IA vem antes de “O que eu levo deste projeto”. O próximo case é LWSA.
 
-`public/assets/cases/sicredi/` contém somente os seis vídeos e seis screenshots indicados pela usuária. Os originais permanecem no Drive local. Relatórios, PDFs de Clarity e documentos completos de pesquisa não foram copiados nem expostos.
+## Implementação
 
-- PJ: screenshots e gravações desktop/mobile.
-- Agro: screenshots e gravações desktop/mobile. O PNG mobile fornecido é um recorte; o vídeo representa a navegação completa.
-- Cuiabá: screenshots e gravações desktop/mobile. A captura mobile contém áreas em branco; a gravação é priorizada nas molduras.
-- Amazonas: asset pendente, identificado no código e na galeria. Não substituir pela interface de outra campanha.
-- Janice Souza e João Carlos: personas sintetizadas conforme o wireframe; retratos pendentes, representados por iniciais. Não associar fotos de pessoas reais das campanhas às personas sem definição da usuária.
-- Moldura de smartphone: construída em CSS porque não foi fornecido um frame PNG. Vídeo sem corte e sem deformação.
+- `src/portfolio/sicredi-content.ts` reúne os textos em português, inglês e espanhol. Apenas os campos públicos entram na aplicação.
+- `src/portfolio/SicrediCase.tsx` compõe a abertura, a ficha, a navegação e o link para o próximo projeto com os componentes de `CaseLayout.tsx`. A lista de capítulos alimenta os links, atalhos laterais e etiquetas.
+- `src/portfolio/SicrediMedia.tsx` controla a galeria e os recortes de tela. Os arquivos originais estão em `public/assets/cases/sicredi/`.
+- `Design System/src/components/ui/card.jsx`, `Design System/src/case-components.css` e `Design System/src/device-frames.jsx` são compartilhados pelo catálogo e pelo site. O raio dos cards vem de `--mm-radius-card` em `Design System/src/tokens.css`.
+- `src/portfolio/sicredi-case.css` define as composições deste projeto. Os acentos roxo e magenta do roadmap usam as cores do tema Tailwind do site. A página respeita o tema e a preferência de movimento do portfólio.
 
-## Comportamento
+## Interações e mídias
 
-- Hero com três highlights à esquerda, screenshot desktop e vídeos mobile em camadas à direita; ordem texto → highlights → visual no mobile.
-- Roadmap de três meses: linha avança e fase ativa muda conforme scroll; seleção também disponível por botão.
-- Anatomia conceitual da landing page: sticky no desktop com quatro fases. No mobile ou com redução de movimento, todo o texto permanece visível sem pinagem.
-- Galeria: seleção da campanha, troca desktop/mobile, enquadramento do screenshot acompanhando o scroll, opção de gravação desktop e screenshot completo expansível.
-- Mídia carrega próximo do viewport. Vídeos são muted, loop e playsinline, pausando fora do viewport, na pausa de motion ou com aba oculta.
-- Framer Motion e padrões de texto já existentes foram reutilizados. Não foram adicionadas bibliotecas de animação.
-- Estilos usam fontes, grid, tokens, containers e CTA do site. Fundo, header e footer preservados.
+- A abertura combina a captura PJ no navegador e Agro no Android.
+- Estrutura mostra os quatro passos como texto e a gravação de PJ. Campanhas usa abas com setas, Home e End. A altura da galeria é reservada pelo conteúdo mais alto.
+- A gravação dentro da moldura é substituída pela captura rolável quando o leitor foca ou rola o conteúdo. Com movimento reduzido, a captura é exibida diretamente.
+- Mobile mostra quatro trechos da captura vertical original de PJ. Ao substituir o arquivo, conferir as posições em `mobilePositions`.
+- Amazonas mostra “Imagem em atualização”. Quando as mídias estiverem disponíveis, conferir os arquivos de desktop e preencher o campo `asset` dessa campanha.
+- Continuam fora da página o tempo de leitura antes e depois, o tamanho da amostra e a ferramenta do teste online, a atribuição dos contatos ao design e as respostas pendentes sobre o uso de IA.
 
-## Compatibilidade
+## Verificação local
 
-Tailwind e Vite foram alinhados à configuração já existente do repositório (Tailwind 3 / Vite 5), corrigindo o conflito causado pelas versões 4 / 8 instaladas. Sem migração de identidade visual ou configuração de estilos.
-
-O case mantém a copy aprovada em português; os controles gerais do site continuam com seus idiomas existentes. Não foi criada uma tradução automática da narrativa.
+Com o servidor em `localhost:3000`, execute `node scripts/verify-sicredi.mjs`. O teste usa Chrome e as fontes locais do catálogo. Verifica a entrada pela lista de projetos, os tokens de raio, os capítulos, as abas, os quatro recortes do Android, o movimento reduzido e a saída para LWSA em 1440 e 375 px.

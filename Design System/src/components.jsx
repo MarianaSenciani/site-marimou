@@ -12,7 +12,7 @@ import { Avatar as UiAvatar, AvatarImage, AvatarFallback } from './components/ui
 import { Badge as UiBadge } from './components/ui/badge'
 import { Card as UiCard, CardHeader, CardTitle, CardContent } from './components/ui/card'
 import { ProjectCard } from './portfolio-patterns'
-import { AndroidStatus } from '../../src/portfolio/AndroidStatus'
+export { BrowserFrame, PhoneFrame } from './device-frames'
 
 export function Wordmark() {
   return <span className="mm-mark"><b>mari</b>mou<i aria-hidden="true">✳︎</i></span>
@@ -108,10 +108,4 @@ export function Recommendation({ entries }) {
   const [index, setIndex] = useState(0)
   const item = entries[index]
   return <article className="mm-quote"><div aria-live="polite"><blockquote>“{item.quote}”</blockquote><div className="mm-row"><Avatar name={item.name} src={item.avatar}/><span>{item.name}<small>{item.role}</small></span></div></div><footer><IconButton label="Anterior" onClick={() => setIndex((index + entries.length - 1) % entries.length)}><ArrowLeft size={16}/></IconButton><small>{index+1} / {entries.length}</small><IconButton label="Próxima" onClick={() => setIndex((index+1) % entries.length)}><ArrowRight size={16}/></IconButton></footer></article>
-}
-export function BrowserFrame({ src, label, children }) {
-  return <figure className="mm-browser"><figcaption><span className="mm-browser-lights" aria-hidden="true"><i/><i/><i/></span><span aria-hidden="true">‹　›</span><span className="mm-browser-address">{label}</span><span aria-hidden="true">↗　＋</span></figcaption>{children || <img src={src} alt={label}/>}</figure>
-}
-export function PhoneFrame({ src, label, children }) {
-  return <figure className="mm-phone"><AndroidStatus/>{children || <img src={src} alt={label}/>}</figure>
 }
