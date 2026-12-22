@@ -190,12 +190,12 @@ export function AboutExperience() {
                 <div ref={isLast ? lastEntryRef : undefined}>
                   <span className="career-dot" ref={isLast ? lastDotRef : undefined} aria-hidden="true">{isLast ? '✳' : '•'}</span>
                   <span className="career-context">
-                    {['Educação · Liderança criativa', 'Publicidade · Dados e mídia', 'Varejo óptico e e-commerce', 'Ecossistema de tecnologia', 'Projeto Sicredi Centro-Norte', 'B2B SaaS · Gestão de performance e RH'][i]}
+                    {['Educação · Liderança criativa', 'Varejo óptico e e-commerce', 'Ecossistema de tecnologia', 'Filial Sicredi Centro-Norte', 'Sistema de liderança e gestão de pessoas'][i]}
                   </span>
                   <h3>{title}</h3>
                   <p>{text}</p>
                   <div className="case-tags">
-                    {[['Liderança criativa', 'Planejamento', 'Educação'], ['Métricas de mídia', 'Análise de dados', 'Apresentações'], ['Heurísticas', 'Testes', 'E-commerce', 'UX'], ['Pesquisa', 'UX web', 'Marca', 'Alinhamento entre áreas'], ['Pesquisa de contexto', 'Mobile-first', 'Arquitetura', 'Métricas'], ['Discovery', 'Priorização', 'PRDs e histórias', 'Design System']][i].map(tag => (
+                    {[['Liderança criativa', 'Planejamento', 'Educação'], ['Heurísticas', 'Testes', 'E-commerce', 'UX'], ['Pesquisa', 'UX web', 'Marca', 'Alinhamento entre áreas'], ['Pesquisa de contexto', 'Mobile-first', 'Arquitetura', 'Métricas'], ['Discovery', 'Priorização', 'PRDs e histórias', 'Design System']][i].map(tag => (
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>

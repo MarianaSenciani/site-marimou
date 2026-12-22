@@ -376,6 +376,20 @@ export function CampaignsSection({ id, label, data }: {
         </div>
 
         <div className="sc-gallery">
+          <div className="sc-panels">
+            {data.tabs.map(({ name, asset }, i) => (
+              <div
+                key={name}
+                role="tabpanel"
+                id={'sc-panel-' + i}
+                aria-labelledby={'sc-tab-' + i}
+                aria-hidden={current !== i}
+              >
+                <Landing asset={asset} name={name} active={current === i} eager={i === 0} />
+              </div>
+            ))}
+          </div>
+
           <div className="sc-gallery-bar">
             <div role="tablist" aria-label={label} className="sc-selectors">
               {data.tabs.map(({ name }, i) => (
@@ -402,20 +416,6 @@ export function CampaignsSection({ id, label, data }: {
               </div>
               <span className="sc-gallery-count">0{current + 1} / 0{data.tabs.length}</span>
             </div>
-          </div>
-
-          <div className="sc-panels">
-            {data.tabs.map(({ name, asset }, i) => (
-              <div
-                key={name}
-                role="tabpanel"
-                id={'sc-panel-' + i}
-                aria-labelledby={'sc-tab-' + i}
-                aria-hidden={current !== i}
-              >
-                <Landing asset={asset} name={name} active={current === i} eager={i === 0} />
-              </div>
-            ))}
           </div>
         </div>
       </div>

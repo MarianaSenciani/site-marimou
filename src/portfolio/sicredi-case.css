@@ -802,13 +802,13 @@ html body .portfolio-site.experience-site main.sicredi-case .case-principle-scen
   padding-block: var(--mm-space-md);
 }
 .sicredi-case .sc-campaigns-scene .sc-sticky-head .sc-intro {
-  margin-block: var(--mm-space-sm) var(--mm-space-md);
+  margin-block: var(--mm-space-sm) var(--mm-space-xl);
 }
 .sicredi-case .sc-campaigns-scene .sc-gallery {
-  gap: var(--mm-space-12);
+  gap: var(--mm-space-xl);
 }
 .sicredi-case .sc-campaigns-scene .sc-panels .mm-browser {
-  width: min(100%, calc((100svh - 350px) * 2.2));
+  width: min(100%, calc((100svh - 410px) * 2.2));
   margin-inline: auto;
 }
 .sicredi-case .sc-mobile-scene .sc-intro {
