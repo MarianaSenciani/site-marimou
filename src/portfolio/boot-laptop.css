@@ -1,0 +1,41 @@
+.lw-boot { text-align: center; }
+.lw-boot .lw-stage { display: grid; place-items: center; background: linear-gradient(145deg, var(--lwsa-light),var(--lwsa-graphite)); }
+.lw-boot .lwsa-laptop-perspective { width: 83%; }
+.lw-boot .lwsa-laptop-lid {
+  background: var(--mm-ink);
+  border: var(--mm-space-sm) solid var(--mm-ink);
+  border-radius: var(--mm-radius-lg) var(--mm-radius-lg) 0 0;
+  overflow: hidden;
+}
+.lw-boot [data-boot=true] { animation: lw-open 1.3s cubic-bezier(.16,1,.3,1) both; }
+.lw-booting { position: absolute; z-index: 1; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--mm-space-lg); background: var(--lwsa-navy); animation: lw-start 3.5s both; }
+.lw-booting img { width: var(--mm-space-3xl); }
+.lw-booting i { width: var(--mm-space-lg); aspect-ratio: 1; border: var(--mm-stroke-focus) solid var(--lwsa-light); border-top-color: transparent; border-radius: 50%; animation: lw-spin .9s linear infinite; }
+.lw-boot [data-running=false], .lw-boot [data-running=false] * { animation-play-state: paused; }
+.lw-boot > button { margin-top: var(--mm-space-12); }
+.lw-desktop { aspect-ratio: 16/9; background: var(--lwsa-navy) url('/assets/cases/lwsa/brand/mat/wallpaper.jpg') center/cover; color: var(--lwsa-white); display: grid; grid-template-rows: 1fr 7%; container-type: inline-size; }
+.lw-workspace { position: relative; margin: var(--mm-space-xs); }
+.lw-workspace button {
+  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--mm-space-2xs); width: 13%; height: 20%; cursor: grab; touch-action: none;
+  border-radius: var(--mm-radius-sm); color: inherit; user-select: none;
+  font: 500 var(--mm-type-xs)/1 var(--mm-body); text-shadow: 0 1px 3px var(--lwsa-navy);
+}
+.lw-workspace button:is(:hover,:focus,:active) { background: color-mix(in srgb,var(--lwsa-white) 22%,transparent); z-index: 1; }
+.lw-workspace button:active { cursor: grabbing; }
+.lw-workspace button > :first-child { height: 50%; max-width: 48%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 1px 2px var(--lwsa-navy)); }
+.lw-taskbar { display: flex; align-items: center; gap: 2%; padding-inline: 2%; background: var(--lwsa-navy); font: 500 var(--mm-type-xs)/1 var(--mm-body); }
+.lw-taskbar img, .lw-taskbar svg { height: 60%; width: auto; }
+.lw-taskbar > :nth-child(5) { margin-left: auto; }
+@container (max-width: 600px) {
+  .lw-workspace button > span:last-child { display: none; }
+  .lw-workspace button > :first-child { height: 72%; max-width: 76%; }
+  .lw-workspace button { width: 14%; }
+}
+@media (max-width: 767px) {
+  .lw-boot .lwsa-laptop-lid { border-width: var(--mm-space-xs); border-radius: var(--mm-radius-md) var(--mm-radius-md) 0 0; }
+  .lw-boot .lwsa-laptop-base { height: var(--mm-space-6); }
+}
+@keyframes lw-open { from { transform: rotateX(-87deg); } to { transform: rotateX(0); } }
+@keyframes lw-spin { to { transform: rotate(1turn); } }
+@keyframes lw-start { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }

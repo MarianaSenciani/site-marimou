@@ -97,9 +97,14 @@ export function CaseReading({ chapters, children }: { chapters: readonly CaseCha
   </div>;
 }
 
-export function CaseReflection({ children }: { children: ReactNode }) {
+export function CaseReflection({ children, title }: { children: ReactNode; title?: string }) {
   const { t } = useExperience();
-  return <section className="case-reflection wrap"><Reveal><p className="case-opening-kicker">{t('O que levo deste projeto', 'What I take from this project', 'Lo que me llevo de este proyecto')}</p><WordPullUp as="h2" paused={useMotionPaused()} words={t('Uma decisão que fica para os próximos desafios.', 'A decision to carry into the next challenge.', 'Una decisión para los próximos desafíos.')}/><div className="case-reflection-copy">{children}</div></Reveal></section>;
+  const paused = useMotionPaused();
+  if (title) return <section className="sc-chapter wrap" id="legado">
+    <WordPullUp as="h2" className="sc-title" paused={paused} words={title} />
+    <Reveal className="sc-reflection">{children}</Reveal>
+  </section>;
+  return <section className="case-reflection wrap"><Reveal><p className="case-opening-kicker">{t('O que levo deste projeto', 'What I take from this project', 'Lo que me llevo de este proyecto')}</p><WordPullUp as="h2" paused={paused} words={t('Uma decisão que fica para os próximos desafios.', 'A decision to carry into the next challenge.', 'Una decisión para los próximos desafíos.')}/><div className="case-reflection-copy">{children}</div></Reveal></section>;
 }
 
 export function CaseNext({ href = '/projetos', label }: { href?: string; label?: string }) {

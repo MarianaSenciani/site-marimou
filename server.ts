@@ -314,6 +314,7 @@ ${pdfText}`;
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
+    app.get('/projetos/lwsa', (_req, res) => res.sendFile(path.join(distPath, 'lwsa.html')));
     app.use(express.static(distPath));
     app.get('*all', (req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));

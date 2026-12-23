@@ -1,0 +1,54 @@
+@font-face {
+  font-family: 'RF Dewi';
+  font-weight: 100;
+  font-display: swap;
+  src: url('/assets/fonts/lwsa/RFDewi-Thin.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'RF Dewi';
+  font-weight: 200;
+  font-display: swap;
+  src: url('/assets/fonts/lwsa/RFDewi-Ultralight.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'RF Dewi';
+  font-weight: 300;
+  font-display: swap;
+  src: url('/assets/fonts/lwsa/RFDewi-Light.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'RF Dewi';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/lwsa/RFDewi-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'RF Dewi';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/lwsa/RFDewi-Semibold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'RF Dewi';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/lwsa/RFDewi-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'RF Dewi';
+  font-weight: 800;
+  font-display: swap;
+  src: url('/assets/fonts/lwsa/RFDewi-Ultrabold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'RF Dewi';
+  font-weight: 900;
+  font-display: swap;
+  src: url('/assets/fonts/lwsa/RFDewi-Black.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'RF Dewi Expanded';
+  font-weight: 900;
+  font-display: swap;
+  src: url('/assets/fonts/lwsa/RFDewiExpanded-Black.ttf') format('truetype');
+}
